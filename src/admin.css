@@ -1,0 +1,31 @@
+.admin { max-width: 1500px; margin: auto; padding: 24px; }
+.admin section { background: white; border: 1px solid #c6d2d8; border-radius: 8px; padding: 20px; margin: 20px 0; }
+.admin h1 { font-size: 26px; }
+.admin h2 { font-size: 19px; margin-top: 0; }
+.admin label { max-width: 560px; }
+.admin button { font: inherit; padding: 10px 16px; cursor: pointer; border: 1px solid #62747f; border-radius: 5px; background: #f3f6f7; }
+.admin button:disabled { opacity: .5; cursor: default; }
+.admin #clear { color: #a12121; border-color: #a12121; }
+.admin pre, .admin #message { white-space: pre-wrap; overflow-wrap: anywhere; }
+.table-scroll { overflow: auto; margin-top: 16px; }
+.admin table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.admin th, .admin td { text-align: left; vertical-align: top; border: 1px solid #c6d2d8; padding: 10px; min-width: 130px; max-width: 400px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.admin th { background: #edf2f3; }
+.admin dialog { width: min(720px, calc(100% - 24px)); max-height: 90dvh; overflow: auto; border: 1px solid #62747f; border-radius: 8px; padding: 24px; }
+.admin dialog::backdrop { background: #172b3a99; }
+#edit-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+#edit-fields label:first-child, #edit-fields label:nth-child(2), #edit-fields label:nth-child(3) { grid-column: 1 / -1; }
+#edit-fields textarea { min-height: 100px; padding: 8px; font: inherit; resize: vertical; }
+#edit-fields input[readonly] { background: #edf2f3; }
+.edit-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; }
+#edit-error { color: #a12121; }
+@media (max-width: 480px) { #edit-fields { grid-template-columns: 1fr; } }
+
+[hidden] { display: none !important; }
+#auth-form { display: grid; gap: 14px; }
+
+
+.admin-tabs { display: flex; gap: 8px; margin: 20px 0; }
+.admin-tabs button[aria-pressed=true] { background: #172b3a; color: white; }
+.admin select { font: inherit; padding: 8px; }
+
