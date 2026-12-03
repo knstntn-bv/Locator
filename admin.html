@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Eventr — админка</title></head>
+<body><main class="admin">
+<h1>События · админка</h1>
+<p id="account"></p><button id="logout" hidden>Выйти</button><div id="admin-content" hidden>
+<p><a href="./">Карта</a> · <a href="./events-example.json" download>Пример JSON</a></p>
+<nav class="admin-tabs" aria-label="Разделы админки"><button id="events-tab" type="button" aria-pressed="true">События</button><button id="users-tab" type="button" aria-pressed="false">Пользователи</button></nav><div id="events-panel"><section><h2>Загрузить JSON</h2><label>Файл событий<input id="file" type="file" accept=".json,application/json"></label><pre id="validation" role="status"></pre><button id="import" disabled>Добавить события</button></section>
+<section><h2>Очистить все события</h2><button id="clear" disabled>Очистить все события</button></section>
+<p id="message" role="status" aria-live="polite"></p>
+<section><h2>Существующие события <span id="count"></span></h2><button id="create" disabled>Создать</button> <button id="refresh">Обновить</button><div class="table-scroll"><table><thead><tr><th>Действия</th><th>Название</th><th>Начало</th><th>Окончание</th><th>Часовой пояс</th><th>Место</th><th>Координаты</th><th>Описание</th><th>ID</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</div><section id="users-panel" hidden><h2>Пользователи</h2><button id="refresh-users" type="button">Обновить</button><p id="users-message" role="status" aria-live="polite"></p><div class="table-scroll"><table><thead><tr><th>Email</th><th>ID</th><th>Дата регистрации</th><th>Роль</th><th>Действие</th></tr></thead><tbody id="user-rows"></tbody></table></div></section></div><dialog id="auth-dialog" aria-labelledby="auth-title"><h2 id="auth-title">Вход в админку</h2><form id="auth-form"><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Пароль<input name="password" type="password" autocomplete="current-password" minlength="6" required></label><p id="auth-message" role="status"></p><button type="submit" id="login">Войти</button> <button type="button" id="register">Зарегистрироваться</button></form><p><a href="./">На карту</a></p></dialog><dialog id="editor" aria-labelledby="editor-title"><form id="edit-form"><h2 id="editor-title">Редактировать событие</h2><div id="edit-fields"></div><pre id="edit-error" role="alert"></pre><div class="edit-actions"><button type="button" id="cancel-edit">Отмена</button><button type="submit" id="save-edit">Сохранить</button></div></form></dialog></main><script type="module" src="/src/admin.ts"></script></body></html>
+
+
+
+
