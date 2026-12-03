@@ -15,6 +15,16 @@ input:focus-visible { outline: 2px solid #247c83; outline-offset: 2px; }
 .maplibregl-popup-content { padding: 18px; border-radius: 12px; min-width: 0; overflow-wrap: anywhere; }
 .maplibregl-popup-content h2 { margin: 0 12px 10px 0; font-size: 18px; }
 .maplibregl-popup-content p { margin: 8px 0 0; line-height: 1.5; white-space: pre-wrap; }
+.popup-title { display: block; padding: 0; margin-right: 20px; border: 0; background: none; color: #176b73; font: inherit; font-size: 16px; font-weight: 650; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.popup-title:hover { text-decoration: underline; }
+.popup-title:focus { outline: none; }
+.popup-title:focus-visible { outline: none; text-decoration: underline; text-underline-offset: 3px; }
+button:focus-visible { outline: 2px solid #247c83; outline-offset: 3px; }
+.event-details { width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 24px; border: 0; border-radius: 18px; color: inherit; box-shadow: 0 16px 64px #172b3a40; overflow-wrap: anywhere; }
+.event-details::backdrop { background: #172b3a70; }
+.event-details h2 { margin: 16px 0; font-size: 24px; }
+.event-details p { line-height: 1.6; white-space: pre-wrap; }
+.details-close { display: block; margin-left: auto; min-height: 36px; border: 1px solid #c6d2d8; border-radius: 8px; padding: 6px 12px; background: white; color: inherit; font: inherit; cursor: pointer; }
 @media (max-width: 480px) { .panel { top: 12px; left: 12px; width: calc(100% - 24px); padding: 16px; } }
 @media (max-width: 480px) {
   .maplibregl-popup { max-width: min(260px, calc(100vw - 32px)) !important; }

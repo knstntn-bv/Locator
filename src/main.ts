@@ -50,9 +50,25 @@ function keepPopupInView() {
 
 map.on('resize', keepPopupInView);
 
-function popupContent(event: Event) {
+const details = document.createElement('dialog');
+details.className = 'event-details';
+details.setAttribute('aria-labelledby', 'event-details-title');
+document.body.append(details);
+details.addEventListener('click', event => {
+  if (event.target === details) {
+    const rect = details.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) details.close();
+  }
+});
+
+function showDetails(event: Event) {
   const root = document.createElement('article');
+  const close = document.createElement('button');
+  close.className = 'details-close';
+  close.textContent = 'Закрыть';
+  close.addEventListener('click', () => details.close());
   const title = document.createElement('h2');
+  title.id = 'event-details-title';
   title.textContent = event.title;
   const time = document.createElement('p');
   time.textContent = formatEventDates(event);
@@ -61,12 +77,33 @@ function popupContent(event: Event) {
   const description = document.createElement('p');
   description.textContent = event.description;
   root.append(title, time, place, description);
+  details.replaceChildren(close, root);
+  details.showModal();
+}
+
+function popupContent(event: Event) {
+  const root = document.createElement('article');
+  const title = document.createElement('button');
+  title.className = 'popup-title';
+  title.textContent = event.title;
+  title.addEventListener('click', () => showDetails(event));
+  const time = document.createElement('p');
+  const from = event.start_time?.slice(0, 5);
+  const until = event.end_time?.slice(0, 5);
+  time.textContent = from && until ? `${from}–${until}` : from ? `С ${from}` : until ? `До ${until}` : '';
+  root.append(title);
+  if (time.textContent) root.append(time);
+  const place = document.createElement('p');
+  place.textContent = event.location_name;
+  if (place.textContent) root.append(place);
   return root;
 }
 
 async function refresh() {
   const current = ++version;
   request?.abort();
+  activePopup?.remove();
+  details.close();
   markers.forEach(marker => marker.remove());
   markers = [];
   let bounds;
