@@ -3,7 +3,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
 import { dateBounds, dateInputValue } from './dates';
-import { formatEventDates } from './event-dates';
+import { formatEventDates, formatEventTime } from './event-dates';
 import { loadEvents, type Event } from './events';
 
 setWorkerUrl(workerUrl);
@@ -73,7 +73,7 @@ function showDetails(event: Event) {
   const time = document.createElement('p');
   time.textContent = formatEventDates(event);
   const place = document.createElement('p');
-  place.textContent = event.location_name;
+  place.textContent = event.location_name ?? event.address ?? 'Место определяется';
   const description = document.createElement('p');
   description.textContent = event.description;
   root.append(title, time, place, description);
@@ -88,13 +88,11 @@ function popupContent(event: Event) {
   title.textContent = event.title;
   title.addEventListener('click', () => showDetails(event));
   const time = document.createElement('p');
-  const from = event.start_time?.slice(0, 5);
-  const until = event.end_time?.slice(0, 5);
-  time.textContent = from && until ? `${from}–${until}` : from ? `С ${from}` : until ? `До ${until}` : '';
+  time.textContent = formatEventTime(event);
   root.append(title);
   if (time.textContent) root.append(time);
   const place = document.createElement('p');
-  place.textContent = event.location_name;
+  place.textContent = event.location_name ?? event.address ?? 'Место определяется';
   if (place.textContent) root.append(place);
   return root;
 }

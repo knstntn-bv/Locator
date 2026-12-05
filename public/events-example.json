@@ -1,1 +1,16 @@
-[{"title":"Тестовое событие","start_date":"2026-12-10","end_date":"2026-12-10","location_name":"Москва","latitude":55.75,"longitude":37.62}]
+[
+  {
+    "title": "Тестовое событие",
+    "start_date": "2026-12-10",
+    "end_date": "2026-12-10",
+    "location_name": "Москва",
+    "latitude": 55.75,
+    "longitude": 37.62,
+    "address": "Москва",
+    "category_id": "00000000-0000-4000-8000-000000000100",
+    "website_url": "https://example.org/event",
+    "registration_url": null,
+    "cost": "Бесплатно",
+    "organizer_id": null
+  }
+]
