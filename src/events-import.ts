@@ -1,7 +1,10 @@
+export const DEFAULT_CATEGORY_ID = '00000000-0000-4000-8000-000000000100';
 export interface ImportedEvent {
   title: string; description: string; start_date: string; end_date: string;
   start_time: string | null; end_time: string | null; timezone: string;
-  location_name: string; latitude: number; longitude: number;
+  location_name: string | null; address: string | null; category_id: string;
+  website_url: string | null; registration_url: string | null; cost: string | null; organizer_id: string | null;
+  latitude: number; longitude: number;
 }
 
 export function parseEvents(text: string): ImportedEvent[] {
@@ -23,14 +26,27 @@ export function parseEvents(text: string): ImportedEvent[] {
   let data: unknown;
   try { data = JSON.parse(text); } catch { throw new Error('Некорректный JSON. Проверьте синтаксис файла.'); }
   if (!Array.isArray(data)) throw new Error('Ожидается массив событий.');
-  const allowed = ['title', 'description', 'start_date', 'end_date', 'start_time', 'end_time', 'timezone', 'location_name', 'latitude', 'longitude'];
+  const allowed = ['title', 'description', 'start_date', 'end_date', 'start_time', 'end_time', 'timezone', 'location_name', 'latitude', 'longitude', 'address', 'category_id', 'website_url', 'registration_url', 'cost', 'organizer_id'];
   const errors: string[] = [];
   const result = data.map((item, index) => {
     const fail = (field: string, reason: string) => errors.push(`Событие ${index + 1}, ${field}: ${reason}`);
     if (!item || typeof item !== 'object' || Array.isArray(item)) { fail('объект', 'ожидается объект события'); return null; }
-    const value = { description: '', timezone: 'Europe/Moscow', start_time: null, end_time: null, ...item };
+    const value = { location_name: null, address: null, category_id: DEFAULT_CATEGORY_ID, website_url: null, registration_url: null, cost: null, organizer_id: null, description: '', timezone: 'Europe/Moscow', start_time: null, end_time: null, ...item };
     for (const key of Object.keys(value)) if (!allowed.includes(key)) fail(key, 'неизвестное поле');
-    for (const key of ['title', 'location_name', 'timezone']) if (typeof value[key] !== 'string' || !value[key].trim()) fail(key, 'требуется непустая строка');
+    for (const key of ['title', 'timezone']) if (typeof value[key] !== 'string' || !value[key].trim()) fail(key, 'требуется непустая строка');
+    for (const key of ['location_name', 'address', 'cost']) if (value[key] !== null && typeof value[key] !== 'string') fail(key, 'ожидается строка или null');
+    for (const key of ['category_id', 'organizer_id']) {
+      if (key === 'organizer_id' && value[key] === null) continue;
+      if (typeof value[key] !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value[key])) fail(key, 'ожидается UUID');
+    }
+    for (const key of ['website_url', 'registration_url']) {
+      if (value[key] === null) continue;
+      try {
+        if (typeof value[key] !== 'string' || !/^https?:\/\/[^\s/?#]+[^\s]*$/i.test(value[key])) throw new Error();
+        const url = new URL(value[key]);
+        if (!['http:', 'https:'].includes(url.protocol) || !url.hostname) throw new Error();
+      } catch { fail(key, 'ожидается HTTP/HTTPS URL или null'); }
+    }
     if (typeof value.description !== 'string') fail('description', 'требуется строка');
     for (const key of ['start_date', 'end_date']) {
       const date = value[key];

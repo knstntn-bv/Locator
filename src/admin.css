@@ -29,3 +29,6 @@
 .admin-tabs button[aria-pressed=true] { background: #172b3a; color: white; }
 .admin select { font: inherit; padding: 8px; }
 
+
+.username-input { display: flex; align-items: center; gap: 6px; }
+.username-input input { min-width: 0; flex: 1; }

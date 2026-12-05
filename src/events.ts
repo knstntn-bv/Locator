@@ -6,10 +6,17 @@ export interface Event {
   description: string;
   start_date: string;
   end_date: string;
-  start_time: string | null;
-  end_time: string | null;
   timezone: string;
-  location_name: string;
+  starts_at: string | null;
+  ends_at: string | null;
+  location_name: string | null;
+  address: string | null;
+  category_id: string;
+  website_url: string | null;
+  registration_url: string | null;
+  cost: string | null;
+  creator_id: string;
+  organizer_id: string | null;
   latitude: number;
   longitude: number;
 }
@@ -27,7 +34,7 @@ export async function loadEvents(from: string, until: string, signal: AbortSigna
   const pageSize = 500;
   for (let offset = 0; ; offset += pageSize) {
     const { data, error } = await client.from('events')
-      .select('id,title,description,start_date,end_date,start_time,end_time,timezone,location_name,latitude,longitude')
+      .select('*')
       .lte('start_date', until).gte('end_date', from)
       .order('start_date').order('id').range(offset, offset + pageSize - 1).abortSignal(signal);
     if (error) throw new Error('Не удалось загрузить события. Проверьте подключение и SQL-миграции Supabase.');

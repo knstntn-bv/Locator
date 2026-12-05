@@ -1,7 +1,8 @@
+import { localClockTime } from './event-dates';
 import './style.css';
 import './admin.css';
 import { client, type Event } from './events';
-import { parseEvents, type ImportedEvent } from './events-import';
+import { DEFAULT_CATEGORY_ID, parseEvents, type ImportedEvent } from './events-import';
 
 const file = document.querySelector<HTMLInputElement>('#file')!;
 const add = document.querySelector<HTMLButtonElement>('#import')!;
@@ -21,31 +22,62 @@ const editForm = document.querySelector<HTMLFormElement>('#edit-form')!;
 const editError = document.querySelector<HTMLElement>('#edit-error')!;
 const fields = document.querySelector<HTMLElement>('#edit-fields')!;
 const cancelEdit = document.querySelector<HTMLButtonElement>('#cancel-edit')!;
+let currentProfileId: string | null = null;
+let profiles: { id: string; name: string | null }[] = [];
+const formatUserName = (name: string | null | undefined) => name ? `@${name}` : 'Имя не задано';
+const profileName = (id: unknown) => id == null ? '—' : formatUserName(profiles.find(profile => profile.id === id)?.name);
+let categories: { id: string; name: string }[] = [];
 let editingId: string | null = null;
 let saving = false;
 const fieldLabels: Record<string, string> = {
   id: 'ID', title: 'Название', description: 'Описание', start_date: 'Дата начала',
   end_date: 'Дата окончания', start_time: 'Время начала', end_time: 'Время окончания',
-  timezone: 'Часовой пояс', location_name: 'Место', latitude: 'Широта', longitude: 'Долгота',
+  timezone: 'Часовой пояс события', starts_at: 'Начало (UTC)', ends_at: 'Окончание (UTC)', location_name: 'Название локации', address: 'Адрес', category_id: 'Категория', website_url: 'Сайт', registration_url: 'Регистрация', cost: 'Стоимость', creator_id: 'Создатель', organizer_id: 'Организатор', latitude: 'Широта', longitude: 'Долгота',
 };
+const eventHeader = document.querySelector('#rows')!.closest('table')!.querySelector('thead tr')!;
+eventHeader.replaceChildren();
+for (const caption of ['Действия', ...Object.values(fieldLabels)]) {
+  const th = document.createElement('th'); th.textContent = caption; eventHeader.append(th);
+}
 function openEditor(event?: Event) {
   if (busy || !authorized) return;
   editingId = event?.id ?? null; fields.replaceChildren(); editError.textContent = '';
   document.querySelector('#editor-title')!.textContent = event ? 'Редактировать событие' : 'Создать событие';
   for (const [key, caption] of Object.entries(fieldLabels)) {
     const label = document.createElement('label'); label.textContent = caption;
-    const input = key === 'description' ? document.createElement('textarea') : document.createElement('input');
-    input.name = key; input.value = String(event?.[key as keyof Event] ?? (key === 'timezone' ? 'Europe/Moscow' : ''));
+    const input = ['category_id', 'organizer_id', 'timezone'].includes(key) ? document.createElement('select') : key === 'description' ? document.createElement('textarea') : document.createElement('input');
+    if (input instanceof HTMLSelectElement) {
+      if (key === 'organizer_id') { const option = document.createElement('option'); option.value = ''; option.textContent = 'Не указан'; input.append(option); }
+      const zones = key === 'timezone' ? [...new Set([...Intl.supportedValuesOf('timeZone'), 'UTC', 'Europe/Moscow', event?.timezone ?? 'Europe/Moscow'])].sort().map(zone => ({ id: zone, name: zone })) : [];
+      for (const category of key === 'timezone' ? zones : key === 'category_id' ? categories : profiles.map(profile => ({ id: profile.id, name: formatUserName(profile.name) }))) { const option = document.createElement('option'); option.value = category.id; option.textContent = category.name; input.append(option); }
+    }
+    input.name = key; input.value = String(event?.[key as keyof Event] ?? (key === 'timezone' ? 'Europe/Moscow' : key === 'category_id' ? DEFAULT_CATEGORY_ID : key === 'creator_id' ? currentProfileId ?? '' : ''));
+    if (event && key === 'start_time') input.value = localClockTime(event.starts_at, event.timezone);
+    if (event && key === 'end_time') input.value = localClockTime(event.ends_at, event.timezone);
+    if (key === 'creator_id') input.value = profileName(event?.creator_id ?? currentProfileId);
     if (input instanceof HTMLInputElement) {
       input.type = key.endsWith('_date') ? 'date' : key.endsWith('_time') ? 'time' : ['latitude', 'longitude'].includes(key) ? 'number' : 'text';
       if (key.endsWith('_time')) input.step = 'any';
       if (input.type === 'number') { input.step = 'any'; input.min = key === 'latitude' ? '-90' : '-180'; input.max = key === 'latitude' ? '90' : '180'; }
-      input.readOnly = key === 'id';
+      input.readOnly = ['id', 'creator_id', 'starts_at', 'ends_at'].includes(key);
       if (key === 'id' && !event) input.placeholder = 'Будет создан автоматически';
     }
-    input.required = !['id', 'description', 'start_time', 'end_time'].includes(key);
+    input.required = ['title', 'start_date', 'end_date', 'timezone', 'category_id', 'latitude', 'longitude'].includes(key);
     label.append(input); fields.append(label);
   }
+  const updateTimezoneLabels = () => {
+    const select = editForm.elements.namedItem('timezone') as HTMLSelectElement;
+    const date = (editForm.elements.namedItem('start_date') as HTMLInputElement).value;
+    // Use the event's calendar date; noon UTC avoids dependence on the device timezone.
+    const reference = /^\d{4}-\d{2}-\d{2}$/.test(date) ? new Date(`${date}T12:00:00Z`) : new Date();
+    if (!Number.isFinite(reference.getTime())) return;
+    for (const option of Array.from(select.options)) {
+      const offset = new Intl.DateTimeFormat('en', { timeZone: option.value, timeZoneName: 'longOffset' }).formatToParts(reference).find(part => part.type === 'timeZoneName')!.value.replace('GMT', 'UTC');
+      option.textContent = `(${offset === 'UTC' ? 'UTC+00:00' : offset}) ${option.value}`;
+    }
+  };
+  (editForm.elements.namedItem('start_date') as HTMLInputElement).addEventListener('change', updateTimezoneLabels);
+  updateTimezoneLabels();
   editor.showModal();
 }
 cancelEdit.addEventListener('click', () => editor.close());
@@ -58,9 +90,9 @@ editForm.addEventListener('submit', async event => {
   editError.textContent = '';
   const values: Record<string, unknown> = {};
   const formData = new FormData(editForm);
-  for (const key of Object.keys(fieldLabels).filter(key => key !== 'id')) {
+  for (const key of Object.keys(fieldLabels).filter(key => !['id', 'creator_id', 'starts_at', 'ends_at'].includes(key))) {
     const value = String(formData.get(key) ?? '');
-    values[key] = ['latitude', 'longitude'].includes(key) ? Number(value) : key.endsWith('_time') ? value || null : value;
+    values[key] = ['latitude', 'longitude'].includes(key) ? Number(value) : ['start_time', 'end_time', 'location_name', 'address', 'website_url', 'registration_url', 'cost', 'organizer_id'].includes(key) ? value || null : value;
   }
   // PostgreSQL returns seconds even for minute-precision times. Preserve existing seconds.
   const timeFields = ['start_time', 'end_time'];
@@ -80,19 +112,16 @@ editForm.addEventListener('submit', async event => {
     if (values.start_date === values.end_date && typeof values.start_time === 'string' && typeof values.end_time === 'string' && seconds(values.end_time) <= seconds(values.start_time)) throw new Error('Время окончания должно быть позже начала.');
   } catch (error) { editError.textContent = (error as Error).message; return; }
   saving = busy = true; controls();
-  for (const control of Array.from(editForm.elements)) if (control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement || control instanceof HTMLButtonElement) control.disabled = true;
+  for (const control of Array.from(editForm.elements)) if (control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement || control instanceof HTMLSelectElement || control instanceof HTMLButtonElement) control.disabled = true;
   try {
-    const query = editingId
-      ? client.from('events').update(values).eq('id', editingId)
-      : client.from('events').insert(values);
-    const { data, error } = await query.select('id').single();
-    if (error || !data) throw new Error(error?.message ?? 'Событие не найдено или нет права записи.');
+    const { error } = await client.rpc('save_local_events', { items: [values], event_id: editingId });
+    if (error) throw new Error(error.message);
     editor.close(); message.textContent = editingId ? 'Событие сохранено.' : 'Событие создано.';
     try { await refresh(); } catch (error) { message.textContent += ` Таблица не обновлена: ${(error as Error).message}`; }
   } catch (error) { editError.textContent = `Не удалось сохранить: ${(error as Error).message}`; }
   finally {
     saving = busy = false; controls();
-    for (const control of Array.from(editForm.elements)) if (control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement || control instanceof HTMLButtonElement) control.disabled = false;
+    for (const control of Array.from(editForm.elements)) if (control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement || control instanceof HTMLSelectElement || control instanceof HTMLButtonElement) control.disabled = false;
   }
 });
 function controls() {
@@ -104,6 +133,12 @@ function controls() {
 }
 async function refresh() {
   if (!client) throw new Error('Подключите Supabase в .env.local по инструкции README.');
+  const { data: categoryData, error: categoryError } = await client.from('categories').select('id,name').order('name');
+  if (categoryError) throw new Error(categoryError.message);
+  categories = categoryData;
+  const { data: profileData, error: profileError } = await client.rpc('admin_list_users');
+  if (profileError) throw new Error(profileError.message);
+  profiles = profileData;
   const events: Event[] = [];
   for (let offset = 0; ; offset += 500) {
     const { data, error } = await client.from('events').select('*').order('start_date').order('id').range(offset, offset + 499);
@@ -120,8 +155,11 @@ async function refresh() {
     edit.title = 'Редактировать'; edit.setAttribute('aria-label', `Редактировать: ${event.title}`);
     edit.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 5 5-13 13H3v-5Z"/><path d="m14 5 5 5"/></svg>';
     edit.addEventListener('click', () => openEditor(event)); action.append(edit); row.append(action);
-    for (const value of [event.title, `${event.start_date} ${event.start_time ?? '—'}`, `${event.end_date} ${event.end_time ?? '—'}`, event.timezone, event.location_name, `${event.latitude}, ${event.longitude}`, event.description, event.id]) {
-      const cell = document.createElement('td'); cell.textContent = value; row.append(cell);
+    for (const key of Object.keys(fieldLabels)) {
+      const value = key === 'start_time' ? localClockTime(event.starts_at, event.timezone) || null : key === 'end_time' ? localClockTime(event.ends_at, event.timezone) || null : event[key as keyof Event];
+      const cell = document.createElement('td');
+      cell.textContent = key === 'category_id' ? `${categories.find(category => category.id === value)?.name ?? 'Неизвестная категория'} (${value})` : ['creator_id', 'organizer_id'].includes(key) ? profileName(value) : String(value ?? '—');
+      row.append(cell);
     }
     rows.append(row);
   }
@@ -148,7 +186,7 @@ file.addEventListener('change', async () => {
 add.addEventListener('click', () => void run(async () => {
   const size = pending.length;
   if (!size) return;
-  const { error } = await client!.from('events').insert(pending);
+  const { error } = await client!.rpc('save_local_events', { items: pending });
   if (error) throw new Error(`Импорт не выполнен: ${error.message}`);
   pending = []; file.value = ''; validation.textContent = ''; add.textContent = 'Добавить события';
   message.textContent = `Добавлено событий: ${size}.`;
@@ -173,10 +211,22 @@ const logout = document.querySelector<HTMLButtonElement>('#logout')!;
 const content = document.querySelector<HTMLElement>('#admin-content')!;
 let authVersion = 0;
 let authBusy = false;
+let registering = false;
+const nameInput = authForm.elements.namedItem('name') as HTMLInputElement;
+for (const mode of ['login', 'register']) document.querySelector(`#${mode}-tab`)!.addEventListener('click', () => {
+  if (authBusy) return;
+  registering = mode === 'register';
+  nameInput.disabled = !registering; nameInput.required = registering;
+  document.querySelector<HTMLElement>('#name-label')!.hidden = !registering;
+  document.querySelector('#login')!.textContent = registering ? 'Зарегистрироваться' : 'Войти';
+  document.querySelector('#auth-title')!.textContent = registering ? 'Регистрация' : 'Вход в админку';
+  for (const tab of ['login', 'register']) document.querySelector(`#${tab}-tab`)!.setAttribute('aria-pressed', String((tab === 'register') === registering));
+  authMessage.textContent = '';
+});
 authDialog.addEventListener('cancel', event => event.preventDefault());
 async function checkAccess() {
   const version = ++authVersion;
-  authorized = false; content.hidden = true; editor.close(); controls();
+  authorized = false; currentProfileId = null; content.hidden = true; editor.close(); controls();
   if (!authDialog.open) authDialog.showModal();
   if (!client) { authMessage.textContent = 'Подключите Supabase по инструкции README.'; return; }
   try {
@@ -186,7 +236,7 @@ async function checkAccess() {
     logout.hidden = !session;
     document.querySelector('#account')!.textContent = session?.user.email ?? '';
     if (!session) { authMessage.textContent = 'Войдите или зарегистрируйтесь.'; return; }
-    const { data, error: roleError } = await client.from('users').select('role').eq('id', session.user.id).single();
+    const { data, error: roleError } = await client.from('users').select('id,role').eq('auth_user_id', session.user.id).single();
     if (version !== authVersion) return;
     if (roleError) throw roleError;
     if (data.role !== 'admin') {
@@ -196,12 +246,16 @@ async function checkAccess() {
       return;
     }
     document.querySelector('#account')!.after(logout);
+    currentProfileId = data.id;
     authorized = true; content.hidden = false; authDialog.close(); controls();
     void run(async () => { await refresh(); message.textContent = 'События загружены.'; });
   } catch (error) { if (version === authVersion) authMessage.textContent = `Не удалось проверить доступ: ${(error as Error).message}`; }
 }
 async function authenticate(register: boolean) {
   if (!client || authBusy || !authForm.reportValidity()) return;
+  if (register && !/^[A-Za-zА-Яа-яЁё0-9._-]+$/.test(nameInput.value)) {
+    authMessage.textContent = 'Имя обязательно: только латинские и русские буквы, цифры, точки, дефисы и подчёркивания.'; return;
+  }
   authBusy = true;
   const buttons = authForm.querySelectorAll<HTMLButtonElement>('button');
   buttons.forEach(button => { button.disabled = true; });
@@ -209,7 +263,7 @@ async function authenticate(register: boolean) {
   const values = new FormData(authForm);
   const credentials = { email: String(values.get('email')).trim(), password: String(values.get('password')) };
   try {
-    const { data, error } = register ? await client.auth.signUp(credentials) : await client.auth.signInWithPassword(credentials);
+    const { data, error } = register ? await client.auth.signUp({ ...credentials, options: { data: { name: nameInput.value } } }) : await client.auth.signInWithPassword(credentials);
     if (error) throw error;
     (authForm.elements.namedItem('password') as HTMLInputElement).value = '';
     if (register && !data.session) authMessage.textContent = 'Проверьте почту для подтверждения регистрации, затем войдите. Новый аккаунт получает роль user.';
@@ -217,8 +271,8 @@ async function authenticate(register: boolean) {
   } catch (error) { authMessage.textContent = (error as Error).message; }
   finally { authBusy = false; buttons.forEach(button => { button.disabled = false; }); }
 }
-authForm.addEventListener('submit', event => { event.preventDefault(); void authenticate(false); });
-document.querySelector('#register')!.addEventListener('click', () => void authenticate(true));
+authForm.addEventListener('submit', event => { event.preventDefault(); void authenticate(registering); });
+
 logout.addEventListener('click', async () => {
   if (!client) return;
   const { error } = await client.auth.signOut();
@@ -245,9 +299,9 @@ async function loadUsers() {
     const { data, error } = await client.rpc('admin_list_users');
     if (error) throw error;
     if (!authorized) return;
-    for (const user of data as { id: string; email: string | null; role: string; created_at: string }[]) {
+    for (const user of data as { id: string; name: string | null; email: string | null; role: string; created_at: string }[]) {
       const row = document.createElement('tr');
-      for (const value of [user.email ?? '—', user.id, new Date(user.created_at).toLocaleString('ru-RU')]) {
+      for (const value of [formatUserName(user.name), user.email ?? '—', user.id, new Date(user.created_at).toLocaleString('ru-RU')]) {
         const cell = document.createElement('td'); cell.textContent = value; row.append(cell);
       }
       const roleCell = document.createElement('td');
@@ -259,8 +313,7 @@ async function loadUsers() {
       select.addEventListener('change', () => { save.disabled = select.value === user.role; });
       save.addEventListener('click', async () => {
         if (usersBusy || !authorized) return;
-        const { data: { session } } = await client!.auth.getSession();
-        const self = session?.user.id === user.id;
+        const self = currentProfileId === user.id;
         if (self && select.value !== 'admin' && !window.confirm('Снять у себя роль администратора? Доступ к админке будет закрыт.')) return;
         usersBusy = true; refreshUsers.disabled = true;
         userRows.querySelectorAll<HTMLButtonElement | HTMLSelectElement>('button,select').forEach(control => { control.disabled = true; });
