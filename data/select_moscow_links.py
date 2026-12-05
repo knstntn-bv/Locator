@@ -65,7 +65,4 @@ for e in d['events']:
 assert len(audit)==58
 p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 Path('data/moscow-event-links.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-p=Path('data/build_moscow_migration.py');s=p.read_text(encoding='utf-8-sig');s=s.replace("        if sources:\n            details.append('Ссылки из исходной подборки (могут быть общими для нескольких событий):\\n' + '\\n'.join(sources))", "        assert len(sources) == 1, e['key']\n        details.append('Подробнее: ' + sources[0])")
-s=s.replace('ODbL. https://www.openstreetmap.org/copyright','ODbL.')
-p.write_text(s,encoding='utf-8')
 print('Selected one link for each of 58 events')
