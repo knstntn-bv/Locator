@@ -1,3 +1,4 @@
+import { cleanupImageQueue } from './image-cleanup';
 import { attachEventImage } from './event-image';
 import { attachLocationPicker } from './location-picker';
 import { attachGeocoding } from './geocoding';
@@ -162,10 +163,11 @@ function controls() {
   document.querySelectorAll<HTMLButtonElement>('.edit-event, .delete-event').forEach(button => { button.disabled = busy || !authorized; });
 }
 async function cleanupImages() {
-  try {
-    const { data, error } = await client!.functions.invoke('cleanup-event-images');
-    if (error || data?.failed) message.textContent += ' Часть очереди изображений не очищена; повторим при следующем удалении.';
-  } catch { message.textContent += ' Очистка изображений не выполнена; очередь сохранена до следующего удаления.'; }
+  const warning = await cleanupImageQueue(
+    () => client!.rpc('has_pending_image_cleanup'),
+    () => client!.functions.invoke('cleanup-event-images'),
+  );
+  if (warning) message.textContent += ` ${warning}`;
 }
 async function refresh() {
   if (!client) throw new Error('Подключите Supabase в .env.local по инструкции README.');

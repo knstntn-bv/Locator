@@ -1,0 +1,777 @@
+[
+  {
+    "position": 1,
+    "source_key": "moscow-2026-001-2026-11-25",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 2,
+    "source_key": "moscow-2026-001-2026-12-02",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 3,
+    "source_key": "moscow-2026-001-2026-12-09",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 4,
+    "source_key": "moscow-2026-001-2026-12-16",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 5,
+    "source_key": "moscow-2026-001-2026-12-23",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 6,
+    "source_key": "moscow-2026-001-2026-12-30",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 7,
+    "source_key": "moscow-2026-002",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 8,
+    "source_key": "moscow-2026-003",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 9,
+    "source_key": "moscow-2026-005",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 10,
+    "source_key": "moscow-2026-006",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 11,
+    "source_key": "moscow-2026-007",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 12,
+    "source_key": "moscow-2026-008",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 13,
+    "source_key": "moscow-2026-009",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 14,
+    "source_key": "moscow-2026-010",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 15,
+    "source_key": "moscow-2026-011",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 16,
+    "source_key": "moscow-2026-012",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 17,
+    "source_key": "moscow-2026-013",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 18,
+    "source_key": "moscow-2026-014",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 19,
+    "source_key": "moscow-2026-015",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 20,
+    "source_key": "moscow-2026-016",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены.",
+    "additional_source": {
+      "file": "tmp/moscow-search-2026-12-06/findings.json",
+      "position": 13,
+      "notes": null,
+      "category": "Митап"
+    }
+  },
+  {
+    "position": 21,
+    "source_key": "moscow-2026-017",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 22,
+    "source_key": "moscow-2026-018",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 23,
+    "source_key": "moscow-2026-019",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 24,
+    "source_key": "moscow-2026-020",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 25,
+    "source_key": "moscow-2026-021",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 26,
+    "source_key": "moscow-2026-022",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 27,
+    "source_key": "moscow-2026-023",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 28,
+    "source_key": "moscow-2026-024",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 29,
+    "source_key": "moscow-2026-025",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 30,
+    "source_key": "moscow-2026-026",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 31,
+    "source_key": "moscow-2026-027",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 32,
+    "source_key": "moscow-2026-028",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 33,
+    "source_key": "moscow-2026-029",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 34,
+    "source_key": "moscow-2026-030",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 35,
+    "source_key": "moscow-2026-031",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 36,
+    "source_key": "moscow-2026-032",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 37,
+    "source_key": "moscow-2026-033",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 38,
+    "source_key": "moscow-2026-034",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 39,
+    "source_key": "moscow-2026-035",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 40,
+    "source_key": "moscow-2026-036",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 41,
+    "source_key": "moscow-2026-037",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 42,
+    "source_key": "moscow-2026-038",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 43,
+    "source_key": "moscow-2026-039",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 44,
+    "source_key": "moscow-2026-040",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 45,
+    "source_key": "moscow-2026-041",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 46,
+    "source_key": "moscow-2026-042",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 47,
+    "source_key": "moscow-2026-043",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 48,
+    "source_key": "moscow-2026-044",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 49,
+    "source_key": "moscow-2026-045",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 50,
+    "source_key": "moscow-2026-046",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 51,
+    "source_key": "moscow-2026-047",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 52,
+    "source_key": "moscow-2026-048",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 53,
+    "source_key": "moscow-2026-049",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 54,
+    "source_key": "moscow-2026-050",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 55,
+    "source_key": "moscow-2026-051",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 56,
+    "source_key": "moscow-2026-052",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 57,
+    "source_key": "moscow-2026-053",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 58,
+    "source_key": "moscow-2026-054",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 59,
+    "source_key": "moscow-2026-055",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 60,
+    "source_key": "moscow-2026-056",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 61,
+    "source_key": "moscow-2026-057",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 62,
+    "source_key": "moscow-2026-058",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 63,
+    "source_key": "moscow-2026-059",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 64,
+    "source_key": "moscow-2026-060",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 65,
+    "source_key": "moscow-2026-061",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 66,
+    "source_key": "moscow-2026-062",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 67,
+    "source_key": "moscow-2026-063",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 68,
+    "source_key": "moscow-2026-064",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 69,
+    "source_key": "moscow-2026-065",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 70,
+    "source_key": "moscow-2026-066",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 71,
+    "source_key": "moscow-2026-067",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 72,
+    "source_key": "moscow-2026-068",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 73,
+    "source_key": "moscow-2026-069",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 74,
+    "source_key": "moscow-2026-070",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 75,
+    "source_key": "moscow-2026-071",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 76,
+    "source_key": "moscow-2026-072",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 77,
+    "source_key": "moscow-2026-073",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 78,
+    "source_key": "moscow-2026-074",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 79,
+    "source_key": "moscow-2026-075",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены."
+  },
+  {
+    "position": 80,
+    "source_key": "moscow-2026-076",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены.",
+    "additional_source": {
+      "file": "tmp/moscow-search-2026-12-06/findings.json",
+      "position": 7,
+      "notes": "Календарь агрегатора; отдельные часы сеансов требуют сверки.",
+      "category": "Ярмарка"
+    }
+  },
+  {
+    "position": 81,
+    "source_key": "moscow-2026-077",
+    "category_note": "Событие по умолчанию: UUID целевого справочника не предоставлены.",
+    "additional_source": {
+      "file": "tmp/moscow-search-2026-12-06/findings.json",
+      "position": 10,
+      "notes": "Календарь агрегатора; отдельные часы сеансов требуют сверки.",
+      "category": "Ярмарка"
+    }
+  },
+  {
+    "position": 82,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 1,
+    "category_suggestion": "Фестиваль",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 83,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 2,
+    "category_suggestion": "Фестиваль",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 84,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 3,
+    "category_suggestion": "Выставка",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": "Пересекает период; конечная дата не обрезана. 27 января закрыто по дополнительной афише."
+  },
+  {
+    "position": 85,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 4,
+    "category_suggestion": "Ярмарка",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": "Календарь агрегатора; отдельные часы сеансов требуют сверки."
+  },
+  {
+    "position": 86,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 5,
+    "category_suggestion": "Ярмарка",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": "Календарь агрегатора; отдельные часы сеансов требуют сверки."
+  },
+  {
+    "position": 87,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 6,
+    "category_suggestion": "Ярмарка",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": "Календарь агрегатора; отдельные часы сеансов требуют сверки."
+  },
+  {
+    "position": 88,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 8,
+    "category_suggestion": "Ярмарка",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": "Календарь агрегатора; отдельные часы сеансов требуют сверки."
+  },
+  {
+    "position": 89,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 9,
+    "category_suggestion": "Ярмарка",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": "Календарь агрегатора; отдельные часы сеансов требуют сверки."
+  },
+  {
+    "position": 90,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 11,
+    "category_suggestion": "Ярмарка",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": "Календарь агрегатора; отдельные часы сеансов требуют сверки."
+  },
+  {
+    "position": 91,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 12,
+    "category_suggestion": "Митап",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 92,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 14,
+    "category_suggestion": "Митап",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 93,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 15,
+    "category_suggestion": "Митап",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 94,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 16,
+    "category_suggestion": "Митап",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 95,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 17,
+    "category_suggestion": "Квиз",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 96,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 18,
+    "category_suggestion": "Квиз",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 97,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 19,
+    "category_suggestion": "Квиз",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 98,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 20,
+    "category_suggestion": "Квиз",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 99,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 21,
+    "category_suggestion": "Квиз",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 100,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 22,
+    "category_suggestion": "Квиз",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 101,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 23,
+    "category_suggestion": "Квиз",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 102,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 24,
+    "category_suggestion": "Квиз",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 103,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 25,
+    "category_suggestion": "Квиз",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 104,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 26,
+    "category_suggestion": "Квиз",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 105,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 27,
+    "category_suggestion": "Выставка",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": "Событие пересекает период поиска; сохранены полные даты выставки."
+  },
+  {
+    "position": 106,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 28,
+    "category_suggestion": "Выставка",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": "Событие пересекает период поиска; сохранены полные даты выставки."
+  },
+  {
+    "position": 107,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 29,
+    "category_suggestion": "Выставка",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": "Событие пересекает период поиска; сохранены полные даты выставки."
+  },
+  {
+    "position": 108,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 30,
+    "category_suggestion": "Выставка",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": "Событие пересекает период поиска; сохранены полные даты выставки."
+  },
+  {
+    "position": 109,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 31,
+    "category_suggestion": "Выставка",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": "Событие пересекает период поиска; сохранены полные даты выставки."
+  },
+  {
+    "position": 110,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 32,
+    "category_suggestion": "Выставка",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 111,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 33,
+    "category_suggestion": "Выставка",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 112,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 34,
+    "category_suggestion": "Выставка",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 113,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 35,
+    "category_suggestion": "Выставка",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 114,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 36,
+    "category_suggestion": "Выставка",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": "Выставочный план, а не сеанс."
+  },
+  {
+    "position": 115,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 37,
+    "category_suggestion": "Концерт",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 116,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 38,
+    "category_suggestion": "Спектакль",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 117,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 39,
+    "category_suggestion": "Спектакль",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 118,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 40,
+    "category_suggestion": "Спектакль",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 119,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 41,
+    "category_suggestion": "Спектакль",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 120,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 42,
+    "category_suggestion": "Спектакль",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 121,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 43,
+    "category_suggestion": "Кинопоказ",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 122,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 44,
+    "category_suggestion": "Событие",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": "Есть дополнительные даты, не развёрнуты без расписания."
+  },
+  {
+    "position": 123,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 45,
+    "category_suggestion": "Игра",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  },
+  {
+    "position": 124,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 46,
+    "category_suggestion": "Игра",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": "В названии указана Ривьера, но адрес в афише противоречив; требуется уточнение."
+  },
+  {
+    "position": 125,
+    "source_file": "tmp/moscow-search-2026-12-06/findings.json",
+    "source_position": 47,
+    "category_suggestion": "Игра",
+    "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
+    "research_notes": null
+  }
+]

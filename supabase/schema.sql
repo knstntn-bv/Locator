@@ -1,5 +1,5 @@
 -- Cumulative application schema for a NEW Supabase project only.
--- Structure current through: 018_manage_categories.sql (004 contains seed data only).
+-- Structure current through: 019_fix_event_cleanup.sql (004 contains seed data only).
 -- Requires Supabase Storage (storage.buckets, storage.objects) and service_role for cleanup.
 -- Requires Supabase-provided roles anon and authenticated auth.users, auth.uid() and gen_random_uuid().
 -- Alternative to applying structural migrations, not an additional migration.
@@ -114,7 +114,7 @@ begin
   if not public.is_admin() then
     raise exception 'Administrator access required' using errcode = '42501';
   end if;
-  delete from public.events;
+  delete from public.events where id is not null;
 end;
 $$;
 revoke all on function public.clear_all_events() from public, anon, authenticated;
@@ -253,4 +253,15 @@ $$;
 revoke all on function public.protect_default_category() from public, anon, authenticated;
 create trigger protect_default_category before delete on public.categories
 for each row execute function public.protect_default_category();
+create function public.has_pending_image_cleanup() returns boolean
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not public.is_admin() then
+    raise exception 'Administrator access required' using errcode = '42501';
+  end if;
+  return exists (select 1 from public.event_image_cleanup where delete_after <= now());
+end;
+$$;
+revoke all on function public.has_pending_image_cleanup() from public, anon, authenticated;
+grant execute on function public.has_pending_image_cleanup() to authenticated;
 commit;
