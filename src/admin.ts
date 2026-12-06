@@ -1,8 +1,11 @@
+import { attachEventImage } from './event-image';
+import { attachLocationPicker } from './location-picker';
+import { attachGeocoding } from './geocoding';
 import { localClockTime } from './event-dates';
 import './style.css';
 import './admin.css';
-import { client, type Event } from './events';
-import { DEFAULT_CATEGORY_ID, parseEvents, type ImportedEvent } from './events-import';
+import { client, type AdminEvent as Event } from './events';
+import { DEFAULT_CATEGORY_ID, missingEventFields, parseEvents, type ImportedEvent } from './events-import';
 
 const file = document.querySelector<HTMLInputElement>('#file')!;
 const add = document.querySelector<HTMLButtonElement>('#import')!;
@@ -29,6 +32,8 @@ const profileName = (id: unknown) => id == null ? '—' : formatUserName(profile
 let categories: { id: string; name: string }[] = [];
 let editingId: string | null = null;
 let saving = false;
+let editedImage: File | null | undefined;
+let currentImagePath: string | null = null;
 const fieldLabels: Record<string, string> = {
   id: 'ID', title: 'Название', description: 'Описание', start_date: 'Дата начала',
   end_date: 'Дата окончания', start_time: 'Время начала', end_time: 'Время окончания',
@@ -36,15 +41,28 @@ const fieldLabels: Record<string, string> = {
 };
 const eventHeader = document.querySelector('#rows')!.closest('table')!.querySelector('thead tr')!;
 eventHeader.replaceChildren();
-for (const caption of ['Действия', ...Object.values(fieldLabels)]) {
+for (const caption of ['Действия', 'Статус', ...Object.values(fieldLabels)]) {
   const th = document.createElement('th'); th.textContent = caption; eventHeader.append(th);
 }
 function openEditor(event?: Event) {
   if (busy || !authorized) return;
+  editedImage = undefined;
+  currentImagePath = event?.image_path ?? null;
   editingId = event?.id ?? null; fields.replaceChildren(); editError.textContent = '';
   document.querySelector('#editor-title')!.textContent = event ? 'Редактировать событие' : 'Создать событие';
-  for (const [key, caption] of Object.entries(fieldLabels)) {
+  const locationKeys = ['location_name', 'address', 'latitude', 'longitude'];
+  const dateKeys = ['start_date', 'end_date', 'start_time', 'end_time', 'timezone', 'starts_at', 'ends_at'];
+  const editorKeys = ['id', 'title', 'category_id', 'description', ...Object.keys(fieldLabels).filter(key => !['id', 'title', 'category_id', 'description', ...dateKeys, ...locationKeys].includes(key)), ...dateKeys, ...locationKeys];
+  for (const key of editorKeys) {
+    if (key === 'start_date') attachEventImage(fields, currentImagePath ? client!.storage.from('event-images').getPublicUrl(currentImagePath).data.publicUrl : null, value => { editedImage = value; });
+    if (key === 'start_date' || key === 'location_name') {
+      const divider = document.createElement('hr'); divider.className = 'editor-divider';
+      const heading = document.createElement('h3'); heading.className = 'editor-block-title'; heading.textContent = key === 'start_date' ? 'Даты и время' : 'Локация';
+      fields.append(divider, heading);
+    }
+    const caption = fieldLabels[key];
     const label = document.createElement('label'); label.textContent = caption;
+    if (['id', 'title', 'category_id', 'description', 'location_name', 'address'].includes(key)) label.className = 'editor-wide';
     const input = ['category_id', 'organizer_id', 'timezone'].includes(key) ? document.createElement('select') : key === 'description' ? document.createElement('textarea') : document.createElement('input');
     if (input instanceof HTMLSelectElement) {
       if (key === 'organizer_id') { const option = document.createElement('option'); option.value = ''; option.textContent = 'Не указан'; input.append(option); }
@@ -52,8 +70,8 @@ function openEditor(event?: Event) {
       for (const category of key === 'timezone' ? zones : key === 'category_id' ? categories : profiles.map(profile => ({ id: profile.id, name: formatUserName(profile.name) }))) { const option = document.createElement('option'); option.value = category.id; option.textContent = category.name; input.append(option); }
     }
     input.name = key; input.value = String(event?.[key as keyof Event] ?? (key === 'timezone' ? 'Europe/Moscow' : key === 'category_id' ? DEFAULT_CATEGORY_ID : key === 'creator_id' ? currentProfileId ?? '' : ''));
-    if (event && key === 'start_time') input.value = localClockTime(event.starts_at, event.timezone);
-    if (event && key === 'end_time') input.value = localClockTime(event.ends_at, event.timezone);
+    if (event && key === 'start_time') input.value = event.starts_at && event.timezone ? localClockTime(event.starts_at, event.timezone) : event.pending_times?.start_time ?? '';
+    if (event && key === 'end_time') input.value = event.ends_at && event.timezone ? localClockTime(event.ends_at, event.timezone) : event.pending_times?.end_time ?? '';
     if (key === 'creator_id') input.value = profileName(event?.creator_id ?? currentProfileId);
     if (input instanceof HTMLInputElement) {
       input.type = key.endsWith('_date') ? 'date' : key.endsWith('_time') ? 'time' : ['latitude', 'longitude'].includes(key) ? 'number' : 'text';
@@ -62,9 +80,11 @@ function openEditor(event?: Event) {
       input.readOnly = ['id', 'creator_id', 'starts_at', 'ends_at'].includes(key);
       if (key === 'id' && !event) input.placeholder = 'Будет создан автоматически';
     }
-    input.required = ['title', 'start_date', 'end_date', 'timezone', 'category_id', 'latitude', 'longitude'].includes(key);
+    input.required = false;
     label.append(input); fields.append(label);
   }
+  attachLocationPicker(editForm, fields, editor);
+  attachGeocoding(editForm, fields, editor);
   const updateTimezoneLabels = () => {
     const select = editForm.elements.namedItem('timezone') as HTMLSelectElement;
     const date = (editForm.elements.namedItem('start_date') as HTMLInputElement).value;
@@ -92,7 +112,7 @@ editForm.addEventListener('submit', async event => {
   const formData = new FormData(editForm);
   for (const key of Object.keys(fieldLabels).filter(key => !['id', 'creator_id', 'starts_at', 'ends_at'].includes(key))) {
     const value = String(formData.get(key) ?? '');
-    values[key] = ['latitude', 'longitude'].includes(key) ? Number(value) : ['start_time', 'end_time', 'location_name', 'address', 'website_url', 'registration_url', 'cost', 'organizer_id'].includes(key) ? value || null : value;
+    values[key] = ['latitude', 'longitude'].includes(key) ? value.trim() ? Number(value) : null : ['title', 'start_date', 'end_date', 'start_time', 'end_time', 'location_name', 'address', 'website_url', 'registration_url', 'cost', 'organizer_id'].includes(key) ? value || null : value;
   }
   // PostgreSQL returns seconds even for minute-precision times. Preserve existing seconds.
   const timeFields = ['start_time', 'end_time'];
@@ -103,20 +123,30 @@ editForm.addEventListener('submit', async event => {
   try {
     // Validate dates/types with the import validator, then compare full time precision.
     const check = { ...validationValues, end_time: null };
-    parseEvents(JSON.stringify([check]));
-    parseEvents(JSON.stringify([{ ...validationValues, start_time: null }]));
+    parseEvents(JSON.stringify([check]), true);
+    parseEvents(JSON.stringify([{ ...validationValues, start_time: null }]), true);
     const seconds = (value: string) => {
       const [hours, minutes, seconds = '0'] = value.split(':');
       return Number(hours) * 3600 + Number(minutes) * 60 + Number(seconds);
     };
-    if (values.start_date === values.end_date && typeof values.start_time === 'string' && typeof values.end_time === 'string' && seconds(values.end_time) <= seconds(values.start_time)) throw new Error('Время окончания должно быть позже начала.');
+    if (values.start_date !== null && values.start_date === values.end_date && typeof values.start_time === 'string' && typeof values.end_time === 'string' && seconds(values.end_time) <= seconds(values.start_time)) throw new Error('Время окончания должно быть позже начала.');
   } catch (error) { editError.textContent = (error as Error).message; return; }
   saving = busy = true; controls();
   for (const control of Array.from(editForm.elements)) if (control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement || control instanceof HTMLSelectElement || control instanceof HTMLButtonElement) control.disabled = true;
   try {
-    const { error } = await client.rpc('save_local_events', { items: [values], event_id: editingId });
+    let imagePath = currentImagePath;
+    if (editedImage instanceof File) {
+      const extension = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[editedImage.type]!;
+      imagePath = `${crypto.randomUUID()}.${extension}`;
+      const reservation = await client.rpc('reserve_event_image', { path: imagePath });
+      if (reservation.error) throw new Error(reservation.error.message);
+      const upload = await client.storage.from('event-images').upload(imagePath, editedImage, { upsert: false, contentType: editedImage.type });
+      if (upload.error) throw new Error(upload.error.message);
+    } else if (editedImage === null) imagePath = null;
+    const { error } = await client.rpc('save_local_events', { items: [{ ...values, image_path: imagePath }], event_id: editingId });
     if (error) throw new Error(error.message);
     editor.close(); message.textContent = editingId ? 'Событие сохранено.' : 'Событие создано.';
+    await cleanupImages();
     try { await refresh(); } catch (error) { message.textContent += ` Таблица не обновлена: ${(error as Error).message}`; }
   } catch (error) { editError.textContent = `Не удалось сохранить: ${(error as Error).message}`; }
   finally {
@@ -129,7 +159,13 @@ function controls() {
   createButton.disabled = busy || !authorized || !client;
   add.disabled = busy || !authorized || !client || !pending.length;
   clear.disabled = busy || !authorized || !client || !loaded || !count;
-  document.querySelectorAll<HTMLButtonElement>('.edit-event').forEach(button => { button.disabled = busy || !authorized; });
+  document.querySelectorAll<HTMLButtonElement>('.edit-event, .delete-event').forEach(button => { button.disabled = busy || !authorized; });
+}
+async function cleanupImages() {
+  try {
+    const { data, error } = await client!.functions.invoke('cleanup-event-images');
+    if (error || data?.failed) message.textContent += ' Часть очереди изображений не очищена; повторим при следующем удалении.';
+  } catch { message.textContent += ' Очистка изображений не выполнена; очередь сохранена до следующего удаления.'; }
 }
 async function refresh() {
   if (!client) throw new Error('Подключите Supabase в .env.local по инструкции README.');
@@ -150,13 +186,31 @@ async function refresh() {
   rows.replaceChildren();
   for (const event of events) {
     const row = document.createElement('tr');
+    if (event.is_draft) row.className = 'event-draft';
     const action = document.createElement('td');
     const edit = document.createElement('button'); edit.type = 'button'; edit.className = 'edit-event';
-    edit.title = 'Редактировать'; edit.setAttribute('aria-label', `Редактировать: ${event.title}`);
+    edit.title = 'Редактировать'; edit.setAttribute('aria-label', `Редактировать: ${event.title ?? "Без названия"}`);
     edit.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 5 5-13 13H3v-5Z"/><path d="m14 5 5 5"/></svg>';
-    edit.addEventListener('click', () => openEditor(event)); action.append(edit); row.append(action);
+    edit.addEventListener('click', () => openEditor(event));
+    const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'delete-event';
+    remove.textContent = 'Удалить'; remove.setAttribute('aria-label', `Удалить: ${event.title}`);
+    remove.addEventListener('click', () => {
+      if (busy || !authorized || !window.confirm(`Удалить событие «${event.title ?? "Без названия"}»? Отменить удаление нельзя.`)) return;
+      void run(async () => {
+        const { data, error } = await client!.from('events').delete().eq('id', event.id).select('id');
+        if (error) throw new Error(`Не удалось удалить событие: ${error.message}`);
+        if (!data?.length) throw new Error('Событие не найдено или нет права удаления.');
+        message.textContent = `Событие «${event.title ?? "Без названия"}» удалено.`;
+        await cleanupImages();
+        try { await refresh(); } catch (error) { message.textContent += ` Таблица не обновлена: ${(error as Error).message}`; }
+      });
+    });
+    action.append(edit, remove); row.append(action);
+    const state = document.createElement('td');
+    const missing = ['title', 'start_date', 'end_date', 'latitude', 'longitude', 'timezone', 'category_id'].filter(key => event[key as keyof Event] === null).map(key => fieldLabels[key]);
+    state.textContent = event.is_draft ? `Черновик — заполните: ${missing.join(', ')}` : 'Опубликовано'; row.append(state);
     for (const key of Object.keys(fieldLabels)) {
-      const value = key === 'start_time' ? localClockTime(event.starts_at, event.timezone) || null : key === 'end_time' ? localClockTime(event.ends_at, event.timezone) || null : event[key as keyof Event];
+      const value = key === 'start_time' ? (event.starts_at && event.timezone ? localClockTime(event.starts_at, event.timezone) : event.pending_times?.start_time ?? null) : key === 'end_time' ? (event.ends_at && event.timezone ? localClockTime(event.ends_at, event.timezone) : event.pending_times?.end_time ?? null) : event[key as keyof Event];
       const cell = document.createElement('td');
       cell.textContent = key === 'category_id' ? `${categories.find(category => category.id === value)?.name ?? 'Неизвестная категория'} (${value})` : ['creator_id', 'organizer_id'].includes(key) ? profileName(value) : String(value ?? '—');
       row.append(cell);
@@ -178,8 +232,8 @@ file.addEventListener('change', async () => {
   const selected = file.files?.[0]; if (!selected) return;
   try {
     const text = await selected.text(); if (version !== fileVersion) return;
-    pending = parseEvents(text);
-    validation.textContent = pending.length ? `Проверено событий: ${pending.length}. Повторная загрузка создаёт дубликаты.` : 'Массив пуст. Добавлять нечего.';
+    pending = parseEvents(text, true);
+    validation.textContent = pending.length ? `Проверено событий: ${pending.length}, из них черновиков: ${pending.filter(value => missingEventFields(value).length).length}. Повторная загрузка создаёт дубликаты.` : 'Массив пуст. Добавлять нечего.';
   } catch (error) { if (version === fileVersion) validation.textContent = (error as Error).message; }
   controls(); add.textContent = `Добавить ${pending.length} событий`;
 });
@@ -198,6 +252,7 @@ clear.addEventListener('click', () => {
     const { error } = await client!.rpc('clear_all_events');
     if (error) throw new Error(`Очистка не выполнена: ${error.message}`);
     message.textContent = 'Все события удалены.';
+    await cleanupImages();
     try { await refresh(); } catch (error) { loaded = false; message.textContent += ` Таблица не обновлена: ${(error as Error).message}`; }
   });
 });
@@ -337,12 +392,74 @@ async function loadUsers() {
   } catch (error) { usersMessage.textContent = `Не удалось загрузить пользователей: ${(error as Error).message}`; }
   finally { usersBusy = false; refreshUsers.disabled = false; }
 }
-function showTab(users: boolean) {
-  document.querySelector<HTMLElement>('#events-panel')!.hidden = users;
-  document.querySelector<HTMLElement>('#users-panel')!.hidden = !users;
-  eventsTab.setAttribute('aria-pressed', String(!users)); usersTab.setAttribute('aria-pressed', String(users));
-  if (users) void loadUsers();
+const categoriesPanel = document.querySelector<HTMLElement>('#categories-panel')!;
+const categoriesMessage = document.querySelector<HTMLElement>('#categories-message')!;
+const categoryForm = document.querySelector<HTMLFormElement>('#category-form')!;
+const categoryRows = document.querySelector<HTMLElement>('#category-rows')!;
+let categoriesBusy = false;
+async function loadCategories() {
+  const { data, error } = await client!.from('categories').select('id,name').order('name');
+  if (error) throw new Error(error.message);
+  if (!authorized) return;
+  categories = data; categoryRows.replaceChildren();
+  for (const category of categories) {
+    const row = document.createElement('tr');
+    for (const value of [category.name, category.id]) { const cell = document.createElement('td'); cell.textContent = value; row.append(cell); }
+    const cell = document.createElement('td');
+    if (category.id === DEFAULT_CATEGORY_ID) cell.textContent = 'По умолчанию';
+    else {
+      const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Удалить';
+      button.setAttribute('aria-label', `Удалить категорию: ${category.name}`);
+      button.addEventListener('click', () => {
+        if (categoriesBusy || !authorized || !window.confirm(`Удалить категорию «${category.name}»? У всех её событий будет выбрана категория «Событие».`)) return;
+        void categoryAction(async () => {
+          const { data, error } = await client!.from('categories').delete().eq('id', category.id).select('id');
+          if (error) throw new Error(error.message);
+          if (!data?.length) throw new Error('Категория не найдена или нет права удаления.');
+          categoriesMessage.textContent = 'Категория удалена, события переведены в «Событие».';
+        });
+      });
+      cell.append(button);
+    }
+    row.append(cell); categoryRows.append(row);
+  }
 }
-eventsTab.addEventListener('click', () => showTab(false));
-usersTab.addEventListener('click', () => showTab(true));
+async function categoryAction(action: () => Promise<void>) {
+  if (!authorized || !client || categoriesBusy) return;
+  categoriesBusy = true;
+  const panel = categoriesPanel;
+  panel.querySelectorAll<HTMLInputElement | HTMLButtonElement>('input,button').forEach(control => { control.disabled = true; });
+  try {
+    await action();
+    try { await loadCategories(); } catch (error) { categoriesMessage.textContent += ` Список не обновлён: ${(error as Error).message}`; }
+  } catch (error) { categoriesMessage.textContent = (error as Error).message; }
+  finally {
+    categoriesBusy = false;
+    panel.querySelectorAll<HTMLInputElement | HTMLButtonElement>('input,button').forEach(control => { control.disabled = false; });
+  }
+}
+categoryForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const input = categoryForm.elements.namedItem('category-name') as HTMLInputElement;
+  const name = input.value.trim();
+  if (!name) { categoriesMessage.textContent = 'Введите название категории.'; return; }
+  void categoryAction(async () => {
+    const { error } = await client!.from('categories').insert({ name });
+    if (error) throw new Error(error.code === '23505' ? 'Категория с таким названием уже существует.' : error.message);
+    input.value = ''; categoriesMessage.textContent = 'Категория добавлена.';
+  });
+});
+document.querySelector('#refresh-categories')!.addEventListener('click', () => void categoryAction(async () => { categoriesMessage.textContent = 'Список обновлён.'; }));
+function showTab(tab: 'events' | 'users' | 'categories') {
+  for (const name of ['events', 'users', 'categories']) {
+    document.querySelector<HTMLElement>(`#${name}-panel`)!.hidden = name !== tab;
+    document.querySelector(`#${name}-tab`)!.setAttribute('aria-pressed', String(name === tab));
+  }
+  if (tab === 'users') void loadUsers();
+  if (tab === 'categories') void categoryAction(async () => { categoriesMessage.textContent = ''; });
+  if (tab === 'events') void run(async () => { await refresh(); message.textContent = 'События обновлены.'; });
+}
+eventsTab.addEventListener('click', () => showTab('events'));
+usersTab.addEventListener('click', () => showTab('users'));
+document.querySelector('#categories-tab')!.addEventListener('click', () => showTab('categories'));
 refreshUsers.addEventListener('click', () => void loadUsers());
