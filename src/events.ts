@@ -2,6 +2,7 @@ import { createClient } from '@supabase/supabase-js';
 
 export interface Event {
   id: string;
+  image_path?: string | null;
   title: string;
   description: string;
   start_date: string;
@@ -21,6 +22,8 @@ export interface Event {
   longitude: number;
 }
 
+export type AdminEvent = Omit<Event, 'title' | 'start_date' | 'end_date' | 'latitude' | 'longitude' | 'timezone' | 'category_id'> & { title: string | null; start_date: string | null; end_date: string | null; latitude: number | null; longitude: number | null; timezone: string | null; category_id: string | null; is_draft: boolean; pending_times: { start_time?: string; end_time?: string } };
+
 const url = import.meta.env.VITE_SUPABASE_URL;
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 export const client = url && key ? createClient(url, key, {
@@ -34,8 +37,8 @@ export async function loadEvents(from: string, until: string, signal: AbortSigna
   const pageSize = 500;
   for (let offset = 0; ; offset += pageSize) {
     const { data, error } = await client.from('events')
-      .select('*')
-      .lte('start_date', until).gte('end_date', from)
+      .select('id,title,description,start_date,end_date,starts_at,ends_at,timezone,location_name,address,category_id,website_url,registration_url,cost,creator_id,organizer_id,latitude,longitude')
+      .eq('is_draft', false).lte('start_date', until).gte('end_date', from)
       .order('start_date').order('id').range(offset, offset + pageSize - 1).abortSignal(signal);
     if (error) throw new Error('Не удалось загрузить события. Проверьте подключение и SQL-миграции Supabase.');
     events.push(...data as Event[]);

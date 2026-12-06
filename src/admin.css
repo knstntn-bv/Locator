@@ -14,7 +14,7 @@
 .admin dialog { width: min(720px, calc(100% - 24px)); max-height: 90dvh; overflow: auto; border: 1px solid #62747f; border-radius: 8px; padding: 24px; }
 .admin dialog::backdrop { background: #172b3a99; }
 #edit-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-#edit-fields label:first-child, #edit-fields label:nth-child(2), #edit-fields label:nth-child(3) { grid-column: 1 / -1; }
+#edit-fields .editor-wide { grid-column: 1 / -1; }
 #edit-fields textarea { min-height: 100px; padding: 8px; font: inherit; resize: vertical; }
 #edit-fields input[readonly] { background: #edf2f3; }
 .edit-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; }
@@ -32,3 +32,22 @@
 
 .username-input { display: flex; align-items: center; gap: 6px; }
 .username-input input { min-width: 0; flex: 1; }
+
+.admin .delete-event { color: #a12121; border-color: #a12121; margin-top: 6px; }
+
+.geocoding-panel { grid-column: 1 / -1; }
+.geocoding-results { display: grid; gap: 8px; margin-bottom: 10px; }
+.geocoding-results button { text-align: left; }
+
+.editor-divider { grid-column: 1 / -1; width: 100%; border: 0; border-top: 1px solid #c6d2d8; margin: 10px 0 0; }
+.editor-block-title { grid-column: 1 / -1; margin: 0; font-size: 17px; }
+
+.location-picker-button { grid-column: 1 / -1; justify-self: start; }
+.location-picker-map { height: min(50dvh, 440px); min-height: 240px; width: 100%; }
+.location-picker::backdrop { background: #172b3a99; }
+
+.event-image-editor { grid-column: 1 / -1; display: grid; gap: 10px; }
+.event-image-editor img { max-width: 100%; max-height: 240px; object-fit: contain; justify-self: start; }
+.event-image-editor button { justify-self: start; }
+
+.admin tr.event-draft td { background: #fff3cd; }
