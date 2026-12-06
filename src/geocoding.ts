@@ -1,4 +1,5 @@
-export interface GeocodingResult { lat: number; lon: number; formatted: string }
+import { addressToFill, type AddressComponents } from './geocoding-address';
+export interface GeocodingResult extends AddressComponents { lat: number; lon: number; formatted: string }
 export async function geocode(text: string, apiKey: string, signal?: AbortSignal): Promise<GeocodingResult[]> {
   const url = new URL('https://api.geoapify.com/v1/geocode/search');
   url.search = new URLSearchParams({ text, apiKey, format: 'json', limit: '5', lang: 'ru' }).toString();
@@ -26,6 +27,7 @@ export function attachGeocoding(form: HTMLFormElement, container: HTMLElement, d
   button.disabled = !apiKey;
   if (!apiKey) status.textContent = 'Для поиска координат настройте ключ Geoapify.';
   button.addEventListener('click', async () => {
+    const emptyAddressBeforeSearch = !field('address').value.trim();
     const text = [field('location_name').value.trim(), field('address').value.trim()].filter(Boolean).join(', ');
     if (!text) { status.textContent = 'Введите адрес или название локации. Для точного поиска укажите город.'; return; }
     reset(); const current = new AbortController(); request = current;
@@ -40,7 +42,9 @@ export function attachGeocoding(form: HTMLFormElement, container: HTMLElement, d
         choice.textContent = `${place.formatted} (${place.lat}, ${place.lon})`;
         choice.addEventListener('click', () => {
           field('latitude').value = String(place.lat); field('longitude').value = String(place.lon);
-          status.textContent = `Координаты выбраны: ${place.formatted}. Сохраните событие, чтобы записать их в БД.`;
+          const address = addressToFill(field('address').value, emptyAddressBeforeSearch, place);
+          if (address) field('address').value = address;
+          status.textContent = `${address ? 'Адрес заполнен. ' : ''}Координаты выбраны: ${place.formatted}. Сохраните событие, чтобы записать их в БД.`;
         });
         results.append(choice);
       }
