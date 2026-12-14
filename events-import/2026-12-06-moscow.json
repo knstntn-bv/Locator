@@ -13,7 +13,8 @@
     "registration_url": null,
     "cost": "Бесплатно",
     "latitude": 55.7432552,
-    "longitude": 37.6799908
+    "longitude": 37.6799908,
+    "category_id": "dd3e3f2d-c620-41ed-ab5e-6dd667e6c13b"
   },
   {
     "title": "Японский маджонг и го",
@@ -29,7 +30,8 @@
     "registration_url": null,
     "cost": "Бесплатно",
     "latitude": 55.7432552,
-    "longitude": 37.6799908
+    "longitude": 37.6799908,
+    "category_id": "dd3e3f2d-c620-41ed-ab5e-6dd667e6c13b"
   },
   {
     "title": "Японский маджонг и го",
@@ -45,7 +47,8 @@
     "registration_url": null,
     "cost": "Бесплатно",
     "latitude": 55.7432552,
-    "longitude": 37.6799908
+    "longitude": 37.6799908,
+    "category_id": "dd3e3f2d-c620-41ed-ab5e-6dd667e6c13b"
   },
   {
     "title": "Японский маджонг и го",
@@ -61,7 +64,8 @@
     "registration_url": null,
     "cost": "Бесплатно",
     "latitude": 55.7432552,
-    "longitude": 37.6799908
+    "longitude": 37.6799908,
+    "category_id": "dd3e3f2d-c620-41ed-ab5e-6dd667e6c13b"
   },
   {
     "title": "Японский маджонг и го",
@@ -77,7 +81,8 @@
     "registration_url": null,
     "cost": "Бесплатно",
     "latitude": 55.7432552,
-    "longitude": 37.6799908
+    "longitude": 37.6799908,
+    "category_id": "dd3e3f2d-c620-41ed-ab5e-6dd667e6c13b"
   },
   {
     "title": "Японский маджонг и го",
@@ -93,7 +98,8 @@
     "registration_url": null,
     "cost": "Бесплатно",
     "latitude": 55.7432552,
-    "longitude": 37.6799908
+    "longitude": 37.6799908,
+    "category_id": "dd3e3f2d-c620-41ed-ab5e-6dd667e6c13b"
   },
   {
     "title": "Книжный клуб 13+: приключенческая литература",
@@ -109,7 +115,8 @@
     "registration_url": null,
     "cost": "2 000 ₽",
     "latitude": 55.748721,
-    "longitude": 37.585718
+    "longitude": 37.585718,
+    "category_id": "00000000-0000-4000-8000-000000000100"
   },
   {
     "title": "Книжный клуб: «Два капитана»",
@@ -125,7 +132,8 @@
     "registration_url": null,
     "cost": "2 000 ₽",
     "latitude": 55.748721,
-    "longitude": 37.585718
+    "longitude": 37.585718,
+    "category_id": "00000000-0000-4000-8000-000000000100"
   },
   {
     "title": "Moscow CSS #32",
@@ -141,7 +149,8 @@
     "registration_url": null,
     "cost": "Бесплатно",
     "latitude": 55.7970366,
-    "longitude": 37.57976
+    "longitude": 37.57976,
+    "category_id": "e57afed7-fea8-4979-b5ce-bce9222e9ac5"
   },
   {
     "title": "DevOps Lounge: AI в продакшене",
@@ -157,7 +166,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "e57afed7-fea8-4979-b5ce-bce9222e9ac5"
   },
   {
     "title": "Робоцех red_mad_robot — AI-агенты и командная работа",
@@ -173,7 +183,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "e57afed7-fea8-4979-b5ce-bce9222e9ac5"
   },
   {
     "title": "Митап для начинающих UX-исследователей",
@@ -189,7 +200,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "e57afed7-fea8-4979-b5ce-bce9222e9ac5"
   },
   {
     "title": "PMM: стратег или человек, который делает презентации?",
@@ -205,7 +217,8 @@
     "registration_url": null,
     "cost": "Бесплатно",
     "latitude": 55.6950025,
-    "longitude": 37.6628631
+    "longitude": 37.6628631,
+    "category_id": "e57afed7-fea8-4979-b5ce-bce9222e9ac5"
   },
   {
     "title": "Sbergile: «Создавая дизрапт»",
@@ -221,7 +234,8 @@
     "registration_url": null,
     "cost": "Бесплатно",
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "e57afed7-fea8-4979-b5ce-bce9222e9ac5"
   },
   {
     "title": "Встреча исследователей ResearchOps",
@@ -237,7 +251,8 @@
     "registration_url": null,
     "cost": "790–1590 ₽",
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "e57afed7-fea8-4979-b5ce-bce9222e9ac5"
   },
   {
     "title": "MoscowJS #73 × Звук",
@@ -253,7 +268,8 @@
     "registration_url": null,
     "cost": "Бесплатно",
     "latitude": 55.7363147,
-    "longitude": 37.5339216
+    "longitude": 37.5339216,
+    "category_id": "e57afed7-fea8-4979-b5ce-bce9222e9ac5"
   },
   {
     "title": "X5 Data Picnic: Winter Edition",
@@ -269,7 +285,8 @@
     "registration_url": null,
     "cost": "Бесплатно",
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "e57afed7-fea8-4979-b5ce-bce9222e9ac5"
   },
   {
     "title": "Java Рок Стар Митап",
@@ -285,7 +302,8 @@
     "registration_url": null,
     "cost": "Бесплатно",
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "e57afed7-fea8-4979-b5ce-bce9222e9ac5"
   },
   {
     "title": "ML & Data Meetup от RWB Tech",
@@ -301,7 +319,8 @@
     "registration_url": null,
     "cost": "Бесплатно",
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "e57afed7-fea8-4979-b5ce-bce9222e9ac5"
   },
   {
     "title": "TechSup Meetup × YADRO",
@@ -317,7 +336,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "e57afed7-fea8-4979-b5ce-bce9222e9ac5"
   },
   {
     "title": "«60 секунд»: Битва брендов",
@@ -333,7 +353,8 @@
     "registration_url": null,
     "cost": "800 ₽",
     "latitude": 55.772179,
-    "longitude": 37.600675
+    "longitude": 37.600675,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "«60 секунд»: лига новичков",
@@ -349,7 +370,8 @@
     "registration_url": null,
     "cost": "800 ₽",
     "latitude": 55.731445,
-    "longitude": 37.627544
+    "longitude": 37.627544,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "«Квиз, плиз!» — с вариантами ответов",
@@ -365,7 +387,8 @@
     "registration_url": null,
     "cost": "800 ₽",
     "latitude": 55.779201,
-    "longitude": 37.591126
+    "longitude": 37.591126,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "«100 хитов» — музыкальный квиз",
@@ -381,7 +404,8 @@
     "registration_url": null,
     "cost": "900 ₽",
     "latitude": 55.7611218,
-    "longitude": 37.6244431
+    "longitude": 37.6244431,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "«Мозгва»: игра для новичков",
@@ -397,7 +421,8 @@
     "registration_url": null,
     "cost": "800 ₽",
     "latitude": 55.7352602,
-    "longitude": 37.5845948
+    "longitude": 37.5845948,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "WHOIS: вселенная Гарри Поттера",
@@ -413,7 +438,8 @@
     "registration_url": null,
     "cost": "1000 ₽",
     "latitude": 55.7521391,
-    "longitude": 37.5865923
+    "longitude": 37.5865923,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "Squiz: «Цена вопроса»",
@@ -429,7 +455,8 @@
     "registration_url": null,
     "cost": "790 ₽",
     "latitude": 55.731445,
-    "longitude": 37.627544
+    "longitude": 37.627544,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "«Верните мой 2007-й»",
@@ -445,7 +472,8 @@
     "registration_url": null,
     "cost": "700 ₽",
     "latitude": 55.8468549,
-    "longitude": 37.3575006
+    "longitude": 37.3575006,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "Squiz Mix",
@@ -456,12 +484,13 @@
     "end_time": null,
     "timezone": "Europe/Moscow",
     "location_name": "Summer Punch",
-    "address": null,
+    "address": "Москва, Столешников переулок, 8",
     "website_url": "https://squiz.ru/game/msk-skviz-miks-12-1",
     "registration_url": null,
     "cost": "790 ₽",
-    "latitude": 55.7623321,
-    "longitude": 37.613022
+    "latitude": 55.762232,
+    "longitude": 37.612865,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "Squiz: лига новичков",
@@ -477,7 +506,8 @@
     "registration_url": null,
     "cost": "790 ₽",
     "latitude": 55.7276486,
-    "longitude": 37.6215513
+    "longitude": 37.6215513,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "«Бинго FM» — музыкальное лото",
@@ -493,7 +523,8 @@
     "registration_url": null,
     "cost": "890 ₽",
     "latitude": 55.7521391,
-    "longitude": 37.5865923
+    "longitude": 37.5865923,
+    "category_id": "dd3e3f2d-c620-41ed-ab5e-6dd667e6c13b"
   },
   {
     "title": "WHOIS: «Классика: Миллениалы»",
@@ -504,12 +535,13 @@
     "end_time": null,
     "timezone": "Europe/Moscow",
     "location_name": "Summer Punch",
-    "address": null,
+    "address": "Москва, Столешников переулок, 8",
     "website_url": "https://msk.quizwhois.ru/games/zakrytie-osennego-sezona-klassika-millenialy",
     "registration_url": null,
     "cost": "1000 ₽",
-    "latitude": 55.7623321,
-    "longitude": 37.613022
+    "latitude": 55.762232,
+    "longitude": 37.612865,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "Классический Squiz",
@@ -525,7 +557,8 @@
     "registration_url": null,
     "cost": "790 ₽",
     "latitude": 55.759162,
-    "longitude": 37.644376
+    "longitude": 37.644376,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "Squiz: «Путешествия»",
@@ -541,7 +574,8 @@
     "registration_url": null,
     "cost": "790 ₽",
     "latitude": 55.7653264,
-    "longitude": 37.6309256
+    "longitude": 37.6309256,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "WHOIS: «Кинчик и Музончик»",
@@ -557,7 +591,8 @@
     "registration_url": null,
     "cost": "1000 ₽",
     "latitude": 55.755809,
-    "longitude": 37.633526
+    "longitude": 37.633526,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "Squiz: «Угадай мелодию»",
@@ -573,7 +608,8 @@
     "registration_url": null,
     "cost": "790 ₽",
     "latitude": 55.7276486,
-    "longitude": 37.6215513
+    "longitude": 37.6215513,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "Squiz: «Гарри Поттер»",
@@ -589,7 +625,8 @@
     "registration_url": null,
     "cost": "790 ₽",
     "latitude": 55.7521391,
-    "longitude": 37.5865923
+    "longitude": 37.5865923,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "«Русские хиты 2010-х»",
@@ -605,7 +642,8 @@
     "registration_url": null,
     "cost": "700 ₽",
     "latitude": 55.8468549,
-    "longitude": 37.3575006
+    "longitude": 37.3575006,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "«Русский рок»",
@@ -621,7 +659,8 @@
     "registration_url": null,
     "cost": "700 ₽",
     "latitude": 55.8527276,
-    "longitude": 37.3510292
+    "longitude": 37.3510292,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "«Про кино: Новогоднее настроение»",
@@ -637,7 +676,8 @@
     "registration_url": null,
     "cost": "700 ₽",
     "latitude": 55.8468549,
-    "longitude": 37.3575006
+    "longitude": 37.3575006,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "Соционическая мафия",
@@ -653,7 +693,8 @@
     "registration_url": null,
     "cost": "Бесплатно",
     "latitude": 55.7766041,
-    "longitude": 37.6441399
+    "longitude": 37.6441399,
+    "category_id": "dd3e3f2d-c620-41ed-ab5e-6dd667e6c13b"
   },
   {
     "title": "Настольные игры на ПРИВОЗе",
@@ -669,7 +710,8 @@
     "registration_url": null,
     "cost": "Бесплатно",
     "latitude": 55.6867517,
-    "longitude": 37.8520106
+    "longitude": 37.8520106,
+    "category_id": "dd3e3f2d-c620-41ed-ab5e-6dd667e6c13b"
   },
   {
     "title": "Мафия с разборами",
@@ -685,7 +727,8 @@
     "registration_url": null,
     "cost": "Бесплатно",
     "latitude": 55.7771569,
-    "longitude": 37.6599262
+    "longitude": 37.6599262,
+    "category_id": "dd3e3f2d-c620-41ed-ab5e-6dd667e6c13b"
   },
   {
     "title": "Мастерская «Солёная снежинка»",
@@ -701,7 +744,8 @@
     "registration_url": null,
     "cost": "Бесплатно",
     "latitude": 55.7948354,
-    "longitude": 37.6133911
+    "longitude": 37.6133911,
+    "category_id": "00000000-0000-4000-8000-000000000100"
   },
   {
     "title": "«Ёжегодный квиз»",
@@ -717,7 +761,8 @@
     "registration_url": null,
     "cost": "Бесплатно",
     "latitude": 55.7665364,
-    "longitude": 37.5909165
+    "longitude": 37.5909165,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "Настолки на английском",
@@ -733,7 +778,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": 55.7815096,
-    "longitude": 37.5985008
+    "longitude": 37.5985008,
+    "category_id": "dd3e3f2d-c620-41ed-ab5e-6dd667e6c13b"
   },
   {
     "title": "Клуб настольных игр",
@@ -749,7 +795,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": 55.7756127,
-    "longitude": 37.5443055
+    "longitude": 37.5443055,
+    "category_id": "dd3e3f2d-c620-41ed-ab5e-6dd667e6c13b"
   },
   {
     "title": "Квиз «Киномузигра»",
@@ -765,7 +812,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": 55.871602,
-    "longitude": 37.690111
+    "longitude": 37.690111,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "Игротека «Лев в игре»",
@@ -781,7 +829,8 @@
     "registration_url": null,
     "cost": "Бесплатно",
     "latitude": 55.834603,
-    "longitude": 37.628532
+    "longitude": 37.628532,
+    "category_id": "dd3e3f2d-c620-41ed-ab5e-6dd667e6c13b"
   },
   {
     "title": "Большая игротека «Играем с нами!»",
@@ -797,7 +846,8 @@
     "registration_url": null,
     "cost": "Бесплатно",
     "latitude": 55.7758184,
-    "longitude": 37.6927227
+    "longitude": 37.6927227,
+    "category_id": "dd3e3f2d-c620-41ed-ab5e-6dd667e6c13b"
   },
   {
     "title": "Настолки «Детективные истории»",
@@ -813,7 +863,8 @@
     "registration_url": null,
     "cost": "Бесплатно",
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "dd3e3f2d-c620-41ed-ab5e-6dd667e6c13b"
   },
   {
     "title": "Новогодний киномузыкальный квиз",
@@ -829,7 +880,8 @@
     "registration_url": null,
     "cost": "Бесплатно",
     "latitude": 55.8193806,
-    "longitude": 37.516435
+    "longitude": 37.516435,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "Литературный квиз",
@@ -845,7 +897,8 @@
     "registration_url": null,
     "cost": "Бесплатно",
     "latitude": 55.7010091,
-    "longitude": 37.6253067
+    "longitude": 37.6253067,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "Фестиваль молодёжного кино CTRL+FEST 2.0",
@@ -861,7 +914,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": 55.75363,
-    "longitude": 37.651385
+    "longitude": 37.651385,
+    "category_id": "618195e5-0d6f-427f-8f21-b870b190a5ac"
   },
   {
     "title": "Арт-бранч",
@@ -877,7 +931,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": 55.7603177,
-    "longitude": 37.6468208
+    "longitude": 37.6468208,
+    "category_id": "00000000-0000-4000-8000-000000000100"
   },
   {
     "title": "Мастер-класс «Мультфильм»",
@@ -893,7 +948,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": 55.8095843,
-    "longitude": 37.4023491
+    "longitude": 37.4023491,
+    "category_id": "00000000-0000-4000-8000-000000000100"
   },
   {
     "title": "Кинопросмотр «Суровое испытание»",
@@ -909,7 +965,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": 55.7495025,
-    "longitude": 37.6451029
+    "longitude": 37.6451029,
+    "category_id": "f853d8e6-dddd-429e-9d63-a7d6b895daf9"
   },
   {
     "title": "«Кино без барьеров» — короткометражки",
@@ -925,7 +982,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": 55.7483168,
-    "longitude": 37.6477317
+    "longitude": 37.6477317,
+    "category_id": "f853d8e6-dddd-429e-9d63-a7d6b895daf9"
   },
   {
     "title": "Киноклуб на английском",
@@ -941,7 +999,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": 55.7657204,
-    "longitude": 37.6086467
+    "longitude": 37.6086467,
+    "category_id": "f853d8e6-dddd-429e-9d63-a7d6b895daf9"
   },
   {
     "title": "Мастер-класс по японской иллюстрации",
@@ -957,7 +1016,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": 55.7449558,
-    "longitude": 37.66135
+    "longitude": 37.66135,
+    "category_id": "00000000-0000-4000-8000-000000000100"
   },
   {
     "title": "Лекция «Живопись в кино: Соррентино»",
@@ -973,7 +1033,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": 55.7403066,
-    "longitude": 37.6300563
+    "longitude": 37.6300563,
+    "category_id": "00000000-0000-4000-8000-000000000100"
   },
   {
     "title": "Лекция «Новые тихие»: киноязык нулевых",
@@ -989,7 +1050,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": 55.7144688,
-    "longitude": 37.6578813
+    "longitude": 37.6578813,
+    "category_id": "00000000-0000-4000-8000-000000000100"
   },
   {
     "title": "Лепка ёлочных игрушек",
@@ -1005,7 +1067,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": 55.6333639,
-    "longitude": 37.7669422
+    "longitude": 37.7669422,
+    "category_id": "00000000-0000-4000-8000-000000000100"
   },
   {
     "title": "Живопись по мотивам Матисса",
@@ -1021,7 +1084,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": 55.7449558,
-    "longitude": 37.66135
+    "longitude": 37.66135,
+    "category_id": "00000000-0000-4000-8000-000000000100"
   },
   {
     "title": "«Кукла» Эрнста Любича — показ с обсуждением",
@@ -1037,7 +1101,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": 55.731475,
-    "longitude": 37.6520882
+    "longitude": 37.6520882,
+    "category_id": "f853d8e6-dddd-429e-9d63-a7d6b895daf9"
   },
   {
     "title": "Мастерская «Новогодняя игрушка»",
@@ -1053,7 +1118,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": 55.7948354,
-    "longitude": 37.6133911
+    "longitude": 37.6133911,
+    "category_id": "00000000-0000-4000-8000-000000000100"
   },
   {
     "title": "Музыкальный вечер «Мне нужно петь!»",
@@ -1069,7 +1135,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": 55.7144688,
-    "longitude": 37.6578813
+    "longitude": 37.6578813,
+    "category_id": "847a71e8-7fa1-417c-92af-46f941f15972"
   },
   {
     "title": "ГУРМАН-FEST",
@@ -1085,7 +1152,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": 55.7397899,
-    "longitude": 37.6038412
+    "longitude": 37.6038412,
+    "category_id": "618195e5-0d6f-427f-8f21-b870b190a5ac"
   },
   {
     "title": "ОРИДЖ Гнездо",
@@ -1101,7 +1169,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "00000000-0000-4000-8000-000000000100"
   },
   {
     "title": "Маркет 4 сезона",
@@ -1117,7 +1186,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "a1df2d96-b608-4e68-8903-b8d80b85a93b"
   },
   {
     "title": "ФИЧА",
@@ -1133,7 +1203,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "00000000-0000-4000-8000-000000000100"
   },
   {
     "title": "Comic Con Игромир",
@@ -1149,7 +1220,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "618195e5-0d6f-427f-8f21-b870b190a5ac"
   },
   {
     "title": "Белая Ворона",
@@ -1165,7 +1237,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "00000000-0000-4000-8000-000000000100"
   },
   {
     "title": "4ceramics",
@@ -1181,7 +1254,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "a1df2d96-b608-4e68-8903-b8d80b85a93b"
   },
   {
     "title": "DraCon",
@@ -1197,7 +1271,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "618195e5-0d6f-427f-8f21-b870b190a5ac"
   },
   {
     "title": "DOMFANFEST",
@@ -1213,7 +1288,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "618195e5-0d6f-427f-8f21-b870b190a5ac"
   },
   {
     "title": "Косплей = Любовь",
@@ -1229,7 +1305,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "00000000-0000-4000-8000-000000000100"
   },
   {
     "title": "Ладья. Зимняя сказка",
@@ -1245,7 +1322,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "a1df2d96-b608-4e68-8903-b8d80b85a93b"
   },
   {
     "title": "ЗАРЯ",
@@ -1261,7 +1339,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "00000000-0000-4000-8000-000000000100"
   },
   {
     "title": "Local Ceramics Fest",
@@ -1277,7 +1356,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "618195e5-0d6f-427f-8f21-b870b190a5ac"
   },
   {
     "title": "ArtFlection",
@@ -1293,7 +1373,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "00000000-0000-4000-8000-000000000100"
   },
   {
     "title": "День Игр",
@@ -1309,7 +1390,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "618195e5-0d6f-427f-8f21-b870b190a5ac"
   },
   {
     "title": "Тогучи",
@@ -1325,7 +1407,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "618195e5-0d6f-427f-8f21-b870b190a5ac"
   },
   {
     "title": "Уникальные мастера и художники России",
@@ -1341,7 +1424,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "2614534e-8966-4d56-ba59-d34f9161627c"
   },
   {
     "title": "Маркет у моря",
@@ -1357,7 +1441,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "a1df2d96-b608-4e68-8903-b8d80b85a93b"
   },
   {
     "title": "Куклы и мишки Тедди",
@@ -1373,7 +1458,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "a1df2d96-b608-4e68-8903-b8d80b85a93b"
   },
   {
     "title": "Маркет 4 Сезона",
@@ -1389,7 +1475,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "a1df2d96-b608-4e68-8903-b8d80b85a93b"
   },
   {
     "title": "Маркет 4 Сезона",
@@ -1405,7 +1492,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "a1df2d96-b608-4e68-8903-b8d80b85a93b"
   },
   {
     "title": "Маркет у моря",
@@ -1421,7 +1509,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "a1df2d96-b608-4e68-8903-b8d80b85a93b"
   },
   {
     "title": "Попкорн маркет",
@@ -1437,13 +1526,14 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "a1df2d96-b608-4e68-8903-b8d80b85a93b"
   },
   {
     "title": "Security AI Talks",
     "description": "Security AI Talks.",
-    "start_date": "2026-12-16",
-    "end_date": "2026-12-16",
+    "start_date": "2026-12-18",
+    "end_date": "2026-12-18",
     "start_time": "18:00",
     "end_time": null,
     "timezone": "Europe/Moscow",
@@ -1453,7 +1543,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "e57afed7-fea8-4979-b5ce-bce9222e9ac5"
   },
   {
     "title": "Поговорим про инфру",
@@ -1469,7 +1560,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "e57afed7-fea8-4979-b5ce-bce9222e9ac5"
   },
   {
     "title": "Moscow QA #29",
@@ -1485,7 +1577,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "e57afed7-fea8-4979-b5ce-bce9222e9ac5"
   },
   {
     "title": "InfraDev Meetup #5: Human Intelligence Powered",
@@ -1501,7 +1594,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "e57afed7-fea8-4979-b5ce-bce9222e9ac5"
   },
   {
     "title": "Классическая игра #1031.2",
@@ -1517,7 +1611,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "Классический Сквиз #1032.2",
@@ -1533,7 +1628,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "Классический квиз #1031.3",
@@ -1549,7 +1645,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "Лига новичков #239.1",
@@ -1565,7 +1662,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "90-е, 2000-е",
@@ -1581,7 +1679,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "Тематический",
@@ -1597,7 +1696,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "Русские хиты",
@@ -1613,7 +1713,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "Party 18+ XXL",
@@ -1629,7 +1730,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "Гарри Поттер. Большой спешл",
@@ -1645,7 +1747,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "Сериалы. Кино. Музыка. Лайт #21.1",
@@ -1661,7 +1764,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36"
   },
   {
     "title": "Русский художник Иван Лубенников",
@@ -1677,7 +1781,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "2614534e-8966-4d56-ba59-d34f9161627c"
   },
   {
     "title": "Природа фотографии",
@@ -1693,7 +1798,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "2614534e-8966-4d56-ba59-d34f9161627c"
   },
   {
     "title": "Александр Иванов. Библейские эскизы. Чудеса и проповеди Христа",
@@ -1709,7 +1815,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "2614534e-8966-4d56-ba59-d34f9161627c"
   },
   {
     "title": "Учитель и ученица. Василий Матэ и Анна Остроумова-Лебедева",
@@ -1725,7 +1832,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "2614534e-8966-4d56-ba59-d34f9161627c"
   },
   {
     "title": "Павел Третьяков и Василий Поленов",
@@ -1741,7 +1849,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "2614534e-8966-4d56-ba59-d34f9161627c"
   },
   {
     "title": "Яков Брюс: шотландский гений Петровской эпохи",
@@ -1757,7 +1866,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "2614534e-8966-4d56-ba59-d34f9161627c"
   },
   {
     "title": "Иван Билибин. Сказка. Сцена. Судьба",
@@ -1773,7 +1883,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "2614534e-8966-4d56-ba59-d34f9161627c"
   },
   {
     "title": "Там лебеди живут...",
@@ -1789,7 +1900,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "2614534e-8966-4d56-ba59-d34f9161627c"
   },
   {
     "title": "Полководец",
@@ -1805,7 +1917,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "2614534e-8966-4d56-ba59-d34f9161627c"
   },
   {
     "title": "Искусство про еду",
@@ -1821,7 +1934,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "2614534e-8966-4d56-ba59-d34f9161627c"
   },
   {
     "title": "Гала-концерт IV фестиваля Звезда Рождества",
@@ -1837,7 +1951,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "847a71e8-7fa1-417c-92af-46f941f15972"
   },
   {
     "title": "Амадей",
@@ -1853,7 +1968,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "420a1e65-91b1-4e54-90d0-8e4cf85a2b8f"
   },
   {
     "title": "Мёртвые души",
@@ -1869,7 +1985,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "420a1e65-91b1-4e54-90d0-8e4cf85a2b8f"
   },
   {
     "title": "Гадкий утёнок",
@@ -1885,7 +2002,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "420a1e65-91b1-4e54-90d0-8e4cf85a2b8f"
   },
   {
     "title": "Сделка",
@@ -1901,7 +2019,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "420a1e65-91b1-4e54-90d0-8e4cf85a2b8f"
   },
   {
     "title": "Игра по правилам и без",
@@ -1917,7 +2036,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "420a1e65-91b1-4e54-90d0-8e4cf85a2b8f"
   },
   {
     "title": "Показ фильма-оперы Дж. Пуччини Тоска",
@@ -1933,7 +2053,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "f853d8e6-dddd-429e-9d63-a7d6b895daf9"
   },
   {
     "title": "Roblox",
@@ -1949,7 +2070,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "00000000-0000-4000-8000-000000000100"
   },
   {
     "title": "Игра Cashflow: тренировка финансового мышления",
@@ -1965,7 +2087,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "dd3e3f2d-c620-41ed-ab5e-6dd667e6c13b"
   },
   {
     "title": "Шахматный турнир Ход истории",
@@ -1981,7 +2104,8 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "dd3e3f2d-c620-41ed-ab5e-6dd667e6c13b"
   },
   {
     "title": "Мафия и нежные чувства",
@@ -1997,6 +2121,7 @@
     "registration_url": null,
     "cost": null,
     "latitude": null,
-    "longitude": null
+    "longitude": null,
+    "category_id": "dd3e3f2d-c620-41ed-ab5e-6dd667e6c13b"
   }
 ]
