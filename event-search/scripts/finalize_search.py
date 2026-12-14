@@ -1,4 +1,4 @@
-"""Validate and preserve one completed search, then remove its temporary files."""
+"""Publish incremental and complete exports only after the enrichment audit passes."""
 import argparse
 import hashlib
 import json
@@ -8,30 +8,20 @@ import subprocess
 from pathlib import Path
 from search_state import read, write, merge, merge_locations
 from categories import load_categories, apply_categories
+from search_exports import backlog, export_state, changes, moment, active, require_review, REVIEW_FIELDS, placeholder, zone
 
 ROOT = Path(__file__).resolve().parents[2]
 SEARCH = ROOT / 'event-search'
 
 
-def copy_checked(source, target):
-    # Refuse overwrites. A failed/incomplete finalization can be inspected safely.
-    if target.exists():
-        raise ValueError(f'Already exists: {target}')
-    target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(source, target)
-    if hashlib.sha256(source.read_bytes()).digest() != hashlib.sha256(target.read_bytes()).digest():
-        raise ValueError(f'Copy verification failed: {target}')
-
-
 def validate_import(path):
-    validation = subprocess.run([
+    result = subprocess.run([
         'node', '--experimental-strip-types', '--input-type=module', '-e',
         "import fs from 'node:fs'; import {parseEvents,missingEventFields} from './src/events-import.ts'; "
         "const rows=parseEvents(fs.readFileSync(process.argv[1],'utf8'),true); "
         "console.log(JSON.stringify({total:rows.length,drafts:rows.filter(r=>missingEventFields(r).length).length}));",
-        str(path),
-    ], cwd=ROOT, check=True, capture_output=True, text=True)
-    return json.loads(validation.stdout)
+        str(path)], cwd=ROOT, check=True, capture_output=True, text=True)
+    return json.loads(result.stdout)
 
 
 def finalize(run_id):
@@ -40,84 +30,129 @@ def finalize(run_id):
     tmp = (SEARCH / 'tmp').resolve()
     folder = tmp / run_id
     if folder.resolve().parent != tmp or folder.is_symlink():
-        raise ValueError('Run must be a direct child of event-search/tmp')
-    required = ['run.json', 'candidates.json', 'enriched.json', 'index.json', 'events-import.json', 'report.md']
+        raise ValueError('Unsafe run directory')
+    required = ['run.json', 'baseline.json', 'recheck-plan.json', 'candidates.json',
+                'enriched.json', 'index.json', 'events-import.json', 'report.md']
     for name in required:
-        path = folder / name
-        if not path.is_file():
-            raise ValueError(f'Missing required file: {path}')
-    # Reject symlinks/junctions anywhere before copying or deleting anything.
-    paths = list(folder.rglob('*'))
-    for path in [folder, *paths]:
-        if path.is_symlink() or getattr(path, 'is_junction', lambda: False)() or not path.resolve().is_relative_to(tmp / run_id):
+        if not (folder / name).is_file():
+            raise ValueError(f'Missing required file: {name}; start with prepare_search.py')
+    for path in [folder, *folder.rglob('*')]:
+        if path.is_symlink() or getattr(path, 'is_junction', lambda: False)() or not path.resolve().is_relative_to(folder):
             raise ValueError(f'Unsafe path: {path}')
-    run = json.loads((folder / 'run.json').read_text(encoding='utf-8'))
-    if run.get('status') != 'complete':
-        raise ValueError('Only a completed search can be finalized')
-    for name in required:
-        if name.endswith('.json'):
-            json.loads((folder / name).read_text(encoding='utf-8'))
-    # Validate raw text before JSON rewriting can hide duplicate keys or bad types.
+    run = read(folder / 'run.json', {})
+    if run.get('protocol_version') != 2 or run.get('status') != 'complete':
+        raise ValueError('A completed protocol_version=2 search is required')
+    started = moment(run['started_at'])
+    finished = moment(run['final_time_filter_at'])
+    if finished < started:
+        raise ValueError('Final time precedes search start')
+    baseline = read(folder / 'baseline.json', {})
+    original = read(SEARCH / 'events.json', {'version': 1, 'events': []})
+    if original != baseline['memory']:
+        raise ValueError('Registry changed during search; reconcile and restart without losing research')
+    plan = backlog(original, started)
+    if read(folder / 'recheck-plan.json', []) != plan:
+        raise ValueError('Recheck plan does not match the frozen registry baseline')
     validate_import(folder / 'events-import.json')
-    outputs = ROOT / 'events-import'
-    final_json = outputs / f'{run_id}.json'
-    final_report = outputs / f'{run_id}.md'
-    if final_json.exists() or final_report.exists():
-        raise ValueError('Output/history already exists; refusing overwrite and keeping tmp')
-    enriched = read(folder / 'enriched.json', [])
-    index = read(folder / 'index.json', [])
+    enriched, index, rows = (read(folder / f, []) for f in ('enriched.json', 'index.json', 'events-import.json'))
     candidates = read(folder / 'candidates.json', [])
-    rows = read(folder / 'events-import.json', [])
-    if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
-        raise ValueError('events-import.json must be an array of event objects')
-    if not isinstance(enriched, list) or not isinstance(index, list):
-        raise ValueError('enriched.json and index.json must be arrays')
-    keys = [item['key'] for item in enriched]
-    if len(set(keys)) != len(keys):
-        raise ValueError('Duplicate research keys')
-    if not isinstance(candidates, list) or not {item['key'] for item in candidates}.issubset(keys):
-        raise ValueError('Every candidate needs an enriched or deferred research record before cleanup')
-    if sorted(item['position'] for item in index) != list(range(1, len(rows) + 1)):
-        raise ValueError('Export index must cover every output row exactly once')
-    for item in index:
-        if item['key'] not in keys:
-            raise ValueError('Export index references missing enriched event')
-    if len({item['key'] for item in index}) != len(index):
-        raise ValueError('An event key may appear only once in the export index')
+    if not all(isinstance(v, list) for v in (enriched, index, rows, candidates)):
+        raise ValueError('Working data must be arrays')
+    keys = [r['key'] for r in enriched]
+    if len(set(keys)) != len(keys) or not {r['key'] for r in candidates}.issubset(keys):
+        raise ValueError('Every candidate needs a unique researched or deferred record')
+    if sorted(r['position'] for r in index) != list(range(1, len(rows) + 1)):
+        raise ValueError('Working export index must cover every row')
+    if len({r['key'] for r in index}) != len(index) or any(r['key'] not in keys for r in index):
+        raise ValueError('Invalid export index keys')
     enriched, index, rows = apply_categories(enriched, index, rows, load_categories(SEARCH / 'categories.json'))
-    write(folder / 'events-import.json', rows)
-    counts = validate_import(folder / 'events-import.json')
-    write(folder / 'enriched.json', enriched)
-    write(folder / 'index.json', index)
-    for item in enriched:
-        entry = next((i for i in index if i['key'] == item['key']), None)
-        if entry:
-            item['export'] = dict(file=final_json.relative_to(ROOT).as_posix(), position=entry['position'])
-    memory = merge(read(SEARCH / 'events.json', {'version': 1, 'events': []}), enriched, run_id)
-    locations = merge_locations(
-        read(SEARCH / 'locations.json', {'version': 1, 'locations': [], 'query_cache': {}}),
-        enriched, memory, read(folder / 'geocoding.json', []), run_id)
-    copy_checked(folder / 'events-import.json', final_json)
-    copy_checked(folder / 'report.md', final_report)
-    manifest = dict(run_id=run_id, import_file=final_json.relative_to(ROOT).as_posix(),
-                    report_file=final_report.relative_to(ROOT).as_posix(), validation=counts,
-                    import_sha256=hashlib.sha256(final_json.read_bytes()).hexdigest())
-    # Persist useful evidence before cleaning temporary files. Each write is atomic.
+    records = {r['key']: r for r in enriched}
+    for item in index:
+        if rows[item['position'] - 1] != records[item['key']]['event']:
+            raise ValueError('Working JSON and enriched event disagree')
+    memory = merge(original, enriched, run_id)
+    identities = {k: r for r in memory['events'] for k in [r['key'], *r.get('aliases', [])]}
+    for task in plan:
+        current = identities[task['key']]
+        if not active(current['event'], finished):
+            continue
+        record = next((records[k] for k in [current['key'], *current.get('aliases', [])] if k in records), None)
+        if record is None:
+            raise ValueError(f'Missing repeated enrichment: {task["key"]}')
+        require_review(record, task['missing_fields'], started, finished)
+    old_keys = {k for r in original['events'] for k in [r['key'], *r.get('aliases', [])]}
+    for record in enriched:
+        if record['key'] not in old_keys and active(record['event'], finished):
+            require_review(record, REVIEW_FIELDS, started, finished)
+        current = identities[record['key']]
+        if record.get('disposition') != 'possible_rescheduled_existing':
+            current['category_name'] = record['category_name']
+            if placeholder(current['event']) and current['event'].get('description'):
+                current.setdefault('history', []).append(dict(
+                    run_id=run_id, checked_at=record.get('checked_at'),
+                    changes={'description': {'before': current['event']['description'], 'after': ''}},
+                    reason='Title-only description cleared after information review'))
+                current['event']['description'] = ''
+    full = export_state(memory, finished)
+    previous = baseline['previous']['events']
+    # Preserve stable identity when an existing canonical key was supplied via an alias.
+    previous = [dict(r, key=identities[r['key']]['key']) if r['key'] in identities else r for r in previous]
+    delta = changes(previous, full)
+    locations = merge_locations(read(SEARCH / 'locations.json', {'version': 1, 'locations': [], 'query_cache': {}}),
+                                enriched, memory, read(folder / 'geocoding.json', []), run_id)
+    outputs = ROOT / 'events-import'
+    files = {kind: outputs / f'{run_id}-{kind}.json' for kind in ('incremental', 'full')}
+    report_path = outputs / f'{run_id}.md'
+    if any(p.exists() for p in [*files.values(), report_path]):
+        raise ValueError('Output already exists; keeping temporary research')
+    manifest = dict(run_id=run_id, report_file=report_path.relative_to(ROOT).as_posix(), exports={})
+    for kind, entries in [('incremental', delta), ('full', full)]:
+        staged = folder / f'{kind}.json'
+        write(staged, [r['event'] for r in entries])
+        counts = validate_import(staged)
+        manifest['exports'][kind] = dict(file=files[kind].relative_to(ROOT).as_posix(),
+                                        validation=counts, sha256=hashlib.sha256(staged.read_bytes()).hexdigest())
+        for pos, entry in enumerate(entries, 1):
+            identities[entry['key']].setdefault('exports', []).append(dict(file=manifest['exports'][kind]['file'], position=pos))
+    manifest['changes'] = [dict(key=r['key'], change=r['change'], changed_fields=r['changed_fields']) for r in delta]
+    manifest['rechecked'] = [t['key'] for t in plan if active(identities[t['key']]['event'], finished)]
+    report = (folder / 'report.md').read_text(encoding='utf-8')
+    report += '\n\n## Автоматическая проверка выпуска\n\n'
+    for kind in ('incremental', 'full'):
+        item = manifest['exports'][kind]
+        report += f'- [{kind}]({files[kind].name}): {item["validation"]["total"]} событий, {item["validation"]["drafts"]} черновиков.\n'
+    report += '\nИнкремент содержит целые новые/изменённые карточки, а не патчи. Импорт добавляет записи: изменённые существующие события автоматически не обновляются; сверять ключи и изменения ниже. Не загружать оба набора совместно.\n\n'
+    report += '| Набор | № | Ключ | Изменение |\n| --- | --- | --- | --- |\n'
+    delta_keys = {r['key']: r['change'] for r in delta}
+    for kind, entries in [('incremental', delta), ('full', full)]:
+        for pos, entry in enumerate(entries, 1):
+            report += f'| {kind} | {pos} | {entry["key"]} | {delta_keys.get(entry["key"], "unchanged")} |\n'
+    unknown = [r['key'] for r in full if not r['event']['start_date'] or
+               (r['event']['end_date'] == finished.astimezone(zone(r['event']['timezone'])).date().isoformat()
+                and not r['event']['end_time'])]
+    report += '\nДаты/окончание требуют уточнения: ' + (', '.join(unknown) or 'нет') + '.\n'
+    # All checks finish before publishing or changing shared memory.
+    for kind, target in files.items():
+        shutil.copyfile(folder / f'{kind}.json', target)
+        if hashlib.sha256(target.read_bytes()).hexdigest() != manifest['exports'][kind]['sha256']:
+            raise ValueError('Output copy verification failed')
+    report_path.write_text(report, encoding='utf-8')
     write(SEARCH / 'events.json', memory)
     write(SEARCH / 'locations.json', locations)
+    write(SEARCH / 'export-state.json', dict(version=1, run_id=run_id, checked_at=finished.isoformat(), events=full))
     write(SEARCH / 'last-run.json', dict(**{k: v for k, v in run.items() if k not in ('outputs', 'candidates', 'finalized')},
                                        outputs=manifest, candidates=candidates, finalized=True))
-    # Delete only the checked run directory, never tmp as a whole or other runs.
-    for path in sorted(paths, key=lambda p: len(p.parts), reverse=True):
+    for path in sorted(folder.rglob('*'), key=lambda p: len(p.parts), reverse=True):
         if path.is_dir():
             path.rmdir()
         else:
             path.unlink()
     folder.rmdir()
     print(json.dumps(manifest, ensure_ascii=False))
+    return manifest
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('run_id', help='Completed directory name under event-search/tmp')
+    parser.add_argument('run_id')
     finalize(parser.parse_args().run_id)

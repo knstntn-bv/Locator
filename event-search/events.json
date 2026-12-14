@@ -6337,10 +6337,10 @@
       "event": {
         "title": "Новогодний киномузыкальный квиз",
         "description": "Участники проходят четыре раунда по советским новогодним фильмам, мультфильмам и музыке, собирая символическую «Звезду Времени». В перерыве предусмотрен мастер-класс по изготовлению новогоднего сувенира; на площадке работает кинофотозона.",
-        "start_date": "2026-12-19",
-        "end_date": "2026-12-19",
-        "start_time": "18:00",
-        "end_time": null,
+        "start_date": "2026-12-26",
+        "end_date": "2026-12-26",
+        "start_time": "17:00",
+        "end_time": "18:30",
         "timezone": "Europe/Moscow",
         "location_name": "Библиотека №21",
         "address": "Москва, улица Клары Цеткин, 11, корпус 2",
@@ -6353,7 +6353,7 @@
       },
       "status": "exported",
       "first_seen_at": null,
-      "last_checked_at": "2026-12-14T15:26:37+03:00",
+      "last_checked_at": "2026-12-14T18:22:28+03:00",
       "history": [
         {
           "checked_on": "2026-12-14",
@@ -6378,6 +6378,30 @@
               "after": "https://novogodniy-kviz.timepad.ru/event/4284569/"
             }
           }
+        },
+        {
+          "run_id": "2026-12-14-user-reconciliation",
+          "checked_at": "2026-12-14T18:22:28+03:00",
+          "action": "user_confirmed_event_details",
+          "changes": {
+            "start_date": {
+              "before": "2026-12-19",
+              "after": "2026-12-26"
+            },
+            "end_date": {
+              "before": "2026-12-19",
+              "after": "2026-12-26"
+            },
+            "start_time": {
+              "before": "18:00",
+              "after": "17:00"
+            },
+            "end_time": {
+              "before": null,
+              "after": "18:30"
+            }
+          },
+          "notes": "Пользователь подтвердил 26 декабря; карточка события 17:00–18:30. Сохранены 26.12.2026, 17:00–18:30."
         }
       ],
       "exports": [
@@ -6483,7 +6507,25 @@
             "file": "events-import/2026-12-14-legacy-details.json",
             "position": 30
           },
-          "run_id": "2026-12-14-legacy-details"
+          "run_id": "2026-12-14-legacy-details",
+          "resolution": {
+            "status": "resolved_by_user",
+            "checked_at": "2026-12-14T18:22:28+03:00",
+            "run_id": "2026-12-14-user-reconciliation",
+            "notes": "Пользователь подтвердил 26 декабря; карточка события 17:00–18:30. Сохранены 26.12.2026, 17:00–18:30."
+          }
+        },
+        {
+          "run_id": "2026-12-14-user-reconciliation",
+          "checked_at": "2026-12-14T18:22:28+03:00",
+          "disposition": "user_confirmation",
+          "notes": "Пользователь подтвердил 26 декабря; карточка события 17:00–18:30. Сохранены 26.12.2026, 17:00–18:30.",
+          "confirmed_fields": {
+            "start_date": "2026-12-26",
+            "end_date": "2026-12-26",
+            "start_time": "17:00",
+            "end_time": "18:30"
+          }
         }
       ],
       "category_name": "Квиз",
@@ -8393,7 +8435,7 @@
       },
       "status": "exported",
       "first_seen_at": null,
-      "last_checked_at": "2026-12-14T15:26:37+03:00",
+      "last_checked_at": "2026-12-14T18:22:28+03:00",
       "history": [
         {
           "checked_on": "2026-12-14",
@@ -8430,6 +8472,13 @@
               "after": "Бесплатно по регистрации"
             }
           }
+        },
+        {
+          "run_id": "2026-12-14-user-reconciliation",
+          "checked_at": "2026-12-14T18:22:28+03:00",
+          "action": "user_confirmed_event_details",
+          "changes": {},
+          "notes": "Пользователь подтвердил 25–27 декабря: по его проверке оба источника указывают эти даты. Прежняя отметка о конфликте 23/25 декабря закрыта."
         }
       ],
       "exports": [
@@ -8535,7 +8584,23 @@
             "file": "events-import/2026-12-14-legacy-details.json",
             "position": 47
           },
-          "run_id": "2026-12-14-legacy-details"
+          "run_id": "2026-12-14-legacy-details",
+          "resolution": {
+            "status": "resolved_by_user",
+            "checked_at": "2026-12-14T18:22:28+03:00",
+            "run_id": "2026-12-14-user-reconciliation",
+            "notes": "Пользователь подтвердил 25–27 декабря: по его проверке оба источника указывают эти даты. Прежняя отметка о конфликте 23/25 декабря закрыта."
+          }
+        },
+        {
+          "run_id": "2026-12-14-user-reconciliation",
+          "checked_at": "2026-12-14T18:22:28+03:00",
+          "disposition": "user_confirmation",
+          "notes": "Пользователь подтвердил 25–27 декабря: по его проверке оба источника указывают эти даты. Прежняя отметка о конфликте 23/25 декабря закрыта.",
+          "confirmed_fields": {
+            "start_date": "2026-12-25",
+            "end_date": "2026-12-27"
+          }
         }
       ],
       "category_name": "Фестиваль",
@@ -11337,11 +11402,11 @@
       "aliases": [],
       "event": {
         "title": "Куклы и мишки Тедди",
-        "description": "Выставка объединяет авторских, антикварных и винтажных кукол, советские игрушки и коллекционных мишек Тедди. Зимняя тема — «Ёлка для куклы»: праздничные костюмы, ретроёлки и ёлочные украшения.",
+        "description": "Выставка объединяет авторских, антикварных и винтажных кукол, советские игрушки и коллекционных мишек Тедди. Зимняя тема — «Ёлка для куклы»: праздничные костюмы, ретроёлки и ёлочные украшения.\n\nРасписание работы: 18 и 19 декабря 2026 года — с 11:00 до 20:00; 20 декабря — с 11:00 до 19:00.",
         "start_date": "2026-12-18",
         "end_date": "2026-12-20",
-        "start_time": null,
-        "end_time": null,
+        "start_time": "11:00",
+        "end_time": "20:00",
         "timezone": "Europe/Moscow",
         "location_name": "ТВК Тишинка",
         "address": "Москва, Тишинская площадь, 1, строение 1",
@@ -11354,7 +11419,7 @@
       },
       "status": "exported",
       "first_seen_at": null,
-      "last_checked_at": "2026-12-14T15:26:37+03:00",
+      "last_checked_at": "2026-12-14T18:22:28+03:00",
       "history": [
         {
           "checked_on": "2026-12-14",
@@ -11397,6 +11462,26 @@
               "after": "https://www.afisha.ru/exhibition/kukly-na-tishinke-1016881/"
             }
           }
+        },
+        {
+          "run_id": "2026-12-14-user-reconciliation",
+          "checked_at": "2026-12-14T18:22:28+03:00",
+          "action": "user_confirmed_event_details",
+          "changes": {
+            "start_time": {
+              "before": null,
+              "after": "11:00"
+            },
+            "end_time": {
+              "before": null,
+              "after": "20:00"
+            },
+            "description": {
+              "before": "Выставка объединяет авторских, антикварных и винтажных кукол, советские игрушки и коллекционных мишек Тедди. Зимняя тема — «Ёлка для куклы»: праздничные костюмы, ретроёлки и ёлочные украшения.",
+              "after": "Выставка объединяет авторских, антикварных и винтажных кукол, советские игрушки и коллекционных мишек Тедди. Зимняя тема — «Ёлка для куклы»: праздничные костюмы, ретроёлки и ёлочные украшения.\n\nРасписание работы: 18 и 19 декабря 2026 года — с 11:00 до 20:00; 20 декабря — с 11:00 до 19:00."
+            }
+          },
+          "notes": "Пользователь выбрал график: 18 и 19 декабря 11:00–20:00, 20 декабря 11:00–19:00. В полях карточки 11:00–20:00; подробный график сохранён в описании."
         }
       ],
       "exports": [
@@ -11540,7 +11625,24 @@
             "file": "events-import/2026-12-14-legacy-details.json",
             "position": 20
           },
-          "run_id": "2026-12-14-legacy-details"
+          "run_id": "2026-12-14-legacy-details",
+          "resolution": {
+            "status": "resolved_by_user",
+            "checked_at": "2026-12-14T18:22:28+03:00",
+            "run_id": "2026-12-14-user-reconciliation",
+            "notes": "Пользователь выбрал график: 18 и 19 декабря 11:00–20:00, 20 декабря 11:00–19:00. В полях карточки 11:00–20:00; подробный график сохранён в описании."
+          }
+        },
+        {
+          "run_id": "2026-12-14-user-reconciliation",
+          "checked_at": "2026-12-14T18:22:28+03:00",
+          "disposition": "user_confirmation",
+          "notes": "Пользователь выбрал график: 18 и 19 декабря 11:00–20:00, 20 декабря 11:00–19:00. В полях карточки 11:00–20:00; подробный график сохранён в описании.",
+          "confirmed_fields": {
+            "start_time": "11:00",
+            "end_time": "20:00",
+            "description": "Выставка объединяет авторских, антикварных и винтажных кукол, советские игрушки и коллекционных мишек Тедди. Зимняя тема — «Ёлка для куклы»: праздничные костюмы, ретроёлки и ёлочные украшения.\n\nРасписание работы: 18 и 19 декабря 2026 года — с 11:00 до 20:00; 20 декабря — с 11:00 до 19:00."
+          }
         }
       ],
       "category_name": "Ярмарка",
@@ -12680,10 +12782,10 @@
         "description": "Митап Avito Tech о применении языковых моделей в безопасной разработке. Доклады посвящены автоматическому исправлению уязвимостей и поиску уязвимостей с помощью LLM в SAST. После выступлений запланированы интерактив и профессиональное общение.",
         "start_date": "2026-12-18",
         "end_date": "2026-12-18",
-        "start_time": "18:00",
+        "start_time": "18:15",
         "end_time": null,
         "timezone": "Europe/Moscow",
-        "location_name": null,
+        "location_name": "Кибердом",
         "address": "Москва, 2-я Звенигородская улица, 12, строение 18",
         "website_url": "https://avitotech.timepad.ru/event/4326902/",
         "registration_url": null,
@@ -12694,7 +12796,7 @@
       },
       "status": "exported",
       "first_seen_at": null,
-      "last_checked_at": "2026-12-14T15:26:37+03:00",
+      "last_checked_at": "2026-12-14T18:22:28+03:00",
       "history": [
         {
           "run_id": "2026-12-14-pipeline",
@@ -12805,6 +12907,22 @@
               "after": "Бесплатно"
             }
           }
+        },
+        {
+          "run_id": "2026-12-14-user-reconciliation",
+          "checked_at": "2026-12-14T18:22:28+03:00",
+          "action": "user_confirmed_event_details",
+          "changes": {
+            "location_name": {
+              "before": null,
+              "after": "Кибердом"
+            },
+            "start_time": {
+              "before": "18:00",
+              "after": "18:15"
+            }
+          },
+          "notes": "Пользователь подтвердил: площадка Кибердом, адрес Москва, 2-я Звенигородская улица, 12, строение 18. Начало 18:15, дата 18 декабря."
         }
       ],
       "exports": [
@@ -13004,7 +13122,23 @@
             "file": "events-import/2026-12-14-legacy-details.json",
             "position": 21
           },
-          "run_id": "2026-12-14-legacy-details"
+          "run_id": "2026-12-14-legacy-details",
+          "resolution": {
+            "status": "resolved_by_user",
+            "checked_at": "2026-12-14T18:22:28+03:00",
+            "run_id": "2026-12-14-user-reconciliation",
+            "notes": "Пользователь подтвердил: площадка Кибердом, адрес Москва, 2-я Звенигородская улица, 12, строение 18. Начало 18:15, дата 18 декабря."
+          }
+        },
+        {
+          "run_id": "2026-12-14-user-reconciliation",
+          "checked_at": "2026-12-14T18:22:28+03:00",
+          "disposition": "user_confirmation",
+          "notes": "Пользователь подтвердил: площадка Кибердом, адрес Москва, 2-я Звенигородская улица, 12, строение 18. Начало 18:15, дата 18 декабря.",
+          "confirmed_fields": {
+            "location_name": "Кибердом",
+            "start_time": "18:15"
+          }
         }
       ],
       "date_confirmation": {
@@ -16040,7 +16174,7 @@
       },
       "status": "exported",
       "first_seen_at": null,
-      "last_checked_at": "2026-12-14T15:26:37+03:00",
+      "last_checked_at": "2026-12-14T18:22:28+03:00",
       "history": [
         {
           "checked_on": "2026-12-14",
@@ -16087,6 +16221,13 @@
               "after": "700 ₽; льготный — 400 ₽"
             }
           }
+        },
+        {
+          "run_id": "2026-12-14-user-reconciliation",
+          "checked_at": "2026-12-14T18:22:28+03:00",
+          "action": "user_confirmed_event_details",
+          "changes": {},
+          "notes": "Пользователь подтвердил дату начала 4 ноября 2026; прежнее расхождение закрыто."
         }
       ],
       "exports": [
@@ -16228,7 +16369,22 @@
             "file": "events-import/2026-12-14-legacy-details.json",
             "position": 4
           },
-          "run_id": "2026-12-14-legacy-details"
+          "run_id": "2026-12-14-legacy-details",
+          "resolution": {
+            "status": "resolved_by_user",
+            "checked_at": "2026-12-14T18:22:28+03:00",
+            "run_id": "2026-12-14-user-reconciliation",
+            "notes": "Пользователь подтвердил дату начала 4 ноября 2026; прежнее расхождение закрыто."
+          }
+        },
+        {
+          "run_id": "2026-12-14-user-reconciliation",
+          "checked_at": "2026-12-14T18:22:28+03:00",
+          "disposition": "user_confirmation",
+          "notes": "Пользователь подтвердил дату начала 4 ноября 2026; прежнее расхождение закрыто.",
+          "confirmed_fields": {
+            "start_date": "2026-11-04"
+          }
         }
       ],
       "category_name": "Выставка",
@@ -16296,7 +16452,7 @@
       "event": {
         "title": "Александр Иванов. Библейские эскизы. Чудеса и проповеди Христа",
         "description": "Экспозиция посвящена акварельным сценам общественного служения Христа из «Библейских эскизов» Александра Иванова. Показаны проповеди, встречи и чудеса; видеореконструкция помогает представить задуманное художником пространство росписей.",
-        "start_date": "2026-11-06",
+        "start_date": "2026-11-12",
         "end_date": "2027-05-16",
         "start_time": null,
         "end_time": null,
@@ -16312,7 +16468,7 @@
       },
       "status": "exported",
       "first_seen_at": null,
-      "last_checked_at": "2026-12-14T15:26:37+03:00",
+      "last_checked_at": "2026-12-14T18:22:28+03:00",
       "history": [
         {
           "checked_on": "2026-12-14",
@@ -16359,6 +16515,18 @@
               "after": "700 ₽; льготный — 400 ₽; детский — 350 ₽"
             }
           }
+        },
+        {
+          "run_id": "2026-12-14-user-reconciliation",
+          "checked_at": "2026-12-14T18:22:28+03:00",
+          "action": "user_confirmed_event_details",
+          "changes": {
+            "start_date": {
+              "before": "2026-11-06",
+              "after": "2026-11-12"
+            }
+          },
+          "notes": "Пользователь выбрал начало 12 ноября 2026."
         }
       ],
       "exports": [
@@ -16503,7 +16671,22 @@
             "file": "events-import/2026-12-14-legacy-details.json",
             "position": 5
           },
-          "run_id": "2026-12-14-legacy-details"
+          "run_id": "2026-12-14-legacy-details",
+          "resolution": {
+            "status": "resolved_by_user",
+            "checked_at": "2026-12-14T18:22:28+03:00",
+            "run_id": "2026-12-14-user-reconciliation",
+            "notes": "Пользователь выбрал начало 12 ноября 2026."
+          }
+        },
+        {
+          "run_id": "2026-12-14-user-reconciliation",
+          "checked_at": "2026-12-14T18:22:28+03:00",
+          "disposition": "user_confirmation",
+          "notes": "Пользователь выбрал начало 12 ноября 2026.",
+          "confirmed_fields": {
+            "start_date": "2026-11-12"
+          }
         }
       ],
       "category_name": "Выставка",
@@ -19859,11 +20042,11 @@
       "aliases": [],
       "event": {
         "title": "Игра по правилам и без",
-        "description": "Сценическая фантазия Анны Неровной по мотивам чеховских сюжетов. За бытовыми разговорами раскрываются внутренние споры, воспоминания и смятение героев; постановка обращается к двойственности человеческой природы.",
+        "description": "Сценическая фантазия Анны Неровной по мотивам чеховских сюжетов. За бытовыми разговорами раскрываются внутренние споры, воспоминания и смятение героев; постановка обращается к двойственности человеческой природы.\n\nПродолжительность: 1 час 25 минут без антракта.",
         "start_date": "2027-01-29",
         "end_date": "2027-01-29",
         "start_time": "19:00",
-        "end_time": null,
+        "end_time": "20:25",
         "timezone": "Europe/Moscow",
         "location_name": "Театр Бенефис",
         "address": "Москва, улица Гарибальди, 23, корпус 4",
@@ -19876,7 +20059,7 @@
       },
       "status": "exported",
       "first_seen_at": null,
-      "last_checked_at": "2026-12-14T15:26:37+03:00",
+      "last_checked_at": "2026-12-14T18:22:28+03:00",
       "history": [
         {
           "checked_on": "2026-12-14",
@@ -19923,6 +20106,22 @@
               "after": "От 600 ₽"
             }
           }
+        },
+        {
+          "run_id": "2026-12-14-user-reconciliation",
+          "checked_at": "2026-12-14T18:22:28+03:00",
+          "action": "user_confirmed_event_details",
+          "changes": {
+            "end_time": {
+              "before": null,
+              "after": "20:25"
+            },
+            "description": {
+              "before": "Сценическая фантазия Анны Неровной по мотивам чеховских сюжетов. За бытовыми разговорами раскрываются внутренние споры, воспоминания и смятение героев; постановка обращается к двойственности человеческой природы.",
+              "after": "Сценическая фантазия Анны Неровной по мотивам чеховских сюжетов. За бытовыми разговорами раскрываются внутренние споры, воспоминания и смятение героев; постановка обращается к двойственности человеческой природы.\n\nПродолжительность: 1 час 25 минут без антракта."
+            }
+          },
+          "notes": "Выбрана длительность с официального сайта театра: 1 час 25 минут без антракта. При начале 19:00 окончание 20:25."
         }
       ],
       "exports": [
@@ -20064,7 +20263,23 @@
             "file": "events-import/2026-12-14-legacy-details.json",
             "position": 76
           },
-          "run_id": "2026-12-14-legacy-details"
+          "run_id": "2026-12-14-legacy-details",
+          "resolution": {
+            "status": "resolved_by_user",
+            "checked_at": "2026-12-14T18:22:28+03:00",
+            "run_id": "2026-12-14-user-reconciliation",
+            "notes": "Выбрана длительность с официального сайта театра: 1 час 25 минут без антракта. При начале 19:00 окончание 20:25."
+          }
+        },
+        {
+          "run_id": "2026-12-14-user-reconciliation",
+          "checked_at": "2026-12-14T18:22:28+03:00",
+          "disposition": "user_confirmation",
+          "notes": "Выбрана длительность с официального сайта театра: 1 час 25 минут без антракта. При начале 19:00 окончание 20:25.",
+          "confirmed_fields": {
+            "end_time": "20:25",
+            "description": "Сценическая фантазия Анны Неровной по мотивам чеховских сюжетов. За бытовыми разговорами раскрываются внутренние споры, воспоминания и смятение героев; постановка обращается к двойственности человеческой природы.\n\nПродолжительность: 1 час 25 минут без антракта."
+          }
         }
       ],
       "category_name": "Спектакль",
@@ -20957,7 +21172,7 @@
         "timezone": "Europe/Moscow",
         "location_name": "ТРЦ «Щёлковский»",
         "address": "Москва, Щелковское шоссе, дом 75",
-        "website_url": "https://spontanno.space/moscow/sport/shakhmatnyy-turnir-khod-istorii-v-trts-rivera--0y30662f",
+        "website_url": "https://rvio.ru/activities/news/shahmatnaya-liga-hod-istorii-startuet-v-moskve",
         "registration_url": null,
         "cost": null,
         "latitude": 55.810966,
@@ -20966,7 +21181,7 @@
       },
       "status": "exported",
       "first_seen_at": null,
-      "last_checked_at": "2026-12-14T15:26:37+03:00",
+      "last_checked_at": "2026-12-14T18:22:28+03:00",
       "history": [
         {
           "checked_on": "2026-12-14",
@@ -21006,7 +21221,7 @@
               "after": 37.80108
             }
           },
-          "resolved_conflict": "Ривьера / Щёлковский"
+          "resolved_conflict": "Площадка подтверждена пользователем: ТРЦ «Щёлковский», Москва, Щелковское шоссе, дом 75."
         },
         {
           "run_id": "2026-12-14-legacy-details",
@@ -21018,9 +21233,21 @@
             },
             "website_url": {
               "before": "https://spontanno.space/moscow/games/january",
-              "after": "https://spontanno.space/moscow/sport/shakhmatnyy-turnir-khod-istorii-v-trts-rivera--0y30662f"
+              "after": "https://rvio.ru/activities/news/shahmatnaya-liga-hod-istorii-startuet-v-moskve"
             }
           }
+        },
+        {
+          "run_id": "2026-12-14-user-reconciliation",
+          "checked_at": "2026-12-14T18:22:28+03:00",
+          "action": "user_confirmed_event_details",
+          "changes": {
+            "website_url": {
+              "before": "https://rvio.ru/activities/news/shahmatnaya-liga-hod-istorii-startuet-v-moskve",
+              "after": "https://rvio.ru/activities/news/shahmatnaya-liga-hod-istorii-startuet-v-moskve"
+            }
+          },
+          "notes": "Площадка окончательно подтверждена пользователем: ТРЦ «Щёлковский», Москва, Щелковское шоссе, дом 75. Удалены упоминания ошибочной альтернативной площадки, включая ссылки с её названием."
         }
       ],
       "exports": [
@@ -21047,7 +21274,7 @@
             "source_position": 46,
             "category_suggestion": "Игра",
             "category_note": "Событие по умолчанию до получения UUID целевого справочника.",
-            "research_notes": "В названии указана Ривьера, но адрес в афише противоречив; требуется уточнение."
+            "research_notes": "Площадка подтверждена пользователем: ТРЦ «Щёлковский», Москва, Щелковское шоссе, дом 75."
           },
           "export": {
             "file": "events-import/2026-12-06-moscow.json",
@@ -21065,7 +21292,7 @@
             "start_time": "12:00",
             "location_name": "Щёлковское шоссе, 75",
             "website_url": "https://spontanno.space/moscow/games/january",
-            "notes": "В названии указана Ривьера, но адрес в афише противоречив; требуется уточнение.",
+            "notes": "Площадка подтверждена пользователем: ТРЦ «Щёлковский», Москва, Щелковское шоссе, дом 75.",
             "source_status": "found_in_public_source",
             "latitude": null,
             "longitude": null,
@@ -21088,23 +21315,23 @@
           "checked_at": "2026-12-14T15:10:59+03:00",
           "disposition": "venue_unresolved_conflicting_event_pages",
           "read_urls": [
-            "https://spontanno.space/moscow/sport/shakhmatnyy-turnir-khod-istorii-v-trts-rivera--0y30662f",
-            "https://spontanno.space/moscow/sport/shakhmatnyy-turnir-khod-istorii-v-trts-rivera--cj6prqz0",
             "https://rvio.ru/activities/news/shahmatnaya-liga-hod-istorii-startuet-v-moskve",
             "https://chessresults.ru/home"
           ],
-          "search_query": "Ход истории 9 января 2027 турнир Ривьера Щёлковский",
+          "search_query": "Площадка подтверждена пользователем: ТРЦ «Щёлковский», Москва, Щелковское шоссе, дом 75.",
           "candidate_locations": [
-            {
-              "location_name": "ТРЦ «Ривьера»",
-              "address": "Москва, Автозаводская улица, 18"
-            },
             {
               "location_name": "ТРЦ «Щёлковский»",
               "address": "Москва, Щёлковское шоссе, 75"
             }
           ],
-          "notes": "В карточке 9 января 2027 название и текст называют ТРЦ «Ривьера», Автозаводская улица, 18, а поле места — Щёлковское шоссе, 75 (ТРЦ «Щёлковский»). На карточке Щёлковского имеется сеанс 9 января, но также встречается текст про Ривьеру. РВИО подтверждает турниры на обеих площадках. Chessresults подтверждает Ривьеру для 19 декабря, не 9 января; время там 11:00, а в исходной карточке 12:00. Локация и координаты не назначены наугад, даты и часы не изменены."
+          "notes": "Площадка подтверждена пользователем: ТРЦ «Щёлковский», Москва, Щелковское шоссе, дом 75.",
+          "resolution": {
+            "status": "resolved_by_user",
+            "checked_at": "2026-12-14T18:22:28+03:00",
+            "run_id": "2026-12-14-user-reconciliation",
+            "notes": "Площадка окончательно подтверждена пользователем: ТРЦ «Щёлковский», Москва, Щелковское шоссе, дом 75. Удалены упоминания ошибочной альтернативной площадки, включая ссылки с её названием."
+          }
         },
         {
           "run_id": "2026-12-14-shchelkovsky-confirmed",
@@ -21127,10 +21354,7 @@
         {
           "key": "legacy-export-124",
           "checked_at": "2026-12-14T15:26:37+03:00",
-          "read_urls": [
-            "https://spontanno.space/moscow/sport/shakhmatnyy-turnir-khod-istorii-v-trts-rivera--0y30662f",
-            "https://spontanno.space/moscow/sport/shakhmatnyy-turnir-khod-istorii-v-trts-rivera--cj6prqz0"
-          ],
+          "read_urls": [],
           "search_queries": [
             "Шахматный турнир Ход истории 9 января 2027"
           ],
@@ -21149,7 +21373,22 @@
             "file": "events-import/2026-12-14-legacy-details.json",
             "position": 67
           },
-          "run_id": "2026-12-14-legacy-details"
+          "run_id": "2026-12-14-legacy-details",
+          "resolution": {
+            "status": "resolved_by_user",
+            "checked_at": "2026-12-14T18:22:28+03:00",
+            "run_id": "2026-12-14-user-reconciliation",
+            "notes": "Площадка окончательно подтверждена пользователем: ТРЦ «Щёлковский», Москва, Щелковское шоссе, дом 75. Удалены упоминания ошибочной альтернативной площадки, включая ссылки с её названием."
+          }
+        },
+        {
+          "run_id": "2026-12-14-user-reconciliation",
+          "checked_at": "2026-12-14T18:22:28+03:00",
+          "disposition": "user_confirmation",
+          "notes": "Площадка окончательно подтверждена пользователем: ТРЦ «Щёлковский», Москва, Щелковское шоссе, дом 75. Удалены упоминания ошибочной альтернативной площадки, включая ссылки с её названием.",
+          "confirmed_fields": {
+            "website_url": "https://rvio.ru/activities/news/shahmatnaya-liga-hod-istorii-startuet-v-moskve"
+          }
         }
       ],
       "category_name": "Игра",

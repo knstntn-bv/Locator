@@ -23,7 +23,7 @@
       "total": 78,
       "drafts": 0
     },
-    "import_sha256": "d9a3c56b85864b12529af4b7ed485237bf965a3c6bf41396060549360a11719f"
+    "import_sha256": "0e2c85a9777d40668490902f784d631654efd8751059a63b92ef376cf0bac391"
   },
   "candidates": [
     {
@@ -351,5 +351,19 @@
       "category_name": "Фестиваль"
     }
   ],
-  "finalized": true
+  "finalized": true,
+  "last_manual_review": {
+    "run_id": "2026-12-14-user-reconciliation",
+    "checked_at": "2026-12-14T18:22:28+03:00",
+    "event_keys": [
+      "moscow-2026-048",
+      "legacy-export-91",
+      "moscow-2026-064",
+      "legacy-export-106",
+      "legacy-export-107",
+      "legacy-export-86",
+      "legacy-export-120",
+      "legacy-export-124"
+    ]
+  }
 }

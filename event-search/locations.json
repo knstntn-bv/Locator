@@ -2674,7 +2674,7 @@
       ]
     },
     {
-      "name_or_address": "Москва, 2-я Звенигородская улица, 12, строение 18",
+      "name_or_address": "Кибердом",
       "address": "Москва, 2-я Звенигородская улица, 12, строение 18",
       "latitude": 55.7622416,
       "longitude": 37.5558735,
@@ -2786,6 +2786,16 @@
         {
           "key": "legacy-export-91",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-91",
+          "run_id": "2026-12-14-user-reconciliation",
+          "checked_at": "2026-12-14T18:22:28+03:00",
+          "status": "user_confirmed",
+          "location_name": "Кибердом",
+          "address": "Москва, 2-я Звенигородская улица, 12, строение 18",
+          "latitude": 55.7622416,
+          "longitude": 37.5558735
         }
       ]
     },
