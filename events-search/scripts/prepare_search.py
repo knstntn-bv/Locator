@@ -13,11 +13,11 @@ def prepare(run_id, at=None):
     if not re.fullmatch(r'\d{4}-\d{2}-\d{2}-[a-zA-Z0-9_-]+', run_id):
         raise ValueError('Run ID must be YYYY-MM-DD-name')
     at = at or datetime.now(timezone.utc)
-    folder = ROOT / 'event-search' / 'tmp' / run_id
+    folder = ROOT / 'events-search' / 'tmp' / run_id
     if folder.exists():
         raise ValueError('Run already exists; resume it without replacing the baseline')
-    memory = read(ROOT / 'event-search/events.json', {'version': 1, 'events': []})
-    previous = read(ROOT / 'event-search/export-state.json', None)
+    memory = read(ROOT / 'events-search/events.json', {'version': 1, 'events': []})
+    previous = read(ROOT / 'events-search/export-state.json', None)
     baseline = dict(memory=memory, previous=previous or dict(events=export_state(memory, at)),
                     bootstrap=previous is None)
     write(folder / 'baseline.json', baseline)

@@ -26,7 +26,7 @@
 Каждый новый поиск начать до изменения реестра:
 
 ```powershell
-python -B event-search/scripts/prepare_search.py YYYY-MM-DD-name
+python -B events-search/scripts/prepare_search.py YYYY-MM-DD-name
 ```
 
 Скрипт фиксирует baseline.json (реестр и состояние прошлого выпуска), run.json с protocol_version=2 и временем начала, а также recheck-plan.json — все незавершившиеся события с пробелами. При первом запуске после перехода на этот протокол база сравнения берётся из текущего реестра; далее — из export-state.json. При возобновлении сохранять исходный baseline; не подменять его изменённым реестром. Финализатор отказывается работать, если общий реестр изменился параллельно.
@@ -58,7 +58,7 @@ python -B event-search/scripts/prepare_search.py YYYY-MM-DD-name
 После исследования выставить run.status=complete, записать фактическое время финальной фильтрации в final_time_filter_at с часовым смещением и выполнить:
 
 ```powershell
-python -B event-search/scripts/finalize_search.py YYYY-MM-DD-name
+python -B events-search/scripts/finalize_search.py YYYY-MM-DD-name
 ```
 
 Финализатор проверяет очередь и журнал исследований, сопоставляет категории, объединяет память, затем автоматически строит **два** массива по спецификации:

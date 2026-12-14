@@ -76,9 +76,9 @@ class ExportTests(unittest.TestCase):
             root = Path(temp)
             (root / 'src').mkdir()
             shutil.copyfile(project / 'src/events-import.ts', root / 'src/events-import.ts')
-            search = root / 'event-search'
+            search = root / 'events-search'
             write(search / 'events.json', dict(version=1, events=[record(cost=None), record('ended', end_date='2026-12-13')]))
-            shutil.copyfile(project / 'event-search/categories.json', search / 'categories.json')
+            shutil.copyfile(project / 'events-search/categories.json', search / 'categories.json')
             write(search / 'locations.json', dict(locations=[], query_cache={}))
             (root / 'events-import').mkdir()
             with patch.object(prepare_search, 'ROOT', root), patch.object(finalize_search, 'ROOT', root), patch.object(finalize_search, 'SEARCH', search):

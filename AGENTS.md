@@ -2,9 +2,9 @@
 
 ## Поиск и подготовка событий
 
-Для поиска и обогащения событий применять проектный навык [locator-event-search](event-search/skills/locator-event-search/SKILL.md). Он задаёт четыре этапа: обнаружение, обогащение, локация и сборка JSON. Реестр источников — event-search/sources.json; протокол запусков — event-search/PIPELINE.md.
+Для поиска и обогащения событий применять проектный навык [locator-event-search](events-search/skills/locator-event-search/SKILL.md). Он задаёт четыре этапа: обнаружение, обогащение, локация и сборка JSON. Реестр источников — events-search/sources.json; протокол запусков — events-search/PIPELINE.md.
 
-Перед поиском событий, обработкой находок и подготовкой JSON обязательно читать и соблюдать [правила поиска](event-search/RULES.md). Материалы исследования хранятся в event-search/, итоговые JSON и отчёты с датой — в events-import/; обзор структуры — [event-search/README.md](event-search/README.md).
+Перед поиском событий, обработкой находок и подготовкой JSON обязательно читать и соблюдать [правила поиска](events-search/RULES.md). Материалы исследования хранятся в events-search/, итоговые JSON и отчёты с датой — в events-import/; обзор структуры — [events-search/README.md](events-search/README.md).
 
 ## Изменения структуры БД
 

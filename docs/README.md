@@ -15,4 +15,4 @@
 | [Архитектурные решения](architecture-decisions.md) | Текущие уточнения и история принятых решений |
 
 Описание происхождения тестовых московских данных хранится рядом с ними:
-[event-search/README.md](../event-search/README.md).
+[events-search/README.md](../events-search/README.md).

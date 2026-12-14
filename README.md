@@ -72,4 +72,4 @@ Workflow проверяет тесты, собирает и публикует �
 
 ## Поиск и подготовка событий
 
-Все материалы поиска, источники, находки и JSON для загрузки собраны в [event-search/](event-search/README.md). Правила работы — [event-search/RULES.md](event-search/RULES.md).
+Все материалы поиска, источники, находки и JSON для загрузки собраны в [events-search/](events-search/README.md). Правила работы — [events-search/RULES.md](events-search/RULES.md).

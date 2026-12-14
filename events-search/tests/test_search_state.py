@@ -8,6 +8,8 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from search_state import merge, merge_locations
 import finalize_search
+import prepare_search
+from search_exports import moment, REVIEW_FIELDS
 
 
 class SearchMemoryTests(unittest.TestCase):
@@ -37,18 +39,29 @@ class SearchMemoryTests(unittest.TestCase):
         project = Path(__file__).resolve().parents[2]
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            search = root / 'event-search'
+            search = root / 'events-search'
             folder = search / 'tmp/2027-01-01-test'
-            folder.mkdir(parents=True)
-            (search / 'categories.json').write_bytes((project / 'event-search/categories.json').read_bytes())
+            search.mkdir(parents=True)
+            (search / 'categories.json').write_bytes((project / 'events-search/categories.json').read_bytes())
             sibling = search / 'tmp/2027-01-01-other'
-            sibling.mkdir()
+            sibling.mkdir(parents=True)
             (sibling / 'keep').write_text('unfinished')
             (root / 'src').mkdir()
+            (root / 'events-import').mkdir()
             (root / 'src/events-import.ts').write_bytes((project / 'src/events-import.ts').read_bytes())
             event = dict(title='Игра', start_date='2027-01-02', end_date='2027-01-02', description='', location_name='Клуб')
-            files = {'run.json': {'status': 'complete'}, 'candidates.json': [{'key': 'one'}],
-                     'enriched.json': [{'key': 'one', 'event': event, 'category_name': 'Квиз'}],
+            checked_at = '2027-01-01T12:00:00+03:00'
+            with patch.object(prepare_search, 'ROOT', root):
+                prepare_search.prepare(folder.name, moment(checked_at))
+            run = json.loads((folder / 'run.json').read_text(encoding='utf-8'))
+            run.update(status='complete', final_time_filter_at=checked_at)
+            review = dict(checked_at=checked_at, queries=['Игра Клуб январь 2027'],
+                          sources=[dict(url='https://example.org/event', result='read')],
+                          field_results={field: dict(status='found' if event.get(field) else 'not_found',
+                              reason='Проверена страница события') for field in REVIEW_FIELDS})
+            files = {'run.json': run, 'candidates.json': [{'key': 'one'}],
+                     'enriched.json': [{'key': 'one', 'event': event, 'category_name': 'Квиз',
+                                        'information_review': review}],
                      'index.json': [{'position': 1, 'key': 'one'}], 'events-import.json': [event],
                      'geocoding.json': [dict(key='one', status='reused', source_key='old')]}
             (search / 'locations.json').write_text(json.dumps(dict(locations=[dict(
@@ -63,10 +76,10 @@ class SearchMemoryTests(unittest.TestCase):
             self.assertFalse(folder.exists())
             self.assertTrue((sibling / 'keep').exists())
             self.assertFalse((search / 'history').exists())
-            self.assertEqual(len(json.loads((search / 'events.json').read_text())['events']), 1)
-            self.assertTrue(json.loads((search / 'last-run.json').read_text())['finalized'])
-            self.assertTrue((root / 'events-import/2027-01-01-test.json').exists())
-            exported = json.loads((root / 'events-import/2027-01-01-test.json').read_text(encoding='utf-8'))
+            self.assertEqual(len(json.loads((search / 'events.json').read_text(encoding='utf-8'))['events']), 1)
+            self.assertTrue(json.loads((search / 'last-run.json').read_text(encoding='utf-8'))['finalized'])
+            self.assertTrue((root / 'events-import/2027-01-01-test-incremental.json').exists())
+            exported = json.loads((root / 'events-import/2027-01-01-test-full.json').read_text(encoding='utf-8'))
             self.assertEqual(exported[0]['category_id'], '5a8fbaf3-87ff-4154-9286-c55dd26c1f36')
             locations = json.loads((search / 'locations.json').read_text(encoding='utf-8'))['locations']
             self.assertEqual(len(locations), 1)
