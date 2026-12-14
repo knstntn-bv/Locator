@@ -51,3 +51,9 @@
 .event-image-editor button { justify-self: start; }
 
 .admin tr.event-draft td { background: #fff3cd; }
+
+.import-preview details { border: 1px solid #c6d2d8; border-radius: 6px; padding: 12px; margin: 12px 0; overflow-x: auto; }
+.import-preview summary { cursor: pointer; margin-bottom: 10px; font-weight: 600; }
+.import-preview select { max-width: 100%; }
+
+.import-error { color: #a12121; }

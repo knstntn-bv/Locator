@@ -1,3 +1,4 @@
+import { buildImportPlan, parseImportPatches, type Patch, type Choice, type ImportSnapshot, type PlanRow } from './incremental-import';
 import { cleanupImageQueue } from './image-cleanup';
 import { attachEventImage } from './event-image';
 import { attachLocationPicker } from './location-picker';
@@ -15,7 +16,61 @@ const refreshButton = document.querySelector<HTMLButtonElement>('#refresh')!;
 const createButton = document.querySelector<HTMLButtonElement>('#create')!;
 const message = document.querySelector<HTMLElement>('#message')!;
 const validation = document.querySelector<HTMLElement>('#validation')!;
-let pending: ImportedEvent[] = [];
+let pending: Patch[] = [];
+let importSnapshot: ImportSnapshot | null = null;
+let importChoices: (Choice | '')[] = [];
+let importPlan: PlanRow[] = [];
+const importPreview = document.createElement('div'); importPreview.className = 'import-preview';
+const reloadImportPreview = document.createElement('button'); reloadImportPreview.type = 'button'; reloadImportPreview.textContent = 'Пересчитать предпросмотр';
+validation.after(reloadImportPreview, importPreview);
+function importDates(value: { start_date?: string | null; end_date?: string | null }): string {
+  const date = (input: string) => input.split('-').reverse().join('.');
+  if (!value.start_date && !value.end_date) return 'даты не указаны';
+  if (value.start_date && value.start_date === value.end_date) return date(value.start_date);
+  return `${value.start_date ? date(value.start_date) : 'начало не указано'} — ${value.end_date ? date(value.end_date) : 'окончание не указано'}`;
+}
+function renderImportPreview() {
+  importPreview.replaceChildren();
+  importPlan = importSnapshot ? buildImportPlan(pending, importSnapshot, importChoices) : [];
+  let unresolved = 0;
+  for (const [index, row] of importPlan.entries()) {
+    if (!row.choice) unresolved++;
+    const card = document.createElement('details'); card.open = !row.choice;
+    const title = document.createElement('summary');
+    title.textContent = `${index + 1}. ${row.patch.title ?? 'Без названия'} (${importDates(row.patch)}) — ${row.choice === 'create' ? 'Новое событие' : row.choice === 'skip' ? 'Пропуск' : !row.choice ? 'Требуется выбор' : row.changes.length ? 'Обновление' : 'Без изменений'}`;
+    card.append(title);
+    const label = document.createElement('label'); label.textContent = 'Действие';
+    const select = document.createElement('select'); select.disabled = busy; select.setAttribute('aria-label', `Действие для события ${index + 1}`);
+    const options = [['', 'Выберите действие'], ['create', `Создать отдельное событие (${importDates(row.patch)})`], ['skip', 'Пропустить'], ...row.candidates.map(candidate => [
+      `update:${candidate.record.id}`,
+      `Обновить: ${candidate.record.input.title ?? 'Без названия'}, ${importDates(candidate.record.input)}, ${candidate.record.input.address ?? candidate.record.input.location_name ?? 'без места'}${candidate.exact ? '' : ' (проверьте дату и адрес)'}`,
+    ])];
+    for (const [value, caption] of options) { const option = document.createElement('option'); option.value = value; option.textContent = caption; select.append(option); }
+    select.value = row.choice;
+    select.addEventListener('change', () => { importChoices[index] = select.value as Choice | ''; renderImportPreview(); controls(); });
+    label.append(select); card.append(label);
+    if (row.error) { const error = document.createElement('p'); error.className = 'import-error'; error.textContent = `Нельзя применить: ${row.error}. Выберите другое действие или исправьте JSON.`; card.append(error); }
+    if (row.after) {
+      const missing = missingEventFields(row.after);
+      const state = document.createElement('p'); state.textContent = missing.length ? `Черновик: ${missing.join(', ')}` : 'Готово к публикации'; card.append(state);
+      const table = document.createElement('table');
+      const header = document.createElement('tr');
+      for (const text of ['Поле', 'Было', 'Станет']) { const th = document.createElement('th'); th.textContent = text; header.append(th); }
+      table.append(header);
+      for (const key of row.changes) {
+        const line = document.createElement('tr');
+        for (const value of [fieldLabels[key] ?? key, row.before?.[key as keyof ImportedEvent] ?? '—', row.after[key as keyof ImportedEvent] ?? '—']) { const td = document.createElement('td'); td.textContent = String(value); line.append(td); }
+        table.append(line);
+      }
+      if (row.changes.length) card.append(table);
+    }
+    importPreview.append(card);
+  }
+  validation.textContent = importPlan.length ? `Событий: ${importPlan.length}. Новых: ${importPlan.filter(row => row.choice === 'create').length}; обновлений: ${importPlan.filter(row => row.choice.startsWith('update:')).length}; пропусков: ${importPlan.filter(row => row.choice === 'skip').length}; требуют выбора: ${unresolved}. Организатор и изображения импортом не меняются.` : 'Массив пуст.';
+  add.textContent = 'Подтвердить и применить импорт';
+}
+function resetImport() { pending = []; importSnapshot = null; importChoices = []; importPlan = []; importPreview.replaceChildren(); validation.textContent = ''; }
+
 let count = 0;
 let loaded = false;
 let busy = false;
@@ -158,7 +213,9 @@ editForm.addEventListener('submit', async event => {
 function controls() {
   file.disabled = refreshButton.disabled = busy || !authorized;
   createButton.disabled = busy || !authorized || !client;
-  add.disabled = busy || !authorized || !client || !pending.length;
+  add.disabled = busy || !authorized || !client || !importPlan.length || importPlan.some(row => !row.choice || row.error) || importPlan.every(row => row.choice === 'skip');
+  reloadImportPreview.disabled = busy || !authorized || !pending.length;
+  importPreview.querySelectorAll<HTMLSelectElement>('select').forEach(select => { select.disabled = busy || !authorized; });
   clear.disabled = busy || !authorized || !client || !loaded || !count;
   document.querySelectorAll<HTMLButtonElement>('.edit-event, .delete-event').forEach(button => { button.disabled = busy || !authorized; });
 }
@@ -230,24 +287,38 @@ async function run(action: () => Promise<void>) {
 }
 file.addEventListener('change', async () => {
   const version = ++fileVersion;
-  pending = []; validation.textContent = ''; controls();
-  const selected = file.files?.[0]; if (!selected) return;
+  resetImport(); controls();
+  const selected = file.files?.[0]; if (!selected || !client || !authorized) return;
   try {
-    const text = await selected.text(); if (version !== fileVersion) return;
-    pending = parseEvents(text, true);
-    validation.textContent = pending.length ? `Проверено событий: ${pending.length}, из них черновиков: ${pending.filter(value => missingEventFields(value).length).length}. Повторная загрузка создаёт дубликаты.` : 'Массив пуст. Добавлять нечего.';
-  } catch (error) { if (version === fileVersion) validation.textContent = (error as Error).message; }
-  controls(); add.textContent = `Добавить ${pending.length} событий`;
+    const text = await selected.text(); if (version !== fileVersion || !authorized) return;
+    const patches = parseImportPatches(text);
+    validation.textContent = 'Сопоставляем с событиями в базе…';
+    const { data, error } = await client.rpc('event_import_snapshot');
+    if (version !== fileVersion || !authorized) return;
+    if (error) throw new Error(error.message);
+    pending = patches; importSnapshot = data as ImportSnapshot;
+    renderImportPreview();
+  } catch (error) { if (version === fileVersion) { resetImport(); validation.textContent = (error as Error).message; } }
+  controls();
 });
-add.addEventListener('click', () => void run(async () => {
-  const size = pending.length;
-  if (!size) return;
-  const { error } = await client!.rpc('save_local_events', { items: pending });
-  if (error) throw new Error(`Импорт не выполнен: ${error.message}`);
-  pending = []; file.value = ''; validation.textContent = ''; add.textContent = 'Добавить события';
-  message.textContent = `Добавлено событий: ${size}.`;
-  try { await refresh(); } catch (error) { message.textContent += ` Таблица не обновлена: ${(error as Error).message}`; }
+reloadImportPreview.addEventListener('click', () => void run(async () => {
+  const { data, error } = await client!.rpc('event_import_snapshot');
+  if (error) throw new Error(error.message);
+  importSnapshot = data as ImportSnapshot; importChoices = []; renderImportPreview();
+  message.textContent = 'Предпросмотр обновлён. Проверьте действия и изменения заново.';
 }));
+add.addEventListener('click', () => {
+  if (!importSnapshot || !importPlan.length || importPlan.some(row => !row.choice || row.error)) return;
+  if (!window.confirm('Применить выбранные добавления и обновления? Переданные данные заменят ручные правки.')) return;
+  void run(async () => {
+    const operations = importPlan.map(row => ({ action: row.choice === 'create' ? 'create' : row.choice === 'skip' ? 'skip' : 'update', target: row.choice.startsWith('update:') ? row.choice.slice(7) : null, patch: row.patch }));
+    const { data, error } = await client!.rpc('apply_event_import', { operations, expected_revision: importSnapshot!.revision });
+    if (error) throw new Error(`Импорт не выполнен: ${error.message}`);
+    resetImport(); file.value = '';
+    message.textContent = `Добавлено: ${data.created}; обновлено: ${data.updated}; без изменений: ${data.unchanged}; пропущено: ${data.skipped}.`;
+    try { await refresh(); } catch (error) { message.textContent += ` Таблица не обновлена: ${(error as Error).message}`; }
+  });
+});
 clear.addEventListener('click', () => {
   if (!window.confirm(`Удалить ВСЕ события из БД? В таблице сейчас ${count}. Отменить удаление нельзя.`)) return;
   void run(async () => {
@@ -283,6 +354,7 @@ for (const mode of ['login', 'register']) document.querySelector(`#${mode}-tab`)
 authDialog.addEventListener('cancel', event => event.preventDefault());
 async function checkAccess() {
   const version = ++authVersion;
+  ++fileVersion; resetImport(); file.value = '';
   authorized = false; currentProfileId = null; content.hidden = true; editor.close(); controls();
   if (!authDialog.open) authDialog.showModal();
   if (!client) { authMessage.textContent = 'Подключите Supabase по инструкции README.'; return; }
