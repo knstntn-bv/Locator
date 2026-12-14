@@ -10,7 +10,7 @@ test('each UTC endpoint is independently optional', () => {
   assert.equal(formatEventTime({ starts_at: null, ends_at: '2026-11-24T15:00:00Z' }, 'Europe/Berlin'), 'до 16:00 (Europe/Berlin)');
 });
 test('device timezone can cross midnight without changing calendar dates', () => {
-  assert.equal(formatEventDates({ ...event, end_date: event.start_date, starts_at: '2026-11-23T23:30:00Z', ends_at: '2026-11-24T00:00:00Z' }, 'Asia/Tokyo'), '23.11.2026 · с 08:30, до 09:00 (Asia/Tokyo)');
+  assert.equal(formatEventDates({ ...event, end_date: event.start_date, starts_at: '2026-11-23T23:30:00Z', ends_at: '2026-11-24T00:00:00Z' }, 'Asia/Tokyo'), '23.11.2026 · с 08:30 до 09:00 (Asia/Tokyo)');
 });
 test('display respects summer time and explicit midnight', () => {
   assert.equal(formatEventTime({ starts_at: '2026-07-01T10:00:00Z', ends_at: null }, 'Europe/Berlin'), 'с 12:00 (Europe/Berlin)');

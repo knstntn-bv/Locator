@@ -13,6 +13,7 @@ export interface Event {
   location_name: string | null;
   address: string | null;
   category_id: string;
+  category?: { name: string } | null;
   website_url: string | null;
   registration_url: string | null;
   cost: string | null;
@@ -37,11 +38,11 @@ export async function loadEvents(from: string, until: string, signal: AbortSigna
   const pageSize = 500;
   for (let offset = 0; ; offset += pageSize) {
     const { data, error } = await client.from('events')
-      .select('id,title,description,start_date,end_date,starts_at,ends_at,timezone,location_name,address,category_id,website_url,registration_url,cost,creator_id,organizer_id,latitude,longitude')
+      .select('id,title,description,start_date,end_date,starts_at,ends_at,timezone,location_name,address,category_id,website_url,registration_url,cost,creator_id,organizer_id,latitude,longitude,category:categories(name)')
       .eq('is_draft', false).lte('start_date', until).gte('end_date', from)
-      .order('start_date').order('id').range(offset, offset + pageSize - 1).abortSignal(signal);
+      .order('start_date').order('id').range(offset, offset + pageSize - 1).abortSignal(signal).returns<Event[]>();
     if (error) throw new Error('Не удалось загрузить события. Проверьте подключение и SQL-миграции Supabase.');
-    events.push(...data as Event[]);
+    events.push(...data);
     if (data.length < pageSize) return events;
   }
 }
