@@ -11,7 +11,7 @@ from categories import load_categories, apply_categories
 from search_exports import backlog, export_state, changes, moment, active, require_review, REVIEW_FIELDS, placeholder, zone
 
 ROOT = Path(__file__).resolve().parents[2]
-SEARCH = ROOT / 'event-search'
+SEARCH = ROOT / 'events-search'
 
 
 def validate_import(path):
