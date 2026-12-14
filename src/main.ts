@@ -71,13 +71,55 @@ function showDetails(event: Event) {
   const title = document.createElement('h2');
   title.id = 'event-details-title';
   title.textContent = event.title;
+  const dates = document.createElement('p');
+  dates.className = 'details-dates';
+  dates.textContent = formatEventDates({ ...event, starts_at: null, ends_at: null });
   const time = document.createElement('p');
-  time.textContent = formatEventDates(event);
+  time.className = 'details-time';
+  time.textContent = formatEventTime(event).replace(/ \([^)]+\)$/, '');
   const place = document.createElement('p');
-  place.textContent = event.location_name ?? event.address ?? 'Место определяется';
+  if (event.location_name?.trim()) {
+    const location = document.createElement('strong');
+    location.textContent = event.location_name.trim();
+    place.append(location);
+  }
+  if (event.address?.trim()) {
+    const address = document.createElement('span');
+    address.textContent = event.address.trim();
+    if (place.textContent) place.append(', ');
+    place.append(address);
+  }
+  if (!place.textContent) place.textContent = 'Место определяется';
   const description = document.createElement('p');
   description.textContent = event.description;
-  root.append(title, time, place, description);
+  root.append(title, dates);
+  if (time.textContent) root.append(time);
+  root.append(place, description);
+  if (event.cost?.trim()) {
+    const cost = document.createElement('p');
+    cost.textContent = `Стоимость: ${event.cost.trim()}`;
+    root.append(cost);
+  }
+  for (const [url, icon] of [
+    [event.website_url, '🌐'],
+    [event.registration_url, '🎟️'],
+  ]) {
+    if (!url?.trim()) continue;
+    let target: URL;
+    try { target = new URL(url); } catch { continue; }
+    if (!['https:', 'http:'].includes(target.protocol)) continue;
+    const row = document.createElement('p');
+    const link = document.createElement('a');
+    link.href = target.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    const symbol = document.createElement('span');
+    symbol.textContent = icon!;
+    symbol.setAttribute('aria-hidden', 'true');
+    link.textContent = url;
+    row.append(symbol, ' ', link);
+    root.append(row);
+  }
   details.replaceChildren(close, root);
   details.showModal();
 }

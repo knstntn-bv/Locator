@@ -24,6 +24,8 @@ button:focus-visible { outline: 2px solid #247c83; outline-offset: 3px; }
 .event-details::backdrop { background: #172b3a70; }
 .event-details h2 { margin: 16px 0; font-size: 24px; }
 .event-details p { line-height: 1.6; white-space: pre-wrap; }
+.event-details .details-dates { margin-bottom: 0; }
+.event-details .details-time { margin-top: 0; line-height: 1.35; }
 .details-close { display: block; margin-left: auto; min-height: 36px; border: 1px solid #c6d2d8; border-radius: 8px; padding: 6px 12px; background: white; color: inherit; font: inherit; cursor: pointer; }
 @media (max-width: 480px) { .panel { top: 12px; left: 12px; width: calc(100% - 24px); padding: 16px; } }
 @media (max-width: 480px) {
