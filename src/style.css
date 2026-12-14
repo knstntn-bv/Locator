@@ -34,3 +34,9 @@ button:focus-visible { outline: 2px solid #247c83; outline-offset: 3px; }
   .maplibregl-popup-content p { margin-top: 6px; line-height: 1.35; }
   .maplibregl-popup-close-button { width: 32px; height: 32px; font-size: 20px; }
 }
+
+.event-marker { width: 44px; height: 56px; cursor: pointer; }
+.event-marker > svg { display: block; overflow: visible; filter: drop-shadow(0 2px 3px #172b3a45); transform-origin: 50% 100%; transition: transform 140ms ease, filter 140ms ease; }
+.event-marker:hover > svg, .event-marker:focus-visible > svg { transform: scale(1.1); filter: drop-shadow(0 3px 5px #172b3a60); }
+.event-marker:focus-visible { outline: 2px solid #172b3a; outline-offset: 4px; border-radius: 22px 22px 8px 8px; }
+@media (prefers-reduced-motion: reduce) { .event-marker > svg { transition: none; } }

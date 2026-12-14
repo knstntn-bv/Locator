@@ -1,3 +1,4 @@
+import { createCategoryMarker } from './category-markers';
 import { Map, Marker, Popup, NavigationControl, setWorkerUrl } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
@@ -87,12 +88,14 @@ function popupContent(event: Event) {
   title.className = 'popup-title';
   title.textContent = event.title;
   title.addEventListener('click', () => showDetails(event));
+  const dates = document.createElement('p');
+  dates.textContent = formatEventDates({ ...event, starts_at: null, ends_at: null });
   const time = document.createElement('p');
-  time.textContent = formatEventTime(event);
-  root.append(title);
+  time.textContent = formatEventTime(event).replace(/ \([^)]+\)$/, '');
+  root.append(title, dates);
   if (time.textContent) root.append(time);
   const place = document.createElement('p');
-  place.textContent = event.location_name ?? event.address ?? 'Место определяется';
+  place.textContent = [event.location_name?.trim(), event.address?.trim()].filter(Boolean).join(', ') || 'Место определяется';
   if (place.textContent) root.append(place);
   return root;
 }
@@ -113,7 +116,7 @@ async function refresh() {
     const events = await loadEvents(bounds.from, bounds.until, request.signal);
     if (current !== version) return;
     markers = events.map(event => {
-      const popup = new Popup({ offset: 25, maxWidth: 'min(300px, calc(100vw - 32px))' })
+      const popup = new Popup({ offset: { center: [0, -28], bottom: [0, -56], 'bottom-left': [0, -52], 'bottom-right': [0, -52], top: [0, 4], 'top-left': [0, 4], 'top-right': [0, 4], left: [23, -28], right: [-23, -28] }, maxWidth: 'min(300px, calc(100vw - 32px))' })
         .setDOMContent(popupContent(event));
       popup.on('open', () => {
         activePopup = popup;
@@ -122,11 +125,10 @@ async function refresh() {
       popup.on('close', () => {
         if (activePopup === popup) activePopup = undefined;
       });
-      const marker = new Marker({ color: '#df593d' })
+      const marker = new Marker({ element: createCategoryMarker(event.title, event.category?.name), anchor: 'bottom' })
         .setLngLat([event.longitude, event.latitude])
         .setPopup(popup)
         .addTo(map);
-      marker.getElement().setAttribute('aria-label', event.title);
       return marker;
     });
     status.textContent = events.length ? `Событий: ${events.length}. Нажмите на метку, чтобы узнать больше.` : 'В этом интервале событий нет.';

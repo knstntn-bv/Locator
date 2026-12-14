@@ -10,7 +10,7 @@ export function formatEventTime(event: Pick<EventDates, 'starts_at' | 'ends_at'>
   const formatter = new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', ...(timeZone ? { timeZone } : {}) });
   const from = event.starts_at ? `с ${formatter.format(new Date(event.starts_at))}` : '';
   const to = event.ends_at ? `до ${formatter.format(new Date(event.ends_at))}` : '';
-  return `${[from, to].filter(Boolean).join(', ')} (${formatter.resolvedOptions().timeZone})`;
+  return `${[from, to].filter(Boolean).join(' ')} (${formatter.resolvedOptions().timeZone})`;
 }
 
 export function formatEventDates(event: EventDates, timeZone?: string): string {
