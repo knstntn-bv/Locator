@@ -1,0 +1,355 @@
+{
+  "run_id": "2026-12-14-legacy-details",
+  "status": "complete",
+  "scope": "Обогащение 54 старых актуальных записей; 24 новые записи сохранены без повторного исследования; не новый глобальный поиск.",
+  "city": "Москва",
+  "timezone": "Europe/Moscow",
+  "started_at": "2026-12-14T15:26:37+03:00",
+  "completed_at": "2026-12-14T15:26:37+03:00",
+  "counts": {
+    "reviewed": 54,
+    "retained_without_new_research": 24,
+    "nonempty_descriptions": 52,
+    "costs": 44,
+    "registration_urls": 17
+  },
+  "coverage_gaps": "Недоступные карточки и неразрешённые даты/места отмечены в research и отчёте. Прошедший архив не исследовался.",
+  "geocoding": "Координаты предыдущего прохода сохранены, новые запросы геокодинга не требовались.",
+  "outputs": {
+    "run_id": "2026-12-14-legacy-details",
+    "import_file": "events-import/2026-12-14-legacy-details.json",
+    "report_file": "events-import/2026-12-14-legacy-details.md",
+    "validation": {
+      "total": 78,
+      "drafts": 0
+    },
+    "import_sha256": "d9a3c56b85864b12529af4b7ed485237bf965a3c6bf41396060549360a11719f"
+  },
+  "candidates": [
+    {
+      "key": "legacy-export-109",
+      "title": "Павел Третьяков и Василий Поленов",
+      "source": "existing_registry",
+      "category_name": "Выставка"
+    },
+    {
+      "key": "legacy-export-113",
+      "title": "Полководец",
+      "source": "existing_registry",
+      "category_name": "Выставка"
+    },
+    {
+      "key": "legacy-export-105",
+      "title": "Русский художник Иван Лубенников",
+      "source": "existing_registry",
+      "category_name": "Выставка"
+    },
+    {
+      "key": "legacy-export-106",
+      "title": "Природа фотографии",
+      "source": "existing_registry",
+      "category_name": "Выставка"
+    },
+    {
+      "key": "legacy-export-107",
+      "title": "Александр Иванов. Библейские эскизы. Чудеса и проповеди Христа",
+      "source": "existing_registry",
+      "category_name": "Выставка"
+    },
+    {
+      "key": "legacy-export-108",
+      "title": "Учитель и ученица. Василий Матэ и Анна Остроумова-Лебедева",
+      "source": "existing_registry",
+      "category_name": "Выставка"
+    },
+    {
+      "key": "legacy-export-110",
+      "title": "Яков Брюс: шотландский гений Петровской эпохи",
+      "source": "existing_registry",
+      "category_name": "Выставка"
+    },
+    {
+      "key": "legacy-export-93",
+      "title": "Moscow QA #29",
+      "source": "existing_registry",
+      "category_name": "Митап"
+    },
+    {
+      "key": "moscow-2026-062",
+      "title": "Мастерская «Новогодняя игрушка»",
+      "source": "existing_registry",
+      "category_name": "Событие"
+    },
+    {
+      "key": "moscow-2026-074",
+      "title": "Ладья. Зимняя сказка",
+      "source": "existing_registry",
+      "category_name": "Ярмарка"
+    },
+    {
+      "key": "moscow-2026-001-2026-12-16",
+      "title": "Японский маджонг и го",
+      "source": "existing_registry",
+      "category_name": "Игра"
+    },
+    {
+      "key": "legacy-export-94",
+      "title": "InfraDev Meetup #5: Human Intelligence Powered",
+      "source": "existing_registry",
+      "category_name": "Митап"
+    },
+    {
+      "key": "legacy-export-112",
+      "title": "Там лебеди живут...",
+      "source": "existing_registry",
+      "category_name": "Выставка"
+    },
+    {
+      "key": "moscow-2026-002",
+      "title": "Книжный клуб 13+: приключенческая литература",
+      "source": "existing_registry",
+      "category_name": "Событие"
+    },
+    {
+      "key": "moscow-2026-035",
+      "title": "«Русский рок»",
+      "source": "existing_registry",
+      "category_name": "Квиз"
+    },
+    {
+      "key": "legacy-export-86",
+      "title": "Куклы и мишки Тедди",
+      "source": "existing_registry",
+      "category_name": "Ярмарка"
+    },
+    {
+      "key": "legacy-export-91",
+      "title": "Security AI Talks",
+      "source": "existing_registry",
+      "category_name": "Митап"
+    },
+    {
+      "key": "legacy-export-99",
+      "title": "90-е, 2000-е",
+      "source": "existing_registry",
+      "category_name": "Квиз"
+    },
+    {
+      "key": "legacy-export-111",
+      "title": "Иван Билибин. Сказка. Сцена. Судьба",
+      "source": "existing_registry",
+      "category_name": "Выставка"
+    },
+    {
+      "key": "legacy-export-87",
+      "title": "Маркет 4 Сезона",
+      "source": "existing_registry",
+      "category_name": "Ярмарка"
+    },
+    {
+      "key": "legacy-export-100",
+      "title": "Тематический",
+      "source": "existing_registry",
+      "category_name": "Квиз"
+    },
+    {
+      "key": "moscow-2026-048",
+      "title": "Новогодний киномузыкальный квиз",
+      "source": "existing_registry",
+      "category_name": "Квиз"
+    },
+    {
+      "key": "legacy-export-102",
+      "title": "Party 18+ XXL",
+      "source": "existing_registry",
+      "category_name": "Квиз"
+    },
+    {
+      "key": "legacy-export-103",
+      "title": "Гарри Поттер. Большой спешл",
+      "source": "existing_registry",
+      "category_name": "Квиз"
+    },
+    {
+      "key": "moscow-2026-049",
+      "title": "Литературный квиз",
+      "source": "existing_registry",
+      "category_name": "Квиз"
+    },
+    {
+      "key": "legacy-export-101",
+      "title": "Русские хиты",
+      "source": "existing_registry",
+      "category_name": "Квиз"
+    },
+    {
+      "key": "moscow-2026-075",
+      "title": "ЗАРЯ",
+      "source": "existing_registry",
+      "category_name": "Событие"
+    },
+    {
+      "key": "legacy-export-114",
+      "title": "Искусство про еду",
+      "source": "existing_registry",
+      "category_name": "Выставка"
+    },
+    {
+      "key": "moscow-2026-063",
+      "title": "Музыкальный вечер «Мне нужно петь!»",
+      "source": "existing_registry",
+      "category_name": "Концерт"
+    },
+    {
+      "key": "moscow-2026-001-2026-12-23",
+      "title": "Японский маджонг и го",
+      "source": "existing_registry",
+      "category_name": "Игра"
+    },
+    {
+      "key": "moscow-2026-036",
+      "title": "«Про кино: Новогоднее настроение»",
+      "source": "existing_registry",
+      "category_name": "Квиз"
+    },
+    {
+      "key": "moscow-2026-076",
+      "title": "Local Ceramics Fest",
+      "source": "existing_registry",
+      "category_name": "Фестиваль"
+    },
+    {
+      "key": "moscow-2026-064",
+      "title": "ГУРМАН-FEST",
+      "source": "existing_registry",
+      "category_name": "Фестиваль"
+    },
+    {
+      "key": "moscow-2026-077",
+      "title": "ArtFlection",
+      "source": "existing_registry",
+      "category_name": "Событие"
+    },
+    {
+      "key": "legacy-export-88",
+      "title": "Маркет 4 Сезона",
+      "source": "existing_registry",
+      "category_name": "Ярмарка"
+    },
+    {
+      "key": "legacy-export-89",
+      "title": "Маркет у моря",
+      "source": "existing_registry",
+      "category_name": "Ярмарка"
+    },
+    {
+      "key": "legacy-export-90",
+      "title": "Попкорн маркет",
+      "source": "existing_registry",
+      "category_name": "Ярмарка"
+    },
+    {
+      "key": "moscow-2026-001-2026-12-30",
+      "title": "Японский маджонг и го",
+      "source": "existing_registry",
+      "category_name": "Игра"
+    },
+    {
+      "key": "legacy-export-122",
+      "title": "Roblox",
+      "source": "existing_registry",
+      "category_name": "Событие"
+    },
+    {
+      "key": "legacy-export-104",
+      "title": "Сериалы. Кино. Музыка. Лайт #21.1",
+      "source": "existing_registry",
+      "category_name": "Квиз"
+    },
+    {
+      "key": "legacy-export-123",
+      "title": "Игра Cashflow: тренировка финансового мышления",
+      "source": "existing_registry",
+      "category_name": "Игра"
+    },
+    {
+      "key": "legacy-export-116",
+      "title": "Амадей",
+      "source": "existing_registry",
+      "category_name": "Спектакль"
+    },
+    {
+      "key": "legacy-export-124",
+      "title": "Шахматный турнир Ход истории",
+      "source": "existing_registry",
+      "category_name": "Игра"
+    },
+    {
+      "key": "moscow-2026-003",
+      "title": "Книжный клуб: «Два капитана»",
+      "source": "existing_registry",
+      "category_name": "Событие"
+    },
+    {
+      "key": "legacy-export-115",
+      "title": "Гала-концерт IV фестиваля Звезда Рождества",
+      "source": "existing_registry",
+      "category_name": "Концерт"
+    },
+    {
+      "key": "legacy-export-119",
+      "title": "Сделка",
+      "source": "existing_registry",
+      "category_name": "Спектакль"
+    },
+    {
+      "key": "legacy-export-82",
+      "title": "День Игр",
+      "source": "existing_registry",
+      "category_name": "Фестиваль"
+    },
+    {
+      "key": "legacy-export-84",
+      "title": "Уникальные мастера и художники России",
+      "source": "existing_registry",
+      "category_name": "Выставка"
+    },
+    {
+      "key": "legacy-export-118",
+      "title": "Гадкий утёнок",
+      "source": "existing_registry",
+      "category_name": "Спектакль"
+    },
+    {
+      "key": "legacy-export-121",
+      "title": "Показ фильма-оперы Дж. Пуччини Тоска",
+      "source": "existing_registry",
+      "category_name": "Кинопоказ"
+    },
+    {
+      "key": "legacy-export-117",
+      "title": "Мёртвые души",
+      "source": "existing_registry",
+      "category_name": "Спектакль"
+    },
+    {
+      "key": "legacy-export-120",
+      "title": "Игра по правилам и без",
+      "source": "existing_registry",
+      "category_name": "Спектакль"
+    },
+    {
+      "key": "legacy-export-125",
+      "title": "Мафия и нежные чувства",
+      "source": "existing_registry",
+      "category_name": "Спектакль"
+    },
+    {
+      "key": "legacy-export-83",
+      "title": "Тогучи",
+      "source": "existing_registry",
+      "category_name": "Фестиваль"
+    }
+  ],
+  "finalized": true
+}

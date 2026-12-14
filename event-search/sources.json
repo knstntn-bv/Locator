@@ -1,0 +1,744 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "timepad",
+      "name": "Timepad",
+      "url": "https://afisha.timepad.ru/moscow",
+      "status": "candidate",
+      "kind": "ticketing",
+      "categories": [
+        "Событие",
+        "Игра",
+        "Митап",
+        "Кинопоказ"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-repeat",
+          "event_url": "https://fudkholl-druzhba-city.timepad.ru/event/4340085/",
+          "result": "unavailable"
+        },
+        {
+          "run_id": "2026-12-14-repeat",
+          "event_url": "https://lntolstoymuseum.timepad.ru/event/4311326/",
+          "result": "unavailable"
+        }
+      ],
+      "last_checked_at": "2026-12-14T13:52:03+03:00",
+      "notes": "Карточки встреч и клубов в events.json и events.json#legacy_metadata.selected_links. Историческая находка; актуальность в рамках создания навыка не проверялась."
+    },
+    {
+      "id": "spontanno",
+      "name": "Спонтанно",
+      "url": "https://spontanno.space/moscow",
+      "status": "candidate",
+      "kind": "aggregator",
+      "categories": [
+        "Событие",
+        "Игра",
+        "Квиз",
+        "Кинопоказ",
+        "Концерт",
+        "Митап",
+        "Выставка",
+        "Спектакль",
+        "Фестиваль"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-repeat",
+          "event_url": "https://spontanno.space/moscow/games/nastolnye-igry-v-druzhbe-siti-17-dekabrya--61ksmc9b",
+          "result": "useful"
+        },
+        {
+          "run_id": "2026-12-14-repeat",
+          "event_url": "https://spontanno.space/moscow/games/igroteka-lev-v-igre--vk2fsbzf",
+          "result": "useful"
+        },
+        {
+          "run_id": "2026-12-14-repeat",
+          "event_url": "https://spontanno.space/moscow/games/igroteka-lev-v-igre--ep65xky4",
+          "result": "useful"
+        }
+      ],
+      "last_checked_at": "2026-12-14T13:52:03+03:00",
+      "notes": "Карточки локальных событий в events.json#legacy_metadata.selected_links; отдельные даты расходились с исходной подборкой. Историческая находка; актуальность в рамках создания навыка не проверялась."
+    },
+    {
+      "id": "squiz",
+      "name": "Squiz Москва",
+      "url": "https://squiz.ru/schedule",
+      "status": "candidate",
+      "kind": "organizer",
+      "categories": [
+        "Квиз"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-pipeline",
+          "event_url": "https://squiz.ru/game/msk-liga-novichkov-240-1-261214",
+          "result": "unavailable"
+        }
+      ],
+      "last_checked_at": "2026-12-14T13:22:04+03:00",
+      "notes": "Расписания и карточки игр в events.json#legacy_metadata.selected_links и временной подборке декабря. Историческая находка; актуальность в рамках создания навыка не проверялась."
+    },
+    {
+      "id": "quizwhois",
+      "name": "WHOIS Москва",
+      "url": "https://msk.quizwhois.ru/",
+      "status": "verified",
+      "kind": "organizer",
+      "categories": [
+        "Квиз"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-pipeline",
+          "event_url": "https://msk.quizwhois.ru/games/kinonovogodnyaya",
+          "result": "useful"
+        },
+        {
+          "run_id": "2026-12-14-repeat",
+          "event_url": "https://msk.quizwhois.ru/games/whois-muzbingo-novogodnyaya",
+          "result": "useful"
+        },
+        {
+          "run_id": "2026-12-14-repeat",
+          "event_url": "https://msk.quizwhois.ru/games/happy-new-her-2027-novogodnyaya-igra",
+          "result": "useful"
+        },
+        {
+          "run_id": "2026-12-14-repeat",
+          "event_url": "https://msk.quizwhois.ru/games/kinonovogodnyaya",
+          "result": "useful"
+        },
+        {
+          "run_id": "2026-12-14-repeat",
+          "event_url": "https://msk.quizwhois.ru/games/pohmelnaya",
+          "result": "unavailable"
+        },
+        {
+          "run_id": "2026-12-14-categories-locations",
+          "event_url": "https://msk.quizwhois.ru/games/18-igra-s-perchinkoy-2",
+          "result": "unavailable"
+        },
+        {
+          "run_id": "2026-12-14-categories-locations",
+          "event_url": "https://msk.quizwhois.ru/games/happy-new-her-2027-novogodnyaya-igra",
+          "result": "useful"
+        }
+      ],
+      "last_checked_at": "2026-12-14T14:26:26+03:00",
+      "notes": "Основание повышения 14.12.2026: три разные актуальные московские карточки (КиноНовогодняя, МузБинго, Happy New Her) успешно прочитаны в двух запусках pipeline/repeat. Полезный источник, но цена карточек конфликтует с калькулятором, у Happy регистрация в резерв, Похмельная недоступна."
+    },
+    {
+      "id": "quizplease",
+      "name": "Квиз, плиз! Москва",
+      "url": "https://moscow.quizplease.ru/",
+      "status": "candidate",
+      "kind": "organizer",
+      "categories": [
+        "Квиз"
+      ],
+      "evidence": [],
+      "last_checked_at": null,
+      "notes": "Карточка игры и источники в events.json#legacy_metadata.selected_links. Историческая находка; актуальность в рамках создания навыка не проверялась."
+    },
+    {
+      "id": "rudagames",
+      "name": "Ruda Games Москва",
+      "url": "https://rudagames.com/moskva/schedule",
+      "status": "candidate",
+      "kind": "organizer",
+      "categories": [
+        "Квиз"
+      ],
+      "evidence": [],
+      "last_checked_at": null,
+      "notes": "Расписание тематических игр в events.json#legacy_metadata.selected_links. Историческая находка; актуальность в рамках создания навыка не проверялась."
+    },
+    {
+      "id": "igomarket",
+      "name": "IGoMarket Москва",
+      "url": "https://igomarket.ru/calendar/?city=msk",
+      "status": "candidate",
+      "kind": "aggregator",
+      "categories": [
+        "Ярмарка",
+        "Фестиваль"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-pipeline",
+          "event_url": "https://igomarket.ru/calendar/?city=msk",
+          "result": "useful"
+        },
+        {
+          "run_id": "2026-12-14-repeat",
+          "event_url": "https://igomarket.ru/calendar/?city=msk",
+          "result": "useful"
+        }
+      ],
+      "last_checked_at": "2026-12-14T13:52:03+03:00",
+      "notes": "Календарь маркетов в events.json#legacy_metadata.discovery. Историческая находка; актуальность в рамках создания навыка не проверялась."
+    },
+    {
+      "id": "iwenty",
+      "name": "Айвенти Москва",
+      "url": "https://iwenty.ru/moskva",
+      "status": "candidate",
+      "kind": "aggregator",
+      "categories": [
+        "Митап",
+        "Игра",
+        "Квиз",
+        "Событие"
+      ],
+      "evidence": [],
+      "last_checked_at": null,
+      "notes": "Карточки событий в events.json#legacy_metadata.selected_links и подборке декабря. Историческая находка; актуальность в рамках создания навыка не проверялась."
+    },
+    {
+      "id": "tretyakov",
+      "name": "Третьяковская галерея",
+      "url": "https://new.tretyakov.ru/exhibitions/",
+      "status": "candidate",
+      "kind": "venue",
+      "categories": [
+        "Выставка"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-pipeline",
+          "event_url": "https://new.tretyakov.ru/exhibitions/",
+          "result": "unavailable"
+        }
+      ],
+      "last_checked_at": "2026-12-14T13:22:04+03:00",
+      "notes": "Выставки в events.json#legacy_metadata.discovery. Историческая находка; актуальность в рамках создания навыка не проверялась."
+    },
+    {
+      "id": "toguchi",
+      "name": "Тогучи",
+      "url": "https://www.toguchi.ru/",
+      "status": "candidate",
+      "kind": "organizer",
+      "categories": [
+        "Фестиваль"
+      ],
+      "evidence": [],
+      "last_checked_at": null,
+      "notes": "Официальный анонс в events.json#legacy_metadata.discovery. Историческая находка; актуальность в рамках создания навыка не проверялась."
+    },
+    {
+      "id": "gamesday",
+      "name": "День Игр",
+      "url": "https://gamesday.ru/index.html",
+      "status": "candidate",
+      "kind": "organizer",
+      "categories": [
+        "Фестиваль",
+        "Игра"
+      ],
+      "evidence": [],
+      "last_checked_at": null,
+      "notes": "Официальный анонс в events.json#legacy_metadata.discovery. Историческая находка; актуальность в рамках создания навыка не проверялась."
+    },
+    {
+      "id": "zapovedny",
+      "name": "Заповедный сувенир",
+      "url": "https://zapovednysouvenir.ru/",
+      "status": "candidate",
+      "kind": "organizer",
+      "categories": [
+        "Фестиваль",
+        "Ярмарка"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-pipeline",
+          "event_url": "https://zapovednysouvenir.ru/",
+          "result": "useful"
+        }
+      ],
+      "last_checked_at": "2026-12-14T13:22:04+03:00",
+      "notes": "Добавлен при запуске 2026-12-14-pipeline; для verified нужна история независимых запусков."
+    },
+    {
+      "id": "vstrecha",
+      "name": "Маркет Встреча",
+      "url": "https://taplink.cc/vstrecha_market",
+      "status": "candidate",
+      "kind": "organizer",
+      "categories": [
+        "Ярмарка"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-pipeline",
+          "event_url": "https://taplink.cc/vstrecha_market",
+          "result": "useful"
+        }
+      ],
+      "last_checked_at": "2026-12-14T13:22:04+03:00",
+      "notes": "Добавлен при запуске 2026-12-14-pipeline; для verified нужна история независимых запусков."
+    },
+    {
+      "id": "ict2go",
+      "name": "ICT2GO",
+      "url": "https://ict2go.ru/",
+      "status": "candidate",
+      "kind": "aggregator",
+      "categories": [
+        "Митап"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-pipeline",
+          "event_url": "https://ict2go.ru/events/75027/",
+          "result": "useful"
+        },
+        {
+          "run_id": "2026-12-14-repeat",
+          "event_url": "https://ict2go.ru/events/75027/",
+          "result": "useful"
+        }
+      ],
+      "last_checked_at": "2026-12-14T13:52:03+03:00",
+      "notes": "Добавлен при запуске 2026-12-14-pipeline; для verified нужна история независимых запусков."
+    },
+    {
+      "id": "tryvibe",
+      "name": "TryVibe",
+      "url": "https://tryvibe.online/events/moskva",
+      "status": "candidate",
+      "kind": "aggregator",
+      "categories": [
+        "Игра",
+        "Событие"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-pipeline",
+          "event_url": "https://tryvibe.online/events/1020158",
+          "result": "useful"
+        }
+      ],
+      "last_checked_at": "2026-12-14T13:22:04+03:00",
+      "notes": "Добавлен при запуске 2026-12-14-pipeline; для verified нужна история независимых запусков."
+    },
+    {
+      "id": "fomenki",
+      "name": "Мастерская Петра Фоменко",
+      "url": "https://fomenki.ru/",
+      "status": "candidate",
+      "kind": "venue",
+      "categories": [
+        "Спектакль"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-pipeline",
+          "event_url": "https://fomenki.ru/performance/egypt_stamp/",
+          "result": "useful"
+        }
+      ],
+      "last_checked_at": "2026-12-14T13:22:04+03:00",
+      "notes": "Добавлен при запуске 2026-12-14-pipeline; для verified нужна история независимых запусков."
+    },
+    {
+      "id": "pushkinmuseum",
+      "name": "Государственный музей А.С. Пушкина",
+      "url": "https://pushkinmuseum.ru/",
+      "status": "candidate",
+      "kind": "venue",
+      "categories": [
+        "Выставка"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-pipeline",
+          "event_url": "https://pushkinmuseum.ru/vystavki/vystavka-ivan-bilibin-skazka-stsena-sudba-k-150-letiyu-khudozhnika/",
+          "result": "useful"
+        }
+      ],
+      "last_checked_at": "2026-12-14T13:22:04+03:00",
+      "notes": "Добавлен при запуске 2026-12-14-pipeline; для verified нужна история независимых запусков."
+    },
+    {
+      "id": "morepost",
+      "name": "MorePost",
+      "url": "https://morepost.ru/moscow",
+      "status": "candidate",
+      "kind": "aggregator",
+      "categories": [
+        "Кинопоказ",
+        "Событие"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-pipeline",
+          "event_url": "https://morepost.ru/moscow/event/20-00-klaus-v-kinobare-167738",
+          "result": "useful"
+        }
+      ],
+      "last_checked_at": "2026-12-14T13:22:04+03:00",
+      "notes": "Добавлен при запуске 2026-12-14-pipeline; для verified нужна история независимых запусков."
+    },
+    {
+      "id": "yandex-afisha",
+      "name": "Яндекс Афиша Москва",
+      "url": "https://afisha.yandex.ru/moscow",
+      "status": "candidate",
+      "kind": "ticketing",
+      "categories": [
+        "Концерт",
+        "Выставка",
+        "Спектакль"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-pipeline",
+          "event_url": "https://afisha.yandex.ru/moscow/concert/argishti-2027",
+          "result": "useful"
+        }
+      ],
+      "last_checked_at": "2026-12-14T13:22:04+03:00",
+      "notes": "Добавлен при запуске 2026-12-14-pipeline; для verified нужна история независимых запусков."
+    },
+    {
+      "id": "fanstation",
+      "name": "Фан Станция",
+      "url": "https://fanstationfest.ru/",
+      "status": "candidate",
+      "kind": "organizer",
+      "categories": [
+        "Фестиваль",
+        "Игра"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-repeat",
+          "event_url": "https://fanstationfest.ru/",
+          "result": "useful"
+        }
+      ],
+      "notes": "Даты и площадка подтверждены сайтом фестиваля и партнёром РосНОУ.",
+      "last_checked_at": "2026-12-14T13:52:03+03:00"
+    },
+    {
+      "id": "rosnou",
+      "name": "РосНОУ — мероприятия",
+      "url": "https://rosnou.ru/info-center/event/",
+      "status": "candidate",
+      "kind": "organizer",
+      "categories": [
+        "Событие",
+        "Фестиваль"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-repeat",
+          "event_url": "https://rosnou.ru/info-center/event/festival-fan-stanciya-layt-novogodniy-epizod/",
+          "result": "useful"
+        }
+      ],
+      "notes": "Партнёр Фан Станции; не считать все университетские мероприятия общедоступными.",
+      "last_checked_at": "2026-12-14T13:52:03+03:00"
+    },
+    {
+      "id": "music-museum",
+      "name": "Музей музыки",
+      "url": "https://music-museum.ru/events/",
+      "status": "candidate",
+      "kind": "venue",
+      "categories": [
+        "Выставка",
+        "Концерт"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-repeat",
+          "event_url": "https://music-museum.ru/events/exhibition/muzyikalnaya-evolyucziya-ot-kamnej-do-nejroseti.html",
+          "result": "useful"
+        }
+      ],
+      "notes": "Выставка продлена до 31.12.2027; даты билетных диапазонов не равны периоду выставки.",
+      "last_checked_at": "2026-12-14T13:52:03+03:00"
+    },
+    {
+      "id": "summerpunch",
+      "name": "Summer Punch — афиша",
+      "url": "https://summerpunch.ru/",
+      "kind": "venue",
+      "categories": [
+        "Событие",
+        "Кинопоказ"
+      ],
+      "status": "candidate",
+      "evidence": [
+        {
+          "run_id": "2026-12-14-categories-locations",
+          "event_url": "https://20071812.ticketscloud.org/",
+          "result": "useful"
+        },
+        {
+          "run_id": "2026-12-14-categories-locations",
+          "event_url": "https://grinch1912.ticketscloud.org/",
+          "result": "useful"
+        },
+        {
+          "run_id": "2026-12-14-categories-locations",
+          "event_url": "https://orlovmc.ticketscloud.org/",
+          "result": "useful"
+        },
+        {
+          "run_id": "2026-12-14-categories-locations",
+          "event_url": "https://grinch2612.ticketscloud.org/",
+          "result": "useful"
+        },
+        {
+          "run_id": "2026-12-14-categories-locations",
+          "event_url": "https://kinogrinch2812.ticketscloud.org/",
+          "result": "useful"
+        },
+        {
+          "run_id": "2026-12-14-categories-locations",
+          "event_url": "https://odindoma2912.ticketscloud.org/",
+          "result": "useful"
+        },
+        {
+          "run_id": "2026-12-14-categories-locations",
+          "event_url": "https://odindoma23012.ticketscloud.org/",
+          "result": "useful"
+        }
+      ],
+      "notes": "Полезные карточки прочитаны в этом запуске; для повышения статуса нужны независимые запуски.",
+      "last_checked_at": "2026-12-14T14:26:26+03:00"
+    },
+    {
+      "id": "ticketscloud",
+      "name": "Ticketscloud",
+      "url": "https://ticketscloud.org/",
+      "kind": "ticketing",
+      "categories": [
+        "Событие",
+        "Кинопоказ"
+      ],
+      "status": "candidate",
+      "evidence": [
+        {
+          "run_id": "2026-12-14-categories-locations",
+          "event_url": "https://20071812.ticketscloud.org/",
+          "result": "useful"
+        },
+        {
+          "run_id": "2026-12-14-categories-locations",
+          "event_url": "https://grinch1912.ticketscloud.org/",
+          "result": "useful"
+        },
+        {
+          "run_id": "2026-12-14-categories-locations",
+          "event_url": "https://orlovmc.ticketscloud.org/",
+          "result": "useful"
+        },
+        {
+          "run_id": "2026-12-14-categories-locations",
+          "event_url": "https://grinch2612.ticketscloud.org/",
+          "result": "useful"
+        },
+        {
+          "run_id": "2026-12-14-categories-locations",
+          "event_url": "https://kinogrinch2812.ticketscloud.org/",
+          "result": "useful"
+        },
+        {
+          "run_id": "2026-12-14-categories-locations",
+          "event_url": "https://odindoma2912.ticketscloud.org/",
+          "result": "useful"
+        },
+        {
+          "run_id": "2026-12-14-categories-locations",
+          "event_url": "https://odindoma23012.ticketscloud.org/",
+          "result": "useful"
+        }
+      ],
+      "notes": "Полезные карточки прочитаны в этом запуске; для повышения статуса нужны независимые запуски.",
+      "last_checked_at": "2026-12-14T14:26:26+03:00"
+    },
+    {
+      "id": "findquiz",
+      "name": "FindQuiz",
+      "url": "https://findquiz.ru/",
+      "kind": "aggregator",
+      "categories": [
+        "Квиз"
+      ],
+      "status": "candidate",
+      "evidence": [
+        {
+          "run_id": "2026-12-14-categories-locations",
+          "event_url": "https://findquiz.ru/event/quiz-who-is-msc/360368-18-igra-s-perchinkoy",
+          "result": "useful"
+        }
+      ],
+      "notes": "Полезные карточки прочитаны в этом запуске; для повышения статуса нужны независимые запуски.",
+      "last_checked_at": "2026-12-14T14:26:26+03:00"
+    },
+    {
+      "id": "moscowqa",
+      "name": "Moscow QA",
+      "url": "https://moscowqa.ru/events/29-infoteks-yuztech-t1/",
+      "status": "candidate",
+      "kind": "organizer",
+      "categories": [
+        "Митап"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-legacy-details",
+          "event_url": "https://moscowqa.ru/events/29-infoteks-yuztech-t1/",
+          "result": "useful"
+        }
+      ],
+      "last_checked_at": "2026-12-14T15:28:21+03:00",
+      "notes": "Полезная страница прочитана при обогащении старых находок. Статус verified автоматически не назначался."
+    },
+    {
+      "id": "vk-events",
+      "name": "VK — события",
+      "url": "https://vk.company.ru/ru/press/events/1550/",
+      "status": "candidate",
+      "kind": "organizer",
+      "categories": [
+        "Митап"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-legacy-details",
+          "event_url": "https://vk.company.ru/ru/press/events/1550/",
+          "result": "useful"
+        }
+      ],
+      "last_checked_at": "2026-12-14T15:28:21+03:00",
+      "notes": "Полезная страница прочитана при обогащении старых находок. Статус verified автоматически не назначался."
+    },
+    {
+      "id": "pro-teatr",
+      "name": "Про-театр",
+      "url": "https://pro-teatr.com/page126055756.html",
+      "status": "candidate",
+      "kind": "organizer",
+      "categories": [
+        "Спектакль"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-legacy-details",
+          "event_url": "https://pro-teatr.com/page126055756.html",
+          "result": "useful"
+        }
+      ],
+      "last_checked_at": "2026-12-14T15:28:21+03:00",
+      "notes": "Полезная страница прочитана при обогащении старых находок. Статус verified автоматически не назначался."
+    },
+    {
+      "id": "pushkin-theatre",
+      "name": "Театр имени Пушкина",
+      "url": "https://teatrpushkin.ru/spektakli/detail/sdelka/",
+      "status": "candidate",
+      "kind": "venue",
+      "categories": [
+        "Спектакль"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-legacy-details",
+          "event_url": "https://teatrpushkin.ru/spektakli/detail/sdelka/",
+          "result": "useful"
+        }
+      ],
+      "last_checked_at": "2026-12-14T15:28:21+03:00",
+      "notes": "Полезная страница прочитана при обогащении старых находок. Статус verified автоматически не назначался."
+    },
+    {
+      "id": "benefis",
+      "name": "Театр Бенефис",
+      "url": "https://mdtbenefis.ru/",
+      "status": "candidate",
+      "kind": "venue",
+      "categories": [
+        "Спектакль"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-legacy-details",
+          "event_url": "https://mdtbenefis.ru/",
+          "result": "useful"
+        }
+      ],
+      "last_checked_at": "2026-12-14T15:28:21+03:00",
+      "notes": "Полезная страница прочитана при обогащении старых находок. Статус verified автоматически не назначался."
+    },
+    {
+      "id": "artfestzarya",
+      "name": "Арт-маркет Заря",
+      "url": "https://artfestzarya.ru/",
+      "status": "candidate",
+      "kind": "organizer",
+      "categories": [
+        "Ярмарка",
+        "Фестиваль"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-legacy-details",
+          "event_url": "https://artfestzarya.ru/",
+          "result": "useful"
+        }
+      ],
+      "last_checked_at": "2026-12-14T15:28:21+03:00",
+      "notes": "Полезная страница прочитана при обогащении старых находок. Статус verified автоматически не назначался."
+    },
+    {
+      "id": "kudamoscow",
+      "name": "КудаМосква",
+      "url": "https://kudamoscow.ru/event/vystavka-priroda-fotografii/",
+      "status": "candidate",
+      "kind": "aggregator",
+      "categories": [
+        "Выставка"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-legacy-details",
+          "event_url": "https://kudamoscow.ru/event/vystavka-priroda-fotografii/",
+          "result": "useful"
+        }
+      ],
+      "last_checked_at": "2026-12-14T15:28:21+03:00",
+      "notes": "Полезная страница прочитана при обогащении старых находок. Статус verified автоматически не назначался."
+    },
+    {
+      "id": "localceramics",
+      "name": "Local Ceramics Fest",
+      "url": "https://localceramics.ru/",
+      "status": "candidate",
+      "kind": "organizer",
+      "categories": [
+        "Фестиваль"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-14-legacy-details",
+          "event_url": "https://localceramics.ru/",
+          "result": "useful"
+        }
+      ],
+      "last_checked_at": "2026-12-14T15:28:21+03:00",
+      "notes": "Полезная страница прочитана при обогащении старых находок. Статус verified автоматически не назначался."
+    }
+  ]
+}
