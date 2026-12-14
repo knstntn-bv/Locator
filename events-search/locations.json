@@ -38,6 +38,18 @@
         {
           "key": "moscow-2026-001-2026-12-30",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "moscow-2026-001-2026-12-16",
+          "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "moscow-2026-001-2026-12-23",
+          "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "moscow-2026-001-2026-12-30",
+          "run_id": "2026-12-14-refresh"
         }
       ],
       "address": "Москва, Новорогожская улица, 5"
@@ -64,6 +76,10 @@
         {
           "key": "moscow-2026-002",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "moscow-2026-002",
+          "run_id": "2026-12-14-refresh"
         }
       ],
       "address": "Москва, Карманицкий переулок, 3А, строение 4"
@@ -90,6 +106,10 @@
         {
           "key": "moscow-2026-003",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "moscow-2026-003",
+          "run_id": "2026-12-14-refresh"
         }
       ],
       "address": "Москва, Карманицкий переулок, 3А, строение 4"
@@ -211,6 +231,10 @@
         {
           "key": "legacy-export-99",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-99",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -324,8 +348,13 @@
         {
           "key": "moscow-2026-036",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "moscow-2026-036",
+          "run_id": "2026-12-14-refresh"
         }
-      ]
+      ],
+      "address": "Москва, Митинская улица, 29, ТЦ «Плаза», 2 этаж"
     },
     {
       "name_or_address": "Summer Punch",
@@ -512,6 +541,42 @@
         {
           "key": "run-20261214-cl-008",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "run-20261214-004",
+          "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-repeat-003",
+          "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-cl-002",
+          "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-cl-003",
+          "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-cl-004",
+          "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-cl-005",
+          "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-cl-006",
+          "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-cl-007",
+          "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-cl-008",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -633,6 +698,18 @@
         {
           "key": "legacy-export-104",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-102",
+          "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-104",
+          "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-005",
+          "run_id": "2026-12-14-refresh"
         }
       ],
       "address": "Москва, 1-й Люсиновский переулок, 3Б"
@@ -798,6 +875,18 @@
         {
           "key": "run-20261214-repeat-005",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "run-20261214-repeat-004",
+          "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-repeat-005",
+          "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-cl-001",
+          "run_id": "2026-12-14-refresh"
         }
       ],
       "address": "Москва, Лубянский проезд, 19, строение 1"
@@ -826,6 +915,10 @@
         {
           "key": "moscow-2026-035",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "moscow-2026-035",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -917,6 +1010,10 @@
         {
           "key": "moscow-2026-062",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "moscow-2026-062",
+          "run_id": "2026-12-14-refresh"
         }
       ],
       "address": "Москва, Октябрьская улица, 58"
@@ -1045,6 +1142,10 @@
         {
           "key": "run-20261214-repeat-007",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "run-20261214-repeat-007",
+          "run_id": "2026-12-14-refresh"
         }
       ],
       "address": "Москва, проспект Мира, 119, строение 61"
@@ -1122,6 +1223,10 @@
         {
           "key": "moscow-2026-049",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "moscow-2026-049",
+          "run_id": "2026-12-14-refresh"
         }
       ],
       "address": "Москва, Новоданиловская набережная, 4А"
@@ -1352,6 +1457,10 @@
         {
           "key": "moscow-2026-063",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "moscow-2026-063",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -1421,6 +1530,10 @@
         {
           "key": "moscow-2026-064",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "moscow-2026-064",
+          "run_id": "2026-12-14-refresh"
         }
       ],
       "address": "Москва, 1-й Зачатьевский переулок, 4"
@@ -1452,6 +1565,10 @@
         {
           "key": "run-20261214-repeat-001",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "run-20261214-repeat-001",
+          "run_id": "2026-12-14-refresh"
         }
       ],
       "name_or_address": "Центр роботизации «Создатели», ТЦ «Витязь»",
@@ -1550,6 +1667,10 @@
         {
           "key": "run-20261214-repeat-008",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "run-20261214-repeat-008",
+          "run_id": "2026-12-14-refresh"
         }
       ],
       "name_or_address": "Российский национальный музей музыки",
@@ -1794,6 +1915,10 @@
         {
           "key": "moscow-2026-076",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "moscow-2026-076",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -1842,6 +1967,10 @@
         {
           "key": "moscow-2026-077",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "moscow-2026-077",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -1964,6 +2093,10 @@
         {
           "key": "legacy-export-82",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-82",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -2080,6 +2213,10 @@
         {
           "key": "legacy-export-83",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-83",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -2202,6 +2339,10 @@
         {
           "key": "legacy-export-84",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-84",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -2320,6 +2461,10 @@
         {
           "key": "legacy-export-86",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-86",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -2438,6 +2583,10 @@
         {
           "key": "legacy-export-87",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-87",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -2552,6 +2701,10 @@
         {
           "key": "legacy-export-88",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-88",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -2670,6 +2823,10 @@
         {
           "key": "legacy-export-90",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-90",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -2796,6 +2953,10 @@
           "address": "Москва, 2-я Звенигородская улица, 12, строение 18",
           "latitude": 55.7622416,
           "longitude": 37.5558735
+        },
+        {
+          "key": "legacy-export-91",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -2884,6 +3045,10 @@
         {
           "key": "legacy-export-93",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-93",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -2996,6 +3161,10 @@
         {
           "key": "legacy-export-94",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-94",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -3168,6 +3337,14 @@
         {
           "key": "legacy-export-103",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-100",
+          "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-103",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -3290,6 +3467,10 @@
         {
           "key": "legacy-export-101",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-101",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -3410,6 +3591,10 @@
         {
           "key": "legacy-export-105",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-105",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -3526,6 +3711,10 @@
         {
           "key": "legacy-export-106",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-106",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -3766,6 +3955,18 @@
         {
           "key": "legacy-export-108",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-107",
+          "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-108",
+          "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-109",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -3814,6 +4015,10 @@
         {
           "key": "legacy-export-110",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-110",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -4058,6 +4263,18 @@
         {
           "key": "legacy-export-111",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-111",
+          "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-112",
+          "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-113",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -4180,6 +4397,10 @@
         {
           "key": "legacy-export-114",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-114",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -4420,6 +4641,18 @@
         {
           "key": "legacy-export-121",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-115",
+          "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-121",
+          "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-007",
+          "run_id": "2026-12-14-refresh"
         }
       ],
       "aliases": [
@@ -4544,6 +4777,10 @@
         {
           "key": "legacy-export-116",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-116",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -4662,6 +4899,10 @@
         {
           "key": "legacy-export-117",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-117",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -4780,6 +5021,10 @@
         {
           "key": "legacy-export-118",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-118",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -4898,6 +5143,10 @@
         {
           "key": "legacy-export-119",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-119",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -5014,6 +5263,10 @@
         {
           "key": "legacy-export-120",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-120",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -5126,6 +5379,10 @@
         {
           "key": "legacy-export-122",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-122",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -5186,7 +5443,10 @@
         "notes": ""
       },
       "event_keys": [
-        "legacy-export-123"
+        "legacy-export-123",
+        "run-20261214-refresh-cashflow-2026-12-15",
+        "run-20261214-refresh-cashflow-2026-12-22",
+        "run-20261214-refresh-cashflow-2026-12-29"
       ],
       "observations": [
         {
@@ -5244,6 +5504,31 @@
         {
           "key": "legacy-export-123",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-123",
+          "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-refresh-cashflow-2026-12-15",
+          "status": "reused",
+          "source_key": "legacy-export-123",
+          "reason": "Тот же Арт-Феникс и адрес Старомонетный, 22с3.",
+          "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-refresh-cashflow-2026-12-22",
+          "status": "reused",
+          "source_key": "legacy-export-123",
+          "reason": "Тот же Арт-Феникс и адрес Старомонетный, 22с3.",
+          "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-refresh-cashflow-2026-12-29",
+          "status": "reused",
+          "source_key": "legacy-export-123",
+          "reason": "Тот же Арт-Феникс и адрес Старомонетный, 22с3.",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -5362,6 +5647,10 @@
         {
           "key": "legacy-export-125",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-125",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -5410,6 +5699,10 @@
         {
           "key": "run-20261214-002",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "run-20261214-002",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -5528,6 +5821,10 @@
         {
           "key": "run-20261214-006",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "run-20261214-006",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -5646,6 +5943,10 @@
         {
           "key": "run-20261214-008",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "run-20261214-008",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -5692,6 +5993,10 @@
         {
           "key": "run-20261214-010",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "run-20261214-010",
+          "run_id": "2026-12-14-refresh"
         }
       ]
     },
@@ -5725,6 +6030,10 @@
         {
           "key": "run-20261214-001",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "run-20261214-001",
+          "run_id": "2026-12-14-refresh"
         }
       ],
       "provenance": {
@@ -5775,6 +6084,10 @@
         {
           "key": "moscow-2026-074",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "moscow-2026-074",
+          "run_id": "2026-12-14-refresh"
         }
       ],
       "provenance": {
@@ -5880,6 +6193,10 @@
         {
           "key": "legacy-export-89",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-89",
+          "run_id": "2026-12-14-refresh"
         }
       ],
       "provenance": {
@@ -5932,6 +6249,10 @@
         {
           "key": "legacy-export-124",
           "run_id": "2026-12-14-legacy-details"
+        },
+        {
+          "key": "legacy-export-124",
+          "run_id": "2026-12-14-refresh"
         }
       ],
       "provenance": {
@@ -5950,6 +6271,48 @@
         "notes": "Площадка и адрес подтверждены пользователем: ТРЦ Щёлковский, Москва, Щелковское шоссе, дом 75. Конфликт прежней карточки события разрешён этим указанием; адрес сверён с сайтом ТРЦ, координаты — с карточкой здания Яндекс Карт.",
         "venue_confirmed_by": "user"
       }
+    },
+    {
+      "name_or_address": "Центральная детская библиотека №46 имени И.З. Сурикова",
+      "address": "Москва, Михалковская улица, 15",
+      "latitude": null,
+      "longitude": null,
+      "event_keys": [
+        "run-20261214-refresh-prostokvashino"
+      ],
+      "observations": [
+        {
+          "key": "run-20261214-refresh-prostokvashino",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Москва, Михалковская улица, 15",
+          "request_url": "https://photon.komoot.io/api/?q=Москва%20Михалковская%2015&limit=3",
+          "reason": "API не отдал ответ через веб-инструмент; точка не подставлена.",
+          "attribution": "© OpenStreetMap contributors, ODbL",
+          "run_id": "2026-12-14-refresh"
+        }
+      ]
+    },
+    {
+      "name_or_address": "Универмаг «Московский», 3 этаж",
+      "address": "Москва, Комсомольская площадь, 6",
+      "latitude": null,
+      "longitude": null,
+      "event_keys": [
+        "run-20261214-refresh-rozhdestvenskiy-dar"
+      ],
+      "observations": [
+        {
+          "key": "run-20261214-refresh-rozhdestvenskiy-dar",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Москва, Комсомольская площадь, 6",
+          "request_url": "https://photon.komoot.io/api/?q=Москва%20Комсомольская%20площадь%206&limit=3",
+          "reason": "API не отдал ответ через веб-инструмент; точка не подставлена.",
+          "attribution": "© OpenStreetMap contributors, ODbL",
+          "run_id": "2026-12-14-refresh"
+        }
+      ]
     }
   ],
   "query_cache": {
