@@ -1,5 +1,4 @@
 import { setupFavorites } from './favorites';
-import { createCategoryMarker } from './category-markers';
 import { categoryAppearance, createCategoryMarker } from './category-markers';
 import { Map, Marker, Popup, NavigationControl, setWorkerUrl } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
@@ -329,7 +328,7 @@ function renderMarkers() {
   clearMarkers();
   const events = loadedEvents.filter(event => !excludedCategories.has(event.category_id));
   markers = events.map(event => {
-    const popup = new Popup({ offset: { center: [0, -28], bottom: [0, -56], 'bottom-left': [0, -52], 'bottom-right': [0, -52], top: [0, 4], 'top-left': [0, 4], 'top-right': [0, 4], left: [23, -28], right: [-23, -28] }, maxWidth: 'min(300px, calc(100vw - 32px))' })
+    const popup = new Popup({ closeButton: false, focusAfterOpen: false, offset: { center: [0, -28], bottom: [0, -56], 'bottom-left': [0, -52], 'bottom-right': [0, -52], top: [0, 4], 'top-left': [0, 4], 'top-right': [0, 4], left: [23, -28], right: [-23, -28] }, maxWidth: 'min(300px, calc(100vw - 32px))' })
       .setDOMContent(popupContent(event));
     popup.on('open', () => {
       setOpenPanel();
@@ -366,23 +365,6 @@ async function refresh() {
   try {
     const events = await loadEvents(bounds.from, bounds.until, request.signal);
     if (current !== version) return;
-    markers = events.map(event => {
-      const popup = new Popup({ closeButton: false, focusAfterOpen: false, offset: { center: [0, -28], bottom: [0, -56], 'bottom-left': [0, -52], 'bottom-right': [0, -52], top: [0, 4], 'top-left': [0, 4], 'top-right': [0, 4], left: [23, -28], right: [-23, -28] }, maxWidth: 'min(300px, calc(100vw - 32px))' })
-        .setDOMContent(popupContent(event));
-      popup.on('open', () => {
-        activePopup = popup;
-        keepPopupInView();
-      });
-      popup.on('close', () => {
-        if (activePopup === popup) activePopup = undefined;
-      });
-      const marker = new Marker({ element: createCategoryMarker(event.title, event.category?.name), anchor: 'bottom' })
-        .setLngLat([event.longitude, event.latitude])
-        .setPopup(popup)
-        .addTo(map);
-      return marker;
-    });
-    status.textContent = events.length ? `Событий: ${events.length}. Нажмите на метку, чтобы узнать больше.` : 'В этом интервале событий нет.';
     loadedEvents = events;
     renderMarkers();
   } catch (error) {

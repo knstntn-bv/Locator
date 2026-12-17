@@ -1,3 +1,4 @@
+import { showToast } from './toast';
 import { client } from './events';
 
 export function setupFavorites() {
@@ -7,10 +8,6 @@ export function setupFavorites() {
   let ready = false;
   let generation = 0;
   const pendingKey = 'eventr.pendingFavorite';
-  const message = document.createElement('p');
-  message.className = 'favorite-message';
-  message.setAttribute('role', 'status');
-  document.querySelector('.panel')!.append(message);
   const star = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.8 2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.37l-5.7 3 1.09-6.36-4.62-4.5 6.38-.93Z" /></svg>`;
   const dialog = document.createElement('dialog');
   dialog.className = 'account-dialog';
@@ -43,10 +40,9 @@ export function setupFavorites() {
       if (result.error) throw result.error;
       if (current !== generation) return;
       if (selected) ids.add(id); else ids.delete(id);
-      message.textContent = '';
       if (sessionStorage.getItem(pendingKey) === id) sessionStorage.removeItem(pendingKey);
       render();
-    } catch { message.textContent = 'Не удалось сохранить звёздочку. Попробуйте ещё раз.'; }
+    } catch { showToast('Не удалось сохранить звёздочку. Попробуйте ещё раз.', { type: 'error' }); }
     finally { busy.delete(id); render(); }
   }
   async function sync() {
@@ -71,7 +67,7 @@ export function setupFavorites() {
       ready = true; render();
       const pending = sessionStorage.getItem(pendingKey);
       if (session && pending) await save(pending, true);
-    } catch { if (current === generation) { ready = false; message.textContent = 'Не удалось загрузить избранное. Обновите страницу.'; render(); } }
+    } catch { if (current === generation) { ready = false; showToast('Не удалось загрузить избранное. Обновите страницу.', { type: 'error' }); render(); } }
   }
   async function authenticate(register: boolean) {
     if (!client) { authMessage.textContent = 'Подключение Supabase не настроено.'; return; }

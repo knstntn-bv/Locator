@@ -94,8 +94,6 @@ button:focus-visible { outline: 2px solid #247c83; outline-offset: 3px; }
 .event-details > .favorite-button { top: 6px; right: 6px; }
 .event-details h2 { margin-right: 30px; }
 .details-close { margin-top: 24px; }
-.favorite-message { color: #a22; }
-.favorite-message:empty { display: none; }
 
 #profile-panel { width: min(340px, calc(100% - 24px)); }
 #profile-panel:has(#logout:not([hidden])) { width: fit-content; min-width: 144px; padding: 6px; }
@@ -115,3 +113,12 @@ button:focus-visible { outline: 2px solid #247c83; outline-offset: 3px; }
 #auth-form small { color: #50636e; }
 #auth-message, #profile-status { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
 #auth-message:empty, #profile-status:empty { display: none; }
+
+.toast-region { position: fixed; inset: auto 16px 20px auto; margin: 0; padding: 0; width: min(380px, calc(100vw - 32px)); border: 0; background: transparent; overflow: visible; pointer-events: none; z-index: 10000; }
+.toast-region::backdrop { display: none; }
+.toast { display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 12px 14px; border-radius: 12px; background: #172b3a; color: white; box-shadow: 0 4px 20px #0003; pointer-events: auto; overflow-wrap: anywhere; }
+.toast span { flex: 1; min-width: 0; }
+.toast-error { background: #8c2630; }
+.toast-warning { background: #765400; }
+.toast-success { background: #216247; }
+.toast button { flex: none; width: 36px; height: 36px; border: 0; border-radius: 6px; background: transparent; color: inherit; font-size: 24px; cursor: pointer; }
