@@ -1,3 +1,5 @@
+import { setupFavorites } from './favorites';
+import { createCategoryMarker } from './category-markers';
 import { categoryAppearance, createCategoryMarker } from './category-markers';
 import { Map, Marker, Popup, NavigationControl, setWorkerUrl } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
@@ -73,6 +75,8 @@ function locateOnOpen() {
 map.on('error', () => {
   setStatus('Не удалось загрузить часть карты. Проверьте интернет; события и карта загружаются отдельно.');
 });
+
+const favorites = setupFavorites();
 
 let markers: Marker[] = [];
 let request: AbortController | undefined;
@@ -291,7 +295,7 @@ function showDetails(event: Event) {
     row.append(symbol, ' ', link);
     root.append(row);
   }
-  details.replaceChildren(close, root);
+  details.replaceChildren(favorites.button(event.id), root, close);
   details.showModal();
 }
 
@@ -305,7 +309,7 @@ function popupContent(event: Event) {
   dates.textContent = formatEventDates({ ...event, starts_at: null, ends_at: null });
   const time = document.createElement('p');
   time.textContent = formatEventTime(event).replace(/ \([^)]+\)$/, '');
-  root.append(title, dates);
+  root.append(favorites.button(event.id), title, dates);
   if (time.textContent) root.append(time);
   const place = document.createElement('p');
   place.textContent = [event.location_name?.trim(), event.address?.trim()].filter(Boolean).join(', ') || 'Место определяется';
@@ -362,6 +366,23 @@ async function refresh() {
   try {
     const events = await loadEvents(bounds.from, bounds.until, request.signal);
     if (current !== version) return;
+    markers = events.map(event => {
+      const popup = new Popup({ closeButton: false, focusAfterOpen: false, offset: { center: [0, -28], bottom: [0, -56], 'bottom-left': [0, -52], 'bottom-right': [0, -52], top: [0, 4], 'top-left': [0, 4], 'top-right': [0, 4], left: [23, -28], right: [-23, -28] }, maxWidth: 'min(300px, calc(100vw - 32px))' })
+        .setDOMContent(popupContent(event));
+      popup.on('open', () => {
+        activePopup = popup;
+        keepPopupInView();
+      });
+      popup.on('close', () => {
+        if (activePopup === popup) activePopup = undefined;
+      });
+      const marker = new Marker({ element: createCategoryMarker(event.title, event.category?.name), anchor: 'bottom' })
+        .setLngLat([event.longitude, event.latitude])
+        .setPopup(popup)
+        .addTo(map);
+      return marker;
+    });
+    status.textContent = events.length ? `Событий: ${events.length}. Нажмите на метку, чтобы узнать больше.` : 'В этом интервале событий нет.';
     loadedEvents = events;
     renderMarkers();
   } catch (error) {

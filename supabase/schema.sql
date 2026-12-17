@@ -1,5 +1,5 @@
 -- Cumulative application schema for a NEW Supabase project only.
--- Structure current through: 020_incremental_event_import.sql (004 contains seed data only).
+-- Structure current through: 021_event_favorites.sql (004 contains seed data only).
 -- Requires Supabase Storage (storage.buckets, storage.objects) and service_role for cleanup.
 -- Requires Supabase-provided roles anon and authenticated auth.users, auth.uid() and gen_random_uuid().
 -- Alternative to applying structural migrations, not an additional migration.
@@ -361,4 +361,26 @@ revoke all on function public.event_import_matches(jsonb,jsonb) from public, ano
 revoke all on function public.event_import_snapshot() from public, anon, authenticated;
 revoke all on function public.apply_event_import(jsonb,text) from public, anon, authenticated;
 grant execute on function public.event_import_input(public.events), public.event_import_normalize(text), public.event_import_matches(jsonb,jsonb), public.event_import_snapshot(), public.apply_event_import(jsonb,text) to authenticated;
+-- Personal favorites; no social visibility or UPDATE access.
+create table public.event_favorites (
+  user_id uuid not null default public.current_user_id() references public.users(id) on delete cascade,
+  event_id uuid not null references public.events(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (user_id, event_id)
+);
+create index event_favorites_event_idx on public.event_favorites(event_id);
+alter table public.event_favorites enable row level security;
+revoke all on public.event_favorites from public, anon, authenticated;
+grant select, delete on public.event_favorites to authenticated;
+grant insert (user_id, event_id) on public.event_favorites to authenticated;
+create policy "Read own favorites" on public.event_favorites for select to authenticated
+  using (user_id = (select public.current_user_id()));
+create policy "Insert own favorites" on public.event_favorites for insert to authenticated
+  with check (
+    user_id = (select public.current_user_id())
+    and exists (select 1 from public.events e where e.id = event_id and not e.is_draft)
+  );
+create policy "Delete own favorites" on public.event_favorites for delete to authenticated
+  using (user_id = (select public.current_user_id()));
+
 commit;
