@@ -6,7 +6,8 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from search_exports import active, backlog, changes, export_state, gaps, import_event, moment, require_review
+from search_exports import active, backlog, changes, export_state, gaps, import_event, moment, require_review, zone
+from zoneinfo import ZoneInfoNotFoundError
 import finalize_search
 import prepare_search
 from search_state import write
@@ -31,6 +32,20 @@ def review(fields):
 
 
 class ExportTests(unittest.TestCase):
+    def test_windows_timezone_fallback_uses_instant_and_dst(self):
+        winter = moment('2027-01-15T20:00:00+00:00')
+        summer = moment('2027-07-15T20:00:00+00:00')
+        with patch('search_exports.ZoneInfo', side_effect=ZoneInfoNotFoundError):
+            self.assertEqual(winter.astimezone(zone('Europe/Belgrade', winter)).hour, 21)
+            self.assertEqual(summer.astimezone(zone('Europe/Belgrade', summer)).hour, 22)
+            self.assertEqual(winter.astimezone(zone('Asia/Tomsk', winter)).day, 16)
+            event = record(start_date='2027-01-15', end_date='2027-01-15',
+                           start_time='22:00', end_time=None)['event']
+            event['timezone'] = 'Europe/Belgrade'
+            self.assertTrue(active(event, winter))
+            event['timezone'] = 'Asia/Tomsk'
+            self.assertFalse(active(event, winter))
+
     def test_time_boundaries(self):
         self.assertFalse(active(record(end_date='2026-12-13')['event'], AT))
         self.assertFalse(active(record(start_date='2026-12-14', end_date='2026-12-14', start_time='14:00', end_time=None)['event'], AT))
