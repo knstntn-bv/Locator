@@ -1614,9 +1614,31 @@
       "status": "candidate",
       "kind": "venue",
       "categories": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://castle.moscow/event/gastronomicheskaja-jekskursija-legendy-kremljovskoj-kuhni-5-janvarja-v-18-00/",
+          "result": "read",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        },
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/",
+          "result": "read",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        },
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://castle.moscow/event/rozhdestvenskaja-jolka-puteshestvie-v-rossijskuju-imperiju-3-janvarja/",
+          "result": "read",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        }
+      ],
       "last_checked_at": null,
-      "notes": "Добавлен пользователем для следующих поисков. Содержимое и доступность пока не проверялись; тематический охват уточнить при первом обращении."
+      "notes": "Добавлен пользователем для следующих поисков. Содержимое и доступность пока не проверялись; тематический охват уточнить при первом обращении.",
+      "cities": [
+        "Москва"
+      ]
     },
     {
       "id": "moscowtopafisha",
@@ -1625,9 +1647,337 @@
       "status": "candidate",
       "kind": "community",
       "categories": [],
-      "evidence": [],
+      "evidence": [
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://t.me/s/moscowtopafisha",
+          "result": "unavailable",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        }
+      ],
       "last_checked_at": null,
-      "notes": "Добавлен пользователем для следующих поисков. Содержимое и доступность пока не проверялись; тематический охват уточнить при первом обращении."
+      "notes": "Добавлен пользователем для следующих поисков. Содержимое и доступность пока не проверялись; тематический охват уточнить при первом обращении.",
+      "cities": [
+        "Москва"
+      ]
+    },
+    {
+      "id": "belgrade-philharmonic",
+      "name": "Белградская филармония",
+      "url": "https://www.bgf.rs/repertoar/",
+      "status": "candidate",
+      "kind": "venue",
+      "categories": [
+        "Концерт"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://www.bgf.rs/repertoar_cp/grandi-i-kang/",
+          "result": "read",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        },
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://www.bgf.rs/repertoar_cp/novogodisnji-koncert-beogradske-filharmonije/",
+          "result": "read",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        },
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://www.bgf.rs/repertoar_cp/novogodishni-kontsert-beogradske-filharmonije/",
+          "result": "read",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        },
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://www.bgf.rs/repertoar_cp/skalone-i-knazev/",
+          "result": "read",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        },
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://www.bgf.rs/repertoar_cp/smbatjan-i-sidorova/",
+          "result": "read",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        },
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://www.bgf.rs/repertoar_cp/kerem-hasan-i-luka-debarg/",
+          "result": "read",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        }
+      ],
+      "cities": [
+        "Белград"
+      ]
+    },
+    {
+      "id": "agro-belgrade",
+      "name": "Agro Belgrade",
+      "url": "https://agrobelgrade.com/posetite-sajam/",
+      "status": "candidate",
+      "kind": "organizer",
+      "categories": [
+        "Выставка"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://agrobelgrade.com/posetite-sajam/",
+          "result": "read",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        }
+      ],
+      "cities": [
+        "Белград"
+      ]
+    },
+    {
+      "id": "belgrade-fair",
+      "name": "Beogradski sajam",
+      "url": "https://sajam.rs/en/calendar-2027/",
+      "status": "candidate",
+      "kind": "venue",
+      "categories": [
+        "Выставка"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://sajam.rs/sr/календар-2027/agrobelgrade/",
+          "result": "read",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        }
+      ],
+      "cities": [
+        "Белград"
+      ]
+    },
+    {
+      "id": "legendary-rock-voices",
+      "name": "Legendary Rock Voices",
+      "url": "https://legendaryrockvoices.com/serbia/",
+      "status": "candidate",
+      "kind": "organizer",
+      "categories": [
+        "Концерт"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://legendaryrockvoices.com/serbia/",
+          "result": "read",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        }
+      ],
+      "cities": [
+        "Белград"
+      ]
+    },
+    {
+      "id": "mticket-serbia",
+      "name": "Mticket Serbia",
+      "url": "https://rs.mticket.eu/",
+      "status": "candidate",
+      "kind": "ticketing",
+      "categories": [
+        "Концерт"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://rs.mticket.eu/sr/belgrade/legendary-rock-voicesbelgrade-4250.html",
+          "result": "read",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        }
+      ],
+      "cities": [
+        "Белград"
+      ]
+    },
+    {
+      "id": "kolarac",
+      "name": "Коларац",
+      "url": "https://www.kolarac.rs/contact/?lang=en",
+      "status": "candidate",
+      "kind": "venue",
+      "categories": [
+        "Концерт"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://www.kolarac.rs/contact/?lang=en",
+          "result": "unavailable",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        }
+      ],
+      "cities": [
+        "Белград"
+      ],
+      "notes": "Официальные контакты индексируются, открытие не удалось; использованы только для адреса площадки."
+    },
+    {
+      "id": "tomsk-philharmonic",
+      "name": "Томская филармония",
+      "url": "https://tomskfil.ru/afisha/",
+      "status": "candidate",
+      "kind": "venue",
+      "categories": [
+        "Концерт",
+        "Спектакль"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://tomskfil.ru/afisha/chajkovskij-na-organe-2027/",
+          "result": "read",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        },
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://tomskfil.ru/afisha/novogodnee-ba-rok-ko/",
+          "result": "read",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        },
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://tomskfil.ru/afisha/%C2%ABbelorusskie-legendy%C2%BB-v-novogodnem-konczerte/",
+          "result": "read",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        },
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://tomskfil.ru/afisha/rozhdestvenskij-vertep-na-peske-2027/",
+          "result": "read",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        },
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://tomskfil.ru/afisha/rozhdestvenskij-konczert-2027/",
+          "result": "read",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        }
+      ],
+      "cities": [
+        "Томск"
+      ]
+    },
+    {
+      "id": "sortavala-mayak",
+      "name": "Маяк: программы праздников",
+      "url": "https://hotelmayak.com/new-year",
+      "status": "candidate",
+      "kind": "venue",
+      "categories": [
+        "Событие"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://hotelmayak.com/new-year",
+          "result": "read",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        },
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://hotelmayak.com/restaurant",
+          "result": "read",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        }
+      ],
+      "cities": [
+        "Сортавала"
+      ]
+    },
+    {
+      "id": "sortavala-ladoga",
+      "name": "Ладога / кафе Буфетъ",
+      "url": "https://ladoga-hotel.ru/cafe",
+      "status": "candidate",
+      "kind": "venue",
+      "categories": [
+        "Событие"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://ladoga-hotel.ru/cafe",
+          "result": "read",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        }
+      ],
+      "cities": [
+        "Сортавала"
+      ]
+    },
+    {
+      "id": "sortavala-bastion",
+      "name": "Исторический парк Бастiонъ",
+      "url": "https://bastionpark.ru/",
+      "status": "candidate",
+      "kind": "venue",
+      "categories": [
+        "Событие"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://bastionpark.ru/",
+          "result": "read",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        }
+      ],
+      "cities": [
+        "Сортавала"
+      ]
+    },
+    {
+      "id": "orbilet-sortavala",
+      "name": "Орбилет: Сортавала",
+      "url": "https://www.orbilet.ru/city/sortavala",
+      "status": "candidate",
+      "kind": "ticketing",
+      "categories": [
+        "Событие",
+        "Спектакль",
+        "Концерт"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://www.orbilet.ru/city/sortavala",
+          "result": "unavailable",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        }
+      ],
+      "cities": [
+        "Сортавала"
+      ],
+      "notes": "Факты доступны в поисковом индексе; сама страница не отдала текст. Требуется повторное чтение карточек."
+    },
+    {
+      "id": "organ-sortavala",
+      "name": "Орган в Сортавале",
+      "url": "https://organ-sortavala.ru/",
+      "status": "candidate",
+      "kind": "venue",
+      "categories": [
+        "Концерт"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-17-four-cities",
+          "event_url": "https://organ-sortavala.ru/",
+          "result": "read",
+          "checked_at": "2026-12-17T17:08:16.254575+00:00"
+        }
+      ],
+      "cities": [
+        "Сортавала"
+      ],
+      "notes": "Афиша прочитана, конкретные январские сеансы в текущей попытке не найдены."
     }
   ]
 }

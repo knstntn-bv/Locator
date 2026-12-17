@@ -50,6 +50,14 @@
         {
           "key": "moscow-2026-001-2026-12-30",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "moscow-2026-001-2026-12-23",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "moscow-2026-001-2026-12-30",
+          "run_id": "2026-12-17-four-cities"
         }
       ],
       "address": "Москва, Новорогожская улица, 5"
@@ -235,6 +243,10 @@
         {
           "key": "legacy-export-99",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-99",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -352,6 +364,10 @@
         {
           "key": "moscow-2026-036",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "moscow-2026-036",
+          "run_id": "2026-12-17-four-cities"
         }
       ],
       "address": "Москва, Митинская улица, 29, ТЦ «Плаза», 2 этаж"
@@ -577,6 +593,42 @@
         {
           "key": "run-20261214-cl-008",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-004",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261214-repeat-003",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261214-cl-002",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261214-cl-003",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261214-cl-004",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261214-cl-005",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261214-cl-006",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261214-cl-007",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261214-cl-008",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -710,6 +762,14 @@
         {
           "key": "run-20261214-005",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-102",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "legacy-export-104",
+          "run_id": "2026-12-17-four-cities"
         }
       ],
       "address": "Москва, 1-й Люсиновский переулок, 3Б"
@@ -887,6 +947,14 @@
         {
           "key": "run-20261214-cl-001",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-repeat-004",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261214-repeat-005",
+          "run_id": "2026-12-17-four-cities"
         }
       ],
       "address": "Москва, Лубянский проезд, 19, строение 1"
@@ -919,6 +987,10 @@
         {
           "key": "moscow-2026-035",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "moscow-2026-035",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -1146,6 +1218,10 @@
         {
           "key": "run-20261214-repeat-007",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-repeat-007",
+          "run_id": "2026-12-17-four-cities"
         }
       ],
       "address": "Москва, проспект Мира, 119, строение 61"
@@ -1227,6 +1303,10 @@
         {
           "key": "moscow-2026-049",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "moscow-2026-049",
+          "run_id": "2026-12-17-four-cities"
         }
       ],
       "address": "Москва, Новоданиловская набережная, 4А"
@@ -1671,6 +1751,10 @@
         {
           "key": "run-20261214-repeat-008",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-repeat-008",
+          "run_id": "2026-12-17-four-cities"
         }
       ],
       "name_or_address": "Российский национальный музей музыки",
@@ -1919,6 +2003,10 @@
         {
           "key": "moscow-2026-076",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "moscow-2026-076",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -1971,6 +2059,10 @@
         {
           "key": "moscow-2026-077",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "moscow-2026-077",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -2343,6 +2435,10 @@
         {
           "key": "legacy-export-84",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-84",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -2465,6 +2561,10 @@
         {
           "key": "legacy-export-86",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-86",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -2587,6 +2687,10 @@
         {
           "key": "legacy-export-87",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-87",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -2705,6 +2809,10 @@
         {
           "key": "legacy-export-88",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-88",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -2827,6 +2935,10 @@
         {
           "key": "legacy-export-90",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-90",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -2957,6 +3069,10 @@
         {
           "key": "legacy-export-91",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-91",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -3345,6 +3461,10 @@
         {
           "key": "legacy-export-103",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-103",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -3595,6 +3715,10 @@
         {
           "key": "legacy-export-105",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-105",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -3715,6 +3839,10 @@
         {
           "key": "legacy-export-106",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-106",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -3967,6 +4095,18 @@
         {
           "key": "legacy-export-109",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-107",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "legacy-export-108",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "legacy-export-109",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -4401,6 +4541,10 @@
         {
           "key": "legacy-export-114",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-114",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -4653,6 +4797,18 @@
         {
           "key": "run-20261214-007",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-115",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "legacy-export-121",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261214-007",
+          "run_id": "2026-12-17-four-cities"
         }
       ],
       "aliases": [
@@ -4781,6 +4937,10 @@
         {
           "key": "legacy-export-116",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-116",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -5025,6 +5185,10 @@
         {
           "key": "legacy-export-118",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-118",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -5147,6 +5311,10 @@
         {
           "key": "legacy-export-119",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-119",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -5267,6 +5435,10 @@
         {
           "key": "legacy-export-120",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-120",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -5383,6 +5555,10 @@
         {
           "key": "legacy-export-122",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-122",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -5529,6 +5705,18 @@
           "source_key": "legacy-export-123",
           "reason": "Тот же Арт-Феникс и адрес Старомонетный, 22с3.",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-123",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261214-refresh-cashflow-2026-12-22",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261214-refresh-cashflow-2026-12-29",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -5703,6 +5891,10 @@
         {
           "key": "run-20261214-002",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-002",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -5825,6 +6017,10 @@
         {
           "key": "run-20261214-006",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-006",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -5947,6 +6143,10 @@
         {
           "key": "run-20261214-008",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-008",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -5997,6 +6197,10 @@
         {
           "key": "run-20261214-010",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-010",
+          "run_id": "2026-12-17-four-cities"
         }
       ]
     },
@@ -6034,6 +6238,10 @@
         {
           "key": "run-20261214-001",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-001",
+          "run_id": "2026-12-17-four-cities"
         }
       ],
       "provenance": {
@@ -6088,6 +6296,10 @@
         {
           "key": "moscow-2026-074",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "moscow-2026-074",
+          "run_id": "2026-12-17-four-cities"
         }
       ],
       "provenance": {
@@ -6197,6 +6409,10 @@
         {
           "key": "legacy-export-89",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-89",
+          "run_id": "2026-12-17-four-cities"
         }
       ],
       "provenance": {
@@ -6253,6 +6469,10 @@
         {
           "key": "legacy-export-124",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "legacy-export-124",
+          "run_id": "2026-12-17-four-cities"
         }
       ],
       "provenance": {
@@ -6275,8 +6495,8 @@
     {
       "name_or_address": "Центральная детская библиотека №46 имени И.З. Сурикова",
       "address": "Москва, Михалковская улица, 15",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 55.839426,
+      "longitude": 37.526949,
       "event_keys": [
         "run-20261214-refresh-prostokvashino"
       ],
@@ -6290,14 +6510,36 @@
           "reason": "API не отдал ответ через веб-инструмент; точка не подставлена.",
           "attribution": "© OpenStreetMap contributors, ODbL",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-refresh-prostokvashino",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261214-refresh-prostokvashino",
+          "source": "user",
+          "status": "user_provided",
+          "coordinate_source": "user",
+          "selection_method": "explicit_user_coordinates",
+          "checked_at": "2026-12-17T17:28:23.630855+00:00",
+          "correction_id": "2026-12-17-two-earlier-venues-user-coordinates",
+          "latitude": 55.839426,
+          "longitude": 37.526949
         }
-      ]
+      ],
+      "provenance": {
+        "status": "user_provided",
+        "coordinate_source": "user",
+        "selection_method": "explicit_user_coordinates",
+        "checked_at": "2026-12-17T17:28:23.630855+00:00",
+        "correction_id": "2026-12-17-two-earlier-venues-user-coordinates"
+      }
     },
     {
       "name_or_address": "Универмаг «Московский», 3 этаж",
       "address": "Москва, Комсомольская площадь, 6",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 55.7759,
+      "longitude": 37.660524,
       "event_keys": [
         "run-20261214-refresh-rozhdestvenskiy-dar"
       ],
@@ -6311,8 +6553,2234 @@
           "reason": "API не отдал ответ через веб-инструмент; точка не подставлена.",
           "attribution": "© OpenStreetMap contributors, ODbL",
           "run_id": "2026-12-14-refresh"
+        },
+        {
+          "key": "run-20261214-refresh-rozhdestvenskiy-dar",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261214-refresh-rozhdestvenskiy-dar",
+          "source": "user",
+          "status": "user_provided",
+          "coordinate_source": "user",
+          "selection_method": "explicit_user_coordinates",
+          "checked_at": "2026-12-17T17:28:23.630855+00:00",
+          "correction_id": "2026-12-17-two-earlier-venues-user-coordinates",
+          "latitude": 55.7759,
+          "longitude": 37.660524
         }
-      ]
+      ],
+      "provenance": {
+        "status": "user_provided",
+        "coordinate_source": "user",
+        "selection_method": "explicit_user_coordinates",
+        "checked_at": "2026-12-17T17:28:23.630855+00:00",
+        "correction_id": "2026-12-17-two-earlier-venues-user-coordinates"
+      }
+    },
+    {
+      "name_or_address": "Чайная на Крутицах",
+      "address": "Москва, Крутицкая улица, 17, строение 9",
+      "latitude": 55.728443,
+      "longitude": 37.6584908,
+      "event_keys": [
+        "run-20261217-msk-kremlin-cuisine"
+      ],
+      "observations": [
+        {
+          "key": "run-20261217-msk-kremlin-cuisine",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Moscow Krutitskaya 17",
+          "url": "https://photon.komoot.io/api/?q=Moscow+Krutitskaya+17&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "correction_id": "2026-12-17-remaining-29-coordinates",
+          "checked_at": "2026-12-17T17:25:06.145119+00:00",
+          "event_keys": [
+            "run-20261217-msk-kremlin-cuisine"
+          ],
+          "latitude": 55.728443,
+          "longitude": 37.6584908,
+          "provider": "Geoapify / OpenStreetMap",
+          "status": "found",
+          "selection_method": "reviewed_venue_and_address",
+          "reason": "Именованная Чайная на Крутицах с точным номером 17 с9; не другое строение подворья.",
+          "selected": {
+            "datasource": {
+              "sourcename": "openstreetmap",
+              "attribution": "© OpenStreetMap contributors",
+              "license": "Open Database License",
+              "url": "https://www.openstreetmap.org/copyright"
+            },
+            "name": "Чайная на Крутицах",
+            "country": "Россия",
+            "country_code": "ru",
+            "region": "Центральный федеральный округ",
+            "state": "Москва",
+            "city": "Москва",
+            "postcode": "109044",
+            "suburb": "Таганский район",
+            "street": "Крутицкая улица",
+            "housenumber": "17 с9",
+            "iso3166_2": "RU-MOW",
+            "lon": 37.6584908,
+            "lat": 55.728443,
+            "result_type": "amenity",
+            "formatted": "Чайная на Крутицах, Крутицкая улица 17 с9, Таганский район, Москва, Россия, 109044",
+            "address_line1": "Чайная на Крутицах",
+            "address_line2": "Крутицкая улица 17 с9, Таганский район, Москва, Россия, 109044",
+            "category": "catering.cafe",
+            "timezone": {
+              "name": "Europe/Moscow",
+              "offset_STD": "+03:00",
+              "offset_DST": "+03:00",
+              "offset_STD_seconds": 10800,
+              "offset_DST_seconds": 10800,
+              "abbreviation_STD": "MSK",
+              "abbreviation_DST": "MSK"
+            },
+            "plus_code": "9G7VPMH5+99",
+            "rank": {
+              "importance": 8.908293278396304e-05,
+              "popularity": 7.759530175921101,
+              "confidence": 1,
+              "confidence_city_level": 1,
+              "confidence_street_level": 1,
+              "confidence_building_level": 1,
+              "match_type": "inner_part"
+            },
+            "place_id": "51c35b316d49d44240590400c79e3ddd4b40f00103f9013257374003000000c00201920322d0a7d0b0d0b9d0bdd0b0d18f20d0bdd0b020d09ad180d183d182d0b8d186d0b0d185",
+            "bbox": {
+              "lon1": 37.6584408,
+              "lat1": 55.728393,
+              "lon2": 37.6585408,
+              "lat2": 55.728493
+            }
+          },
+          "source_urls": [
+            "https://castle.moscow/teahouse/"
+          ],
+          "attribution": "© OpenStreetMap contributors, ODbL"
+        }
+      ],
+      "provenance": {
+        "latitude": 55.728443,
+        "longitude": 37.6584908,
+        "provider": "Geoapify / OpenStreetMap",
+        "checked_at": "2026-12-17T17:25:06.145119+00:00",
+        "status": "found",
+        "selection_method": "reviewed_venue_and_address",
+        "reason": "Именованная Чайная на Крутицах с точным номером 17 с9; не другое строение подворья.",
+        "selected": {
+          "datasource": {
+            "sourcename": "openstreetmap",
+            "attribution": "© OpenStreetMap contributors",
+            "license": "Open Database License",
+            "url": "https://www.openstreetmap.org/copyright"
+          },
+          "name": "Чайная на Крутицах",
+          "country": "Россия",
+          "country_code": "ru",
+          "region": "Центральный федеральный округ",
+          "state": "Москва",
+          "city": "Москва",
+          "postcode": "109044",
+          "suburb": "Таганский район",
+          "street": "Крутицкая улица",
+          "housenumber": "17 с9",
+          "iso3166_2": "RU-MOW",
+          "lon": 37.6584908,
+          "lat": 55.728443,
+          "result_type": "amenity",
+          "formatted": "Чайная на Крутицах, Крутицкая улица 17 с9, Таганский район, Москва, Россия, 109044",
+          "address_line1": "Чайная на Крутицах",
+          "address_line2": "Крутицкая улица 17 с9, Таганский район, Москва, Россия, 109044",
+          "category": "catering.cafe",
+          "timezone": {
+            "name": "Europe/Moscow",
+            "offset_STD": "+03:00",
+            "offset_DST": "+03:00",
+            "offset_STD_seconds": 10800,
+            "offset_DST_seconds": 10800,
+            "abbreviation_STD": "MSK",
+            "abbreviation_DST": "MSK"
+          },
+          "plus_code": "9G7VPMH5+99",
+          "rank": {
+            "importance": 8.908293278396304e-05,
+            "popularity": 7.759530175921101,
+            "confidence": 1,
+            "confidence_city_level": 1,
+            "confidence_street_level": 1,
+            "confidence_building_level": 1,
+            "match_type": "inner_part"
+          },
+          "place_id": "51c35b316d49d44240590400c79e3ddd4b40f00103f9013257374003000000c00201920322d0a7d0b0d0b9d0bdd0b0d18f20d0bdd0b020d09ad180d183d182d0b8d186d0b0d185",
+          "bbox": {
+            "lon1": 37.6584408,
+            "lat1": 55.728393,
+            "lon2": 37.6585408,
+            "lat2": 55.728493
+          }
+        },
+        "source_urls": [
+          "https://castle.moscow/teahouse/"
+        ],
+        "attribution": "© OpenStreetMap contributors, ODbL",
+        "correction_id": "2026-12-17-remaining-29-coordinates"
+      }
+    },
+    {
+      "name_or_address": "Суворовский зал при храме Александра Невского",
+      "address": "Москва, Бакунинская улица, 81",
+      "latitude": 55.7812,
+      "longitude": 37.6948148,
+      "event_keys": [
+        "run-20261217-msk-imperial-tree-12",
+        "run-20261217-msk-imperial-tree-16"
+      ],
+      "observations": [
+        {
+          "key": "run-20261217-msk-imperial-tree-12",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Moscow Bakuninskaya 81",
+          "url": "https://photon.komoot.io/api/?q=Moscow+Bakuninskaya+81&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261217-msk-imperial-tree-16",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Moscow Bakuninskaya 81",
+          "url": "https://photon.komoot.io/api/?q=Moscow+Bakuninskaya+81&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "correction_id": "2026-12-17-remaining-29-coordinates",
+          "checked_at": "2026-12-17T17:25:06.145119+00:00",
+          "event_keys": [
+            "run-20261217-msk-imperial-tree-12",
+            "run-20261217-msk-imperial-tree-16"
+          ],
+          "latitude": 55.7812,
+          "longitude": 37.6948148,
+          "provider": "Geoapify / OpenStreetMap",
+          "status": "found",
+          "selection_method": "reviewed_venue_and_address",
+          "reason": "Точное здание Бакунинская, 81 по адресу организатора; остальные результаты — заведения внутри комплекса.",
+          "selected": {
+            "datasource": {
+              "sourcename": "openstreetmap",
+              "attribution": "© OpenStreetMap contributors",
+              "license": "Open Database License",
+              "url": "https://www.openstreetmap.org/copyright"
+            },
+            "country": "Россия",
+            "country_code": "ru",
+            "region": "Центральный федеральный округ",
+            "state": "Москва",
+            "city": "Москва",
+            "postcode": "105082",
+            "suburb": "Бауманка",
+            "street": "Бакунинская улица",
+            "housenumber": "81",
+            "iso3166_2": "RU-MOW",
+            "lon": 37.6948148,
+            "lat": 55.7812,
+            "result_type": "building",
+            "formatted": "Бакунинская улица 81, Бауманка, Москва, Россия, 105082",
+            "address_line1": "Бакунинская улица 81",
+            "address_line2": "Бауманка, Москва, Россия, 105082",
+            "category": "building.commercial",
+            "timezone": {
+              "name": "Europe/Moscow",
+              "offset_STD": "+03:00",
+              "offset_DST": "+03:00",
+              "offset_STD_seconds": 10800,
+              "offset_DST_seconds": 10800,
+              "abbreviation_STD": "MSK",
+              "abbreviation_DST": "MSK"
+            },
+            "plus_code": "9G7VQMJV+FW",
+            "rank": {
+              "importance": 8.908293278396304e-05,
+              "popularity": 7.563405201676902,
+              "confidence": 1,
+              "confidence_city_level": 1,
+              "confidence_street_level": 1,
+              "confidence_building_level": 1,
+              "match_type": "full_match"
+            },
+            "place_id": "516e63fdb0efd84240594ed1915cfee34b40f00102f9015ea9f40200000000c00203",
+            "bbox": {
+              "lon1": 37.6933292,
+              "lat1": 55.7806244,
+              "lon2": 37.6952721,
+              "lat2": 55.7817767
+            }
+          },
+          "source_urls": [
+            "https://edh.psk-mp.ru/public/objects/object12140.html"
+          ],
+          "attribution": "© OpenStreetMap contributors, ODbL"
+        }
+      ],
+      "provenance": {
+        "latitude": 55.7812,
+        "longitude": 37.6948148,
+        "provider": "Geoapify / OpenStreetMap",
+        "checked_at": "2026-12-17T17:25:06.145119+00:00",
+        "status": "found",
+        "selection_method": "reviewed_venue_and_address",
+        "reason": "Точное здание Бакунинская, 81 по адресу организатора; остальные результаты — заведения внутри комплекса.",
+        "selected": {
+          "datasource": {
+            "sourcename": "openstreetmap",
+            "attribution": "© OpenStreetMap contributors",
+            "license": "Open Database License",
+            "url": "https://www.openstreetmap.org/copyright"
+          },
+          "country": "Россия",
+          "country_code": "ru",
+          "region": "Центральный федеральный округ",
+          "state": "Москва",
+          "city": "Москва",
+          "postcode": "105082",
+          "suburb": "Бауманка",
+          "street": "Бакунинская улица",
+          "housenumber": "81",
+          "iso3166_2": "RU-MOW",
+          "lon": 37.6948148,
+          "lat": 55.7812,
+          "result_type": "building",
+          "formatted": "Бакунинская улица 81, Бауманка, Москва, Россия, 105082",
+          "address_line1": "Бакунинская улица 81",
+          "address_line2": "Бауманка, Москва, Россия, 105082",
+          "category": "building.commercial",
+          "timezone": {
+            "name": "Europe/Moscow",
+            "offset_STD": "+03:00",
+            "offset_DST": "+03:00",
+            "offset_STD_seconds": 10800,
+            "offset_DST_seconds": 10800,
+            "abbreviation_STD": "MSK",
+            "abbreviation_DST": "MSK"
+          },
+          "plus_code": "9G7VQMJV+FW",
+          "rank": {
+            "importance": 8.908293278396304e-05,
+            "popularity": 7.563405201676902,
+            "confidence": 1,
+            "confidence_city_level": 1,
+            "confidence_street_level": 1,
+            "confidence_building_level": 1,
+            "match_type": "full_match"
+          },
+          "place_id": "516e63fdb0efd84240594ed1915cfee34b40f00102f9015ea9f40200000000c00203",
+          "bbox": {
+            "lon1": 37.6933292,
+            "lat1": 55.7806244,
+            "lon2": 37.6952721,
+            "lat2": 55.7817767
+          }
+        },
+        "source_urls": [
+          "https://edh.psk-mp.ru/public/objects/object12140.html"
+        ],
+        "attribution": "© OpenStreetMap contributors, ODbL",
+        "correction_id": "2026-12-17-remaining-29-coordinates"
+      }
+    },
+    {
+      "name_or_address": "Музей ратной истории, Крутицкое подворье",
+      "address": "Москва, Крутицкая улица, 17, строение 3",
+      "latitude": 55.7277153,
+      "longitude": 37.6581911,
+      "event_keys": [
+        "run-20261217-msk-krutitsy-tour-6-12",
+        "run-20261217-msk-krutitsy-tour-6-13",
+        "run-20261217-msk-krutitsy-tour-6-14",
+        "run-20261217-msk-krutitsy-tour-6-15",
+        "run-20261217-msk-krutitsy-tour-6-16",
+        "run-20261217-msk-krutitsy-tour-6-17",
+        "run-20261217-msk-krutitsy-tour-7-12",
+        "run-20261217-msk-krutitsy-tour-7-13",
+        "run-20261217-msk-krutitsy-tour-7-14",
+        "run-20261217-msk-krutitsy-tour-7-15",
+        "run-20261217-msk-krutitsy-tour-7-16",
+        "run-20261217-msk-krutitsy-tour-7-17"
+      ],
+      "observations": [
+        {
+          "key": "run-20261217-msk-krutitsy-tour-6-12",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Moscow Krutitskaya 17",
+          "url": "https://photon.komoot.io/api/?q=Moscow+Krutitskaya+17&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261217-msk-krutitsy-tour-6-13",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Moscow Krutitskaya 17",
+          "url": "https://photon.komoot.io/api/?q=Moscow+Krutitskaya+17&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261217-msk-krutitsy-tour-6-14",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Moscow Krutitskaya 17",
+          "url": "https://photon.komoot.io/api/?q=Moscow+Krutitskaya+17&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261217-msk-krutitsy-tour-6-15",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Moscow Krutitskaya 17",
+          "url": "https://photon.komoot.io/api/?q=Moscow+Krutitskaya+17&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261217-msk-krutitsy-tour-6-16",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Moscow Krutitskaya 17",
+          "url": "https://photon.komoot.io/api/?q=Moscow+Krutitskaya+17&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261217-msk-krutitsy-tour-6-17",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Moscow Krutitskaya 17",
+          "url": "https://photon.komoot.io/api/?q=Moscow+Krutitskaya+17&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261217-msk-krutitsy-tour-7-12",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Moscow Krutitskaya 17",
+          "url": "https://photon.komoot.io/api/?q=Moscow+Krutitskaya+17&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261217-msk-krutitsy-tour-7-13",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Moscow Krutitskaya 17",
+          "url": "https://photon.komoot.io/api/?q=Moscow+Krutitskaya+17&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261217-msk-krutitsy-tour-7-14",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Moscow Krutitskaya 17",
+          "url": "https://photon.komoot.io/api/?q=Moscow+Krutitskaya+17&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261217-msk-krutitsy-tour-7-15",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Moscow Krutitskaya 17",
+          "url": "https://photon.komoot.io/api/?q=Moscow+Krutitskaya+17&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261217-msk-krutitsy-tour-7-16",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Moscow Krutitskaya 17",
+          "url": "https://photon.komoot.io/api/?q=Moscow+Krutitskaya+17&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261217-msk-krutitsy-tour-7-17",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Moscow Krutitskaya 17",
+          "url": "https://photon.komoot.io/api/?q=Moscow+Krutitskaya+17&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "correction_id": "2026-12-17-remaining-29-coordinates",
+          "checked_at": "2026-12-17T17:25:06.145119+00:00",
+          "event_keys": [
+            "run-20261217-msk-krutitsy-tour-6-12",
+            "run-20261217-msk-krutitsy-tour-6-13",
+            "run-20261217-msk-krutitsy-tour-6-14",
+            "run-20261217-msk-krutitsy-tour-6-15",
+            "run-20261217-msk-krutitsy-tour-6-16",
+            "run-20261217-msk-krutitsy-tour-6-17",
+            "run-20261217-msk-krutitsy-tour-7-12",
+            "run-20261217-msk-krutitsy-tour-7-13",
+            "run-20261217-msk-krutitsy-tour-7-14",
+            "run-20261217-msk-krutitsy-tour-7-15",
+            "run-20261217-msk-krutitsy-tour-7-16",
+            "run-20261217-msk-krutitsy-tour-7-17"
+          ],
+          "latitude": 55.7277153,
+          "longitude": 37.6581911,
+          "provider": "Geoapify / OpenStreetMap",
+          "status": "found",
+          "selection_method": "reviewed_venue_and_address",
+          "reason": "Точное здание 17 с3 по адресу экскурсии; не соседняя чайная 17 с9.",
+          "selected": {
+            "datasource": {
+              "sourcename": "openstreetmap",
+              "attribution": "© OpenStreetMap contributors",
+              "license": "Open Database License",
+              "url": "https://www.openstreetmap.org/copyright"
+            },
+            "country": "Россия",
+            "country_code": "ru",
+            "region": "Центральный федеральный округ",
+            "state": "Москва",
+            "city": "Москва",
+            "postcode": "109044",
+            "suburb": "Таганский район",
+            "street": "Крутицкая улица",
+            "housenumber": "17 с3",
+            "iso3166_2": "RU-MOW",
+            "lon": 37.6581911,
+            "lat": 55.7277153,
+            "result_type": "building",
+            "formatted": "Крутицкая улица 17 с3, Таганский район, Москва, Россия, 109044",
+            "address_line1": "Крутицкая улица 17 с3",
+            "address_line2": "Таганский район, Москва, Россия, 109044",
+            "category": "building.public_and_civil",
+            "timezone": {
+              "name": "Europe/Moscow",
+              "offset_STD": "+03:00",
+              "offset_DST": "+03:00",
+              "offset_STD_seconds": 10800,
+              "offset_DST_seconds": 10800,
+              "abbreviation_STD": "MSK",
+              "abbreviation_DST": "MSK"
+            },
+            "plus_code": "9G7VPMH5+37",
+            "rank": {
+              "importance": 8.908293278396304e-05,
+              "popularity": 7.704150837476669,
+              "confidence": 1,
+              "confidence_city_level": 1,
+              "confidence_street_level": 1,
+              "confidence_building_level": 1,
+              "match_type": "full_match"
+            },
+            "place_id": "515782209b3fd4424059402663c625dd4b40f00102f9014a67772600000000c00203",
+            "bbox": {
+              "lon1": 37.6579033,
+              "lat1": 55.7275664,
+              "lon2": 37.6584944,
+              "lat2": 55.7278262
+            }
+          },
+          "source_urls": [
+            "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
+          ],
+          "attribution": "© OpenStreetMap contributors, ODbL"
+        }
+      ],
+      "provenance": {
+        "latitude": 55.7277153,
+        "longitude": 37.6581911,
+        "provider": "Geoapify / OpenStreetMap",
+        "checked_at": "2026-12-17T17:25:06.145119+00:00",
+        "status": "found",
+        "selection_method": "reviewed_venue_and_address",
+        "reason": "Точное здание 17 с3 по адресу экскурсии; не соседняя чайная 17 с9.",
+        "selected": {
+          "datasource": {
+            "sourcename": "openstreetmap",
+            "attribution": "© OpenStreetMap contributors",
+            "license": "Open Database License",
+            "url": "https://www.openstreetmap.org/copyright"
+          },
+          "country": "Россия",
+          "country_code": "ru",
+          "region": "Центральный федеральный округ",
+          "state": "Москва",
+          "city": "Москва",
+          "postcode": "109044",
+          "suburb": "Таганский район",
+          "street": "Крутицкая улица",
+          "housenumber": "17 с3",
+          "iso3166_2": "RU-MOW",
+          "lon": 37.6581911,
+          "lat": 55.7277153,
+          "result_type": "building",
+          "formatted": "Крутицкая улица 17 с3, Таганский район, Москва, Россия, 109044",
+          "address_line1": "Крутицкая улица 17 с3",
+          "address_line2": "Таганский район, Москва, Россия, 109044",
+          "category": "building.public_and_civil",
+          "timezone": {
+            "name": "Europe/Moscow",
+            "offset_STD": "+03:00",
+            "offset_DST": "+03:00",
+            "offset_STD_seconds": 10800,
+            "offset_DST_seconds": 10800,
+            "abbreviation_STD": "MSK",
+            "abbreviation_DST": "MSK"
+          },
+          "plus_code": "9G7VPMH5+37",
+          "rank": {
+            "importance": 8.908293278396304e-05,
+            "popularity": 7.704150837476669,
+            "confidence": 1,
+            "confidence_city_level": 1,
+            "confidence_street_level": 1,
+            "confidence_building_level": 1,
+            "match_type": "full_match"
+          },
+          "place_id": "515782209b3fd4424059402663c625dd4b40f00102f9014a67772600000000c00203",
+          "bbox": {
+            "lon1": 37.6579033,
+            "lat1": 55.7275664,
+            "lon2": 37.6584944,
+            "lat2": 55.7278262
+          }
+        },
+        "source_urls": [
+          "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
+        ],
+        "attribution": "© OpenStreetMap contributors, ODbL",
+        "correction_id": "2026-12-17-remaining-29-coordinates"
+      }
+    },
+    {
+      "name_or_address": "Большой зал Коларца",
+      "address": "Белград, Studentski trg 5, Сербия",
+      "latitude": 44.81927,
+      "longitude": 20.456632,
+      "event_keys": [
+        "run-20261217-bgf-2026-12-18",
+        "run-20261217-bgf-2026-12-24",
+        "run-20261217-bgf-2026-12-25",
+        "run-20261217-bgf-2027-01-15",
+        "run-20261217-bgf-2027-01-22",
+        "run-20261217-bgf-2027-01-29"
+      ],
+      "observations": [
+        {
+          "key": "run-20261217-bgf-2026-12-18",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Studentski trg 5 Beograd",
+          "url": "https://photon.komoot.io/api/?q=Studentski+trg+5+Beograd&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261217-bgf-2026-12-24",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Studentski trg 5 Beograd",
+          "url": "https://photon.komoot.io/api/?q=Studentski+trg+5+Beograd&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261217-bgf-2026-12-25",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Studentski trg 5 Beograd",
+          "url": "https://photon.komoot.io/api/?q=Studentski+trg+5+Beograd&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261217-bgf-2027-01-15",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Studentski trg 5 Beograd",
+          "url": "https://photon.komoot.io/api/?q=Studentski+trg+5+Beograd&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261217-bgf-2027-01-22",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Studentski trg 5 Beograd",
+          "url": "https://photon.komoot.io/api/?q=Studentski+trg+5+Beograd&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261217-bgf-2027-01-29",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Studentski trg 5 Beograd",
+          "url": "https://photon.komoot.io/api/?q=Studentski+trg+5+Beograd&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "correction_id": "2026-12-17-remaining-29-coordinates",
+          "checked_at": "2026-12-17T17:25:06.145119+00:00",
+          "event_keys": [
+            "run-20261217-bgf-2026-12-18",
+            "run-20261217-bgf-2026-12-24",
+            "run-20261217-bgf-2026-12-25",
+            "run-20261217-bgf-2027-01-15",
+            "run-20261217-bgf-2027-01-22",
+            "run-20261217-bgf-2027-01-29"
+          ],
+          "latitude": 44.81927,
+          "longitude": 20.456632,
+          "provider": "Geoapify / OpenStreetMap",
+          "status": "found",
+          "selection_method": "reviewed_venue_and_address",
+          "reason": "Сверены город, улица, дом 5; каталог памятников подтверждает здание Коларца по этому адресу.",
+          "selected": {
+            "country_code": "rs",
+            "housenumber": "5",
+            "street": "Studentski Trg",
+            "country": "Сербия",
+            "datasource": {
+              "sourcename": "openaddresses",
+              "attribution": "© OpenAddresses contributors",
+              "license": "BSD-3-Clause License"
+            },
+            "state": "Центральная Сербия",
+            "district": "Савски-Венац",
+            "city": "Белград",
+            "county": "Белград",
+            "county_code": "BG",
+            "iso3166_2": "RS-00",
+            "lon": 20.456632,
+            "lat": 44.81927,
+            "result_type": "building",
+            "postcode": "11000",
+            "NUTS_3": "RS110",
+            "formatted": "Studentski Trg 5, 11000 Белград, Сербия",
+            "address_line1": "Studentski Trg 5",
+            "address_line2": "11000 Белград, Сербия",
+            "timezone": {
+              "name": "Europe/Belgrade",
+              "offset_STD": "+01:00",
+              "offset_DST": "+02:00",
+              "offset_STD_seconds": 3600,
+              "offset_DST_seconds": 7200,
+              "abbreviation_STD": "CET",
+              "abbreviation_DST": "CEST"
+            },
+            "plus_code": "8GP2RF94+PM",
+            "rank": {
+              "popularity": 8.772949960694271,
+              "confidence": 1,
+              "confidence_city_level": 1,
+              "confidence_street_level": 1,
+              "confidence_building_level": 1,
+              "match_type": "full_match"
+            },
+            "place_id": "519c4eb2d5e574344059064ce0d6dd684640c00203e203476f70656e6164647265737365733a616464726573733a72732f636f756e747279776964652d6164647265737365732d636f756e7472793a66363931373166653766613937396430"
+          },
+          "source_urls": [
+            "https://srpskispomenici.rs/en/monument/kolarac/"
+          ],
+          "attribution": "© OpenStreetMap contributors, ODbL"
+        }
+      ],
+      "provenance": {
+        "latitude": 44.81927,
+        "longitude": 20.456632,
+        "provider": "Geoapify / OpenStreetMap",
+        "checked_at": "2026-12-17T17:25:06.145119+00:00",
+        "status": "found",
+        "selection_method": "reviewed_venue_and_address",
+        "reason": "Сверены город, улица, дом 5; каталог памятников подтверждает здание Коларца по этому адресу.",
+        "selected": {
+          "country_code": "rs",
+          "housenumber": "5",
+          "street": "Studentski Trg",
+          "country": "Сербия",
+          "datasource": {
+            "sourcename": "openaddresses",
+            "attribution": "© OpenAddresses contributors",
+            "license": "BSD-3-Clause License"
+          },
+          "state": "Центральная Сербия",
+          "district": "Савски-Венац",
+          "city": "Белград",
+          "county": "Белград",
+          "county_code": "BG",
+          "iso3166_2": "RS-00",
+          "lon": 20.456632,
+          "lat": 44.81927,
+          "result_type": "building",
+          "postcode": "11000",
+          "NUTS_3": "RS110",
+          "formatted": "Studentski Trg 5, 11000 Белград, Сербия",
+          "address_line1": "Studentski Trg 5",
+          "address_line2": "11000 Белград, Сербия",
+          "timezone": {
+            "name": "Europe/Belgrade",
+            "offset_STD": "+01:00",
+            "offset_DST": "+02:00",
+            "offset_STD_seconds": 3600,
+            "offset_DST_seconds": 7200,
+            "abbreviation_STD": "CET",
+            "abbreviation_DST": "CEST"
+          },
+          "plus_code": "8GP2RF94+PM",
+          "rank": {
+            "popularity": 8.772949960694271,
+            "confidence": 1,
+            "confidence_city_level": 1,
+            "confidence_street_level": 1,
+            "confidence_building_level": 1,
+            "match_type": "full_match"
+          },
+          "place_id": "519c4eb2d5e574344059064ce0d6dd684640c00203e203476f70656e6164647265737365733a616464726573733a72732f636f756e747279776964652d6164647265737365732d636f756e7472793a66363931373166653766613937396430"
+        },
+        "source_urls": [
+          "https://srpskispomenici.rs/en/monument/kolarac/"
+        ],
+        "attribution": "© OpenStreetMap contributors, ODbL",
+        "correction_id": "2026-12-17-remaining-29-coordinates"
+      }
+    },
+    {
+      "name_or_address": "Sava Centar",
+      "address": "Белград, Milentija Popovića 9, Сербия",
+      "latitude": 44.8093541,
+      "longitude": 20.4321281,
+      "event_keys": [
+        "run-20261217-belgrade-rock-voices"
+      ],
+      "observations": [
+        {
+          "key": "run-20261217-belgrade-rock-voices",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Milentija Popovica 9 Beograd",
+          "url": "https://photon.komoot.io/api/?q=Milentija+Popovica+9+Beograd&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "correction_id": "2026-12-17-remaining-29-coordinates",
+          "checked_at": "2026-12-17T17:25:06.145119+00:00",
+          "event_keys": [
+            "run-20261217-belgrade-rock-voices"
+          ],
+          "latitude": 44.8093541,
+          "longitude": 20.4321281,
+          "provider": "Geoapify / OpenStreetMap",
+          "status": "found",
+          "selection_method": "reviewed_venue_and_address",
+          "reason": "Выбран именованный Сава центар по адресу Милентија Поповића 9. Дальний одноимённый адрес, остановки и другие объекты отклонены.",
+          "selected": {
+            "datasource": {
+              "sourcename": "openstreetmap",
+              "attribution": "© OpenStreetMap contributors",
+              "license": "Open Database License",
+              "url": "https://www.openstreetmap.org/copyright"
+            },
+            "name": "Сава центар",
+            "other_names": {
+              "name:en": "Sava Center",
+              "int_name": "Sava centar",
+              "name:sr-Latn": "Sava centar"
+            },
+            "country": "Сербия",
+            "country_code": "rs",
+            "county": "Город Белград",
+            "province": "Центральная Сербия",
+            "city": "Белград",
+            "postcode": "11000",
+            "district": "МЗ Старо Сајмиште",
+            "suburb": "Новый Белград",
+            "street": "Милентија Поповића",
+            "housenumber": "9",
+            "iso3166_2": "RS-00",
+            "lon": 20.4321281,
+            "lat": 44.8093541,
+            "result_type": "amenity",
+            "NUTS_3": "RS110",
+            "formatted": "Сава центар, Милентија Поповића 9, 11000 Белград, Сербия",
+            "address_line1": "Сава центар",
+            "address_line2": "Милентија Поповића 9, 11000 Белград, Сербия",
+            "category": "tourism.sights.conference_centre",
+            "timezone": {
+              "name": "Europe/Belgrade",
+              "offset_STD": "+01:00",
+              "offset_DST": "+02:00",
+              "offset_STD_seconds": 3600,
+              "offset_DST_seconds": 7200,
+              "abbreviation_STD": "CET",
+              "abbreviation_DST": "CEST"
+            },
+            "plus_code": "8GP2RC5J+PV",
+            "rank": {
+              "importance": 0.42012812644844244,
+              "popularity": 8.479697994445456,
+              "confidence": 0,
+              "match_type": "full_match"
+            },
+            "place_id": "51c02e79f29f6e344059173147ea98674640f00102f90116011c0c00000000c00201920315d0a1d0b0d0b2d0b020d186d0b5d0bdd182d0b0d180",
+            "bbox": {
+              "lon1": 20.4308523,
+              "lat1": 44.8080765,
+              "lon2": 20.433339,
+              "lat2": 44.8103546
+            }
+          },
+          "source_urls": [
+            "https://savacentar.rs/kontakt/",
+            "https://yandex.com/maps/10522/belgrade/house/ZkkYcgRiSUIEQFpufXRxeH1lYg%3D%3D/"
+          ],
+          "attribution": "© OpenStreetMap contributors, ODbL"
+        }
+      ],
+      "provenance": {
+        "latitude": 44.8093541,
+        "longitude": 20.4321281,
+        "provider": "Geoapify / OpenStreetMap",
+        "checked_at": "2026-12-17T17:25:06.145119+00:00",
+        "status": "found",
+        "selection_method": "reviewed_venue_and_address",
+        "reason": "Выбран именованный Сава центар по адресу Милентија Поповића 9. Дальний одноимённый адрес, остановки и другие объекты отклонены.",
+        "selected": {
+          "datasource": {
+            "sourcename": "openstreetmap",
+            "attribution": "© OpenStreetMap contributors",
+            "license": "Open Database License",
+            "url": "https://www.openstreetmap.org/copyright"
+          },
+          "name": "Сава центар",
+          "other_names": {
+            "name:en": "Sava Center",
+            "int_name": "Sava centar",
+            "name:sr-Latn": "Sava centar"
+          },
+          "country": "Сербия",
+          "country_code": "rs",
+          "county": "Город Белград",
+          "province": "Центральная Сербия",
+          "city": "Белград",
+          "postcode": "11000",
+          "district": "МЗ Старо Сајмиште",
+          "suburb": "Новый Белград",
+          "street": "Милентија Поповића",
+          "housenumber": "9",
+          "iso3166_2": "RS-00",
+          "lon": 20.4321281,
+          "lat": 44.8093541,
+          "result_type": "amenity",
+          "NUTS_3": "RS110",
+          "formatted": "Сава центар, Милентија Поповића 9, 11000 Белград, Сербия",
+          "address_line1": "Сава центар",
+          "address_line2": "Милентија Поповића 9, 11000 Белград, Сербия",
+          "category": "tourism.sights.conference_centre",
+          "timezone": {
+            "name": "Europe/Belgrade",
+            "offset_STD": "+01:00",
+            "offset_DST": "+02:00",
+            "offset_STD_seconds": 3600,
+            "offset_DST_seconds": 7200,
+            "abbreviation_STD": "CET",
+            "abbreviation_DST": "CEST"
+          },
+          "plus_code": "8GP2RC5J+PV",
+          "rank": {
+            "importance": 0.42012812644844244,
+            "popularity": 8.479697994445456,
+            "confidence": 0,
+            "match_type": "full_match"
+          },
+          "place_id": "51c02e79f29f6e344059173147ea98674640f00102f90116011c0c00000000c00201920315d0a1d0b0d0b2d0b020d186d0b5d0bdd182d0b0d180",
+          "bbox": {
+            "lon1": 20.4308523,
+            "lat1": 44.8080765,
+            "lon2": 20.433339,
+            "lat2": 44.8103546
+          }
+        },
+        "source_urls": [
+          "https://savacentar.rs/kontakt/",
+          "https://yandex.com/maps/10522/belgrade/house/ZkkYcgRiSUIEQFpufXRxeH1lYg%3D%3D/"
+        ],
+        "attribution": "© OpenStreetMap contributors, ODbL",
+        "correction_id": "2026-12-17-remaining-29-coordinates"
+      }
+    },
+    {
+      "name_or_address": "Beogradski sajam, павильоны 1, 1A, 2A и 2C",
+      "address": "Белград, Bulevar vojvode Mišića 14, Сербия",
+      "latitude": 44.7968668,
+      "longitude": 20.4375867,
+      "event_keys": [
+        "run-20261217-agro-belgrade"
+      ],
+      "observations": [
+        {
+          "key": "run-20261217-agro-belgrade",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Bulevar vojvode Misica 14 Beograd",
+          "url": "https://photon.komoot.io/api/?q=Bulevar+vojvode+Misica+14+Beograd&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "correction_id": "2026-12-17-remaining-29-coordinates",
+          "checked_at": "2026-12-17T17:25:06.145119+00:00",
+          "event_keys": [
+            "run-20261217-agro-belgrade"
+          ],
+          "latitude": 44.7968668,
+          "longitude": 20.4375867,
+          "provider": "Geoapify / OpenStreetMap",
+          "status": "found",
+          "selection_method": "reviewed_venue_and_address",
+          "reason": "Выбран именованный Београдски сајам с точным адресом Булевар војводе Мишића 14; заведение Vera и район Sajam отклонены.",
+          "selected": {
+            "datasource": {
+              "sourcename": "openstreetmap",
+              "attribution": "© OpenStreetMap contributors",
+              "license": "Open Database License",
+              "url": "https://www.openstreetmap.org/copyright"
+            },
+            "name": "Београдски сајам",
+            "other_names": {
+              "name:en": "Belgrade Fair",
+              "name:hr": "Beogradski sajam",
+              "int_name": "Beogradski sajam",
+              "name:sr-Latn": "Beogradski sajam"
+            },
+            "country": "Сербия",
+            "country_code": "rs",
+            "county": "Город Белград",
+            "province": "Центральная Сербия",
+            "city": "Белград",
+            "postcode": "11040",
+            "district": "Сеняк",
+            "suburb": "Београд (Савски венац)",
+            "street": "Булевар војводе Мишића",
+            "housenumber": "14",
+            "iso3166_2": "RS-00",
+            "lon": 20.4375867,
+            "lat": 44.7968668,
+            "result_type": "amenity",
+            "NUTS_3": "RS110",
+            "formatted": "Београдски сајам, Булевар војводе Мишића 14, 11040 Белград, Сербия",
+            "address_line1": "Београдски сајам",
+            "address_line2": "Булевар војводе Мишића 14, 11040 Белград, Сербия",
+            "timezone": {
+              "name": "Europe/Belgrade",
+              "offset_STD": "+01:00",
+              "offset_DST": "+02:00",
+              "offset_STD_seconds": 3600,
+              "offset_DST_seconds": 7200,
+              "abbreviation_STD": "CET",
+              "abbreviation_DST": "CEST"
+            },
+            "plus_code": "8GP2QCWQ+P2",
+            "rank": {
+              "importance": 8.159685664144377e-05,
+              "popularity": 8.08671260086523,
+              "confidence": 0,
+              "match_type": "full_match"
+            },
+            "place_id": "5121aa95ae057034405953a236bbff654640f00102f9014938bd0a00000000c0020192031fd091d0b5d0bed0b3d180d0b0d0b4d181d0bad0b820d181d0b0d198d0b0d0bc",
+            "bbox": {
+              "lon1": 20.4299394,
+              "lat1": 44.7944414,
+              "lon2": 20.4411196,
+              "lat2": 44.799203
+            }
+          },
+          "source_urls": [
+            "https://sajam.rs/kontakt/",
+            "https://agrobelgrade.com/posetite-sajam/"
+          ],
+          "attribution": "© OpenStreetMap contributors, ODbL"
+        }
+      ],
+      "provenance": {
+        "latitude": 44.7968668,
+        "longitude": 20.4375867,
+        "provider": "Geoapify / OpenStreetMap",
+        "checked_at": "2026-12-17T17:25:06.145119+00:00",
+        "status": "found",
+        "selection_method": "reviewed_venue_and_address",
+        "reason": "Выбран именованный Београдски сајам с точным адресом Булевар војводе Мишића 14; заведение Vera и район Sajam отклонены.",
+        "selected": {
+          "datasource": {
+            "sourcename": "openstreetmap",
+            "attribution": "© OpenStreetMap contributors",
+            "license": "Open Database License",
+            "url": "https://www.openstreetmap.org/copyright"
+          },
+          "name": "Београдски сајам",
+          "other_names": {
+            "name:en": "Belgrade Fair",
+            "name:hr": "Beogradski sajam",
+            "int_name": "Beogradski sajam",
+            "name:sr-Latn": "Beogradski sajam"
+          },
+          "country": "Сербия",
+          "country_code": "rs",
+          "county": "Город Белград",
+          "province": "Центральная Сербия",
+          "city": "Белград",
+          "postcode": "11040",
+          "district": "Сеняк",
+          "suburb": "Београд (Савски венац)",
+          "street": "Булевар војводе Мишића",
+          "housenumber": "14",
+          "iso3166_2": "RS-00",
+          "lon": 20.4375867,
+          "lat": 44.7968668,
+          "result_type": "amenity",
+          "NUTS_3": "RS110",
+          "formatted": "Београдски сајам, Булевар војводе Мишића 14, 11040 Белград, Сербия",
+          "address_line1": "Београдски сајам",
+          "address_line2": "Булевар војводе Мишића 14, 11040 Белград, Сербия",
+          "timezone": {
+            "name": "Europe/Belgrade",
+            "offset_STD": "+01:00",
+            "offset_DST": "+02:00",
+            "offset_STD_seconds": 3600,
+            "offset_DST_seconds": 7200,
+            "abbreviation_STD": "CET",
+            "abbreviation_DST": "CEST"
+          },
+          "plus_code": "8GP2QCWQ+P2",
+          "rank": {
+            "importance": 8.159685664144377e-05,
+            "popularity": 8.08671260086523,
+            "confidence": 0,
+            "match_type": "full_match"
+          },
+          "place_id": "5121aa95ae057034405953a236bbff654640f00102f9014938bd0a00000000c0020192031fd091d0b5d0bed0b3d180d0b0d0b4d181d0bad0b820d181d0b0d198d0b0d0bc",
+          "bbox": {
+            "lon1": 20.4299394,
+            "lat1": 44.7944414,
+            "lon2": 20.4411196,
+            "lat2": 44.799203
+          }
+        },
+        "source_urls": [
+          "https://sajam.rs/kontakt/",
+          "https://agrobelgrade.com/posetite-sajam/"
+        ],
+        "attribution": "© OpenStreetMap contributors, ODbL",
+        "correction_id": "2026-12-17-remaining-29-coordinates"
+      }
+    },
+    {
+      "name_or_address": "Органный концертный зал Томской филармонии",
+      "address": "Томск, проспект Ленина, 75",
+      "latitude": 56.4765145,
+      "longitude": 84.9507209,
+      "event_keys": [
+        "run-20261217-tomsk-2027-01-03",
+        "run-20261217-tomsk-2027-01-04",
+        "run-20261217-tomsk-2027-01-06"
+      ],
+      "observations": [
+        {
+          "key": "run-20261217-tomsk-2027-01-03",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Tomsk Lenina 75",
+          "url": "https://photon.komoot.io/api/?q=Tomsk+Lenina+75&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261217-tomsk-2027-01-04",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Tomsk Lenina 75",
+          "url": "https://photon.komoot.io/api/?q=Tomsk+Lenina+75&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261217-tomsk-2027-01-06",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Tomsk Lenina 75",
+          "url": "https://photon.komoot.io/api/?q=Tomsk+Lenina+75&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "correction_id": "2026-12-17-remaining-29-coordinates",
+          "checked_at": "2026-12-17T17:25:06.145119+00:00",
+          "event_keys": [
+            "run-20261217-tomsk-2027-01-03",
+            "run-20261217-tomsk-2027-01-04",
+            "run-20261217-tomsk-2027-01-06"
+          ],
+          "latitude": 56.4765145,
+          "longitude": 84.9507209,
+          "provider": "Geoapify / OpenStreetMap",
+          "status": "found",
+          "selection_method": "reviewed_venue_and_address",
+          "reason": "Адрес точно совпадает; органный зал расположен в здании краеведческого музея. Одноимённые залы других городов отклонены.",
+          "selected": {
+            "datasource": {
+              "sourcename": "openstreetmap",
+              "attribution": "© OpenStreetMap contributors",
+              "license": "Open Database License",
+              "url": "https://www.openstreetmap.org/copyright"
+            },
+            "name": "Краеведческий музей",
+            "other_names": {
+              "name:en": "Local history museum"
+            },
+            "country": "Россия",
+            "country_code": "ru",
+            "region": "Сибирский федеральный округ",
+            "state": "Томская область",
+            "county": "городской округ Томск",
+            "city": "Томск",
+            "postcode": "634050",
+            "district": "Советский район",
+            "suburb": "Юрточная гора",
+            "street": "проспект Ленина",
+            "housenumber": "75",
+            "iso3166_2": "RU-TOM",
+            "lon": 84.9507209,
+            "lat": 56.4765145,
+            "result_type": "amenity",
+            "formatted": "Краеведческий музей, проспект Ленина 75, Юрточная гора, Томск, Томская область, Россия, 634050",
+            "address_line1": "Краеведческий музей",
+            "address_line2": "проспект Ленина 75, Юрточная гора, Томск, Томская область, Россия, 634050",
+            "category": "entertainment.museum",
+            "timezone": {
+              "name": "Asia/Tomsk",
+              "offset_STD": "+07:00",
+              "offset_DST": "+07:00",
+              "offset_STD_seconds": 25200,
+              "offset_DST_seconds": 25200
+            },
+            "plus_code": "9M86FXG2+J7",
+            "rank": {
+              "importance": 6.274280918588567e-05,
+              "popularity": 5.936702688491252,
+              "confidence": 1,
+              "confidence_city_level": 1,
+              "confidence_street_level": 1,
+              "confidence_building_level": 1,
+              "match_type": "inner_part"
+            },
+            "place_id": "51ea47799cd83c554059efc8586dfe3c4c40f00102f9017642820600000000c00201920325d09ad180d0b0d0b5d0b2d0b5d0b4d187d0b5d181d0bad0b8d0b920d0bcd183d0b7d0b5d0b9",
+            "bbox": {
+              "lon1": 84.9502615,
+              "lat1": 56.4762855,
+              "lon2": 84.9513673,
+              "lat2": 56.4767836
+            }
+          },
+          "source_urls": [
+            "https://tomskfil.ru/zali/organnyj-konczertnyj-zal/",
+            "https://nkvd.tomsk.ru/projects/ruinedtemplesoftomsk/archhome/"
+          ],
+          "attribution": "© OpenStreetMap contributors, ODbL"
+        }
+      ],
+      "provenance": {
+        "latitude": 56.4765145,
+        "longitude": 84.9507209,
+        "provider": "Geoapify / OpenStreetMap",
+        "checked_at": "2026-12-17T17:25:06.145119+00:00",
+        "status": "found",
+        "selection_method": "reviewed_venue_and_address",
+        "reason": "Адрес точно совпадает; органный зал расположен в здании краеведческого музея. Одноимённые залы других городов отклонены.",
+        "selected": {
+          "datasource": {
+            "sourcename": "openstreetmap",
+            "attribution": "© OpenStreetMap contributors",
+            "license": "Open Database License",
+            "url": "https://www.openstreetmap.org/copyright"
+          },
+          "name": "Краеведческий музей",
+          "other_names": {
+            "name:en": "Local history museum"
+          },
+          "country": "Россия",
+          "country_code": "ru",
+          "region": "Сибирский федеральный округ",
+          "state": "Томская область",
+          "county": "городской округ Томск",
+          "city": "Томск",
+          "postcode": "634050",
+          "district": "Советский район",
+          "suburb": "Юрточная гора",
+          "street": "проспект Ленина",
+          "housenumber": "75",
+          "iso3166_2": "RU-TOM",
+          "lon": 84.9507209,
+          "lat": 56.4765145,
+          "result_type": "amenity",
+          "formatted": "Краеведческий музей, проспект Ленина 75, Юрточная гора, Томск, Томская область, Россия, 634050",
+          "address_line1": "Краеведческий музей",
+          "address_line2": "проспект Ленина 75, Юрточная гора, Томск, Томская область, Россия, 634050",
+          "category": "entertainment.museum",
+          "timezone": {
+            "name": "Asia/Tomsk",
+            "offset_STD": "+07:00",
+            "offset_DST": "+07:00",
+            "offset_STD_seconds": 25200,
+            "offset_DST_seconds": 25200
+          },
+          "plus_code": "9M86FXG2+J7",
+          "rank": {
+            "importance": 6.274280918588567e-05,
+            "popularity": 5.936702688491252,
+            "confidence": 1,
+            "confidence_city_level": 1,
+            "confidence_street_level": 1,
+            "confidence_building_level": 1,
+            "match_type": "inner_part"
+          },
+          "place_id": "51ea47799cd83c554059efc8586dfe3c4c40f00102f9017642820600000000c00201920325d09ad180d0b0d0b5d0b2d0b5d0b4d187d0b5d181d0bad0b8d0b920d0bcd183d0b7d0b5d0b9",
+          "bbox": {
+            "lon1": 84.9502615,
+            "lat1": 56.4762855,
+            "lon2": 84.9513673,
+            "lat2": 56.4767836
+          }
+        },
+        "source_urls": [
+          "https://tomskfil.ru/zali/organnyj-konczertnyj-zal/",
+          "https://nkvd.tomsk.ru/projects/ruinedtemplesoftomsk/archhome/"
+        ],
+        "attribution": "© OpenStreetMap contributors, ODbL",
+        "correction_id": "2026-12-17-remaining-29-coordinates"
+      }
+    },
+    {
+      "name_or_address": "Большой концертный зал Томской филармонии",
+      "address": "Томск, площадь Ленина, 12а",
+      "latitude": 56.4867991,
+      "longitude": 84.9499568,
+      "event_keys": [
+        "run-20261217-tomsk-2027-01-05",
+        "run-20261217-tomsk-2027-01-07"
+      ],
+      "observations": [
+        {
+          "key": "run-20261217-tomsk-2027-01-05",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Tomsk Lenina 12a",
+          "url": "https://photon.komoot.io/api/?q=Tomsk+Lenina+12a&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261217-tomsk-2027-01-07",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Tomsk Lenina 12a",
+          "url": "https://photon.komoot.io/api/?q=Tomsk+Lenina+12a&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "correction_id": "2026-12-17-remaining-29-coordinates",
+          "checked_at": "2026-12-17T17:25:06.145119+00:00",
+          "event_keys": [
+            "run-20261217-tomsk-2027-01-05",
+            "run-20261217-tomsk-2027-01-07"
+          ],
+          "latitude": 56.4867991,
+          "longitude": 84.9499568,
+          "provider": "Geoapify / OpenStreetMap",
+          "status": "found",
+          "selection_method": "reviewed_venue_and_address",
+          "reason": "Именованный Большой концертный зал, площадь Ленина 12А, Томск; не органный зал.",
+          "selected": {
+            "datasource": {
+              "sourcename": "openstreetmap",
+              "attribution": "© OpenStreetMap contributors",
+              "license": "Open Database License",
+              "url": "https://www.openstreetmap.org/copyright"
+            },
+            "name": "Большой концертный зал",
+            "ref": "БКЗ",
+            "other_names": {
+              "ref": "БКЗ",
+              "name:en": "Big Concert Hall"
+            },
+            "country": "Россия",
+            "country_code": "ru",
+            "region": "Сибирский федеральный округ",
+            "state": "Томская область",
+            "county": "городской округ Томск",
+            "city": "Томск",
+            "postcode": "634000",
+            "district": "Ленинский район",
+            "suburb": "Пески",
+            "street": "площадь Ленина",
+            "housenumber": "12А",
+            "iso3166_2": "RU-TOM",
+            "lon": 84.9499568,
+            "lat": 56.4867991,
+            "result_type": "amenity",
+            "formatted": "Большой концертный зал, площадь Ленина 12А, Пески, Томск, Томская область, Россия, 634000",
+            "address_line1": "Большой концертный зал",
+            "address_line2": "площадь Ленина 12А, Пески, Томск, Томская область, Россия, 634000",
+            "category": "entertainment.culture.theatre",
+            "timezone": {
+              "name": "Asia/Tomsk",
+              "offset_STD": "+07:00",
+              "offset_DST": "+07:00",
+              "offset_STD_seconds": 25200,
+              "offset_DST_seconds": 25200
+            },
+            "plus_code": "9M86FWPX+PX",
+            "rank": {
+              "importance": 6.274280918588567e-05,
+              "popularity": 5.825727320484374,
+              "confidence": 1,
+              "confidence_city_level": 1,
+              "confidence_street_level": 1,
+              "confidence_building_level": 1,
+              "match_type": "inner_part"
+            },
+            "place_id": "5138279b17cc3c554059721cd36e4f3e4c40f00102f9016195730500000000c0020192032ad091d0bed0bbd18cd188d0bed0b920d0bad0bed0bdd186d0b5d180d182d0bdd18bd0b920d0b7d0b0d0bb",
+            "bbox": {
+              "lon1": 84.9494436,
+              "lat1": 56.4865391,
+              "lon2": 84.9504776,
+              "lat2": 56.4871874
+            }
+          },
+          "source_urls": [
+            "https://tomskfil.ru/zali/bolshoj-konczertnyj-zal/"
+          ],
+          "attribution": "© OpenStreetMap contributors, ODbL"
+        }
+      ],
+      "provenance": {
+        "latitude": 56.4867991,
+        "longitude": 84.9499568,
+        "provider": "Geoapify / OpenStreetMap",
+        "checked_at": "2026-12-17T17:25:06.145119+00:00",
+        "status": "found",
+        "selection_method": "reviewed_venue_and_address",
+        "reason": "Именованный Большой концертный зал, площадь Ленина 12А, Томск; не органный зал.",
+        "selected": {
+          "datasource": {
+            "sourcename": "openstreetmap",
+            "attribution": "© OpenStreetMap contributors",
+            "license": "Open Database License",
+            "url": "https://www.openstreetmap.org/copyright"
+          },
+          "name": "Большой концертный зал",
+          "ref": "БКЗ",
+          "other_names": {
+            "ref": "БКЗ",
+            "name:en": "Big Concert Hall"
+          },
+          "country": "Россия",
+          "country_code": "ru",
+          "region": "Сибирский федеральный округ",
+          "state": "Томская область",
+          "county": "городской округ Томск",
+          "city": "Томск",
+          "postcode": "634000",
+          "district": "Ленинский район",
+          "suburb": "Пески",
+          "street": "площадь Ленина",
+          "housenumber": "12А",
+          "iso3166_2": "RU-TOM",
+          "lon": 84.9499568,
+          "lat": 56.4867991,
+          "result_type": "amenity",
+          "formatted": "Большой концертный зал, площадь Ленина 12А, Пески, Томск, Томская область, Россия, 634000",
+          "address_line1": "Большой концертный зал",
+          "address_line2": "площадь Ленина 12А, Пески, Томск, Томская область, Россия, 634000",
+          "category": "entertainment.culture.theatre",
+          "timezone": {
+            "name": "Asia/Tomsk",
+            "offset_STD": "+07:00",
+            "offset_DST": "+07:00",
+            "offset_STD_seconds": 25200,
+            "offset_DST_seconds": 25200
+          },
+          "plus_code": "9M86FWPX+PX",
+          "rank": {
+            "importance": 6.274280918588567e-05,
+            "popularity": 5.825727320484374,
+            "confidence": 1,
+            "confidence_city_level": 1,
+            "confidence_street_level": 1,
+            "confidence_building_level": 1,
+            "match_type": "inner_part"
+          },
+          "place_id": "5138279b17cc3c554059721cd36e4f3e4c40f00102f9016195730500000000c0020192032ad091d0bed0bbd18cd188d0bed0b920d0bad0bed0bdd186d0b5d180d182d0bdd18bd0b920d0b7d0b0d0bb",
+          "bbox": {
+            "lon1": 84.9494436,
+            "lat1": 56.4865391,
+            "lon2": 84.9504776,
+            "lat2": 56.4871874
+          }
+        },
+        "source_urls": [
+          "https://tomskfil.ru/zali/bolshoj-konczertnyj-zal/"
+        ],
+        "attribution": "© OpenStreetMap contributors, ODbL",
+        "correction_id": "2026-12-17-remaining-29-coordinates"
+      }
+    },
+    {
+      "name_or_address": "Кафе «Буфетъ»",
+      "address": "Сортавала, Карельская улица, 12",
+      "latitude": 61.69867,
+      "longitude": 30.68191,
+      "event_keys": [
+        "run-20261217-sortavala-newyear-buffet"
+      ],
+      "observations": [
+        {
+          "key": "run-20261217-sortavala-newyear-buffet",
+          "status": "found",
+          "provider": "organizer",
+          "source_url": "https://hotelmayak.com/new-year",
+          "latitude": 61.69867,
+          "longitude": 30.68191,
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "note": "Отдельная точка соответствующей площадки прямо на странице программы.",
+          "run_id": "2026-12-17-four-cities"
+        }
+      ],
+      "provenance": {
+        "source_event_key": "run-20261217-sortavala-newyear-buffet",
+        "run_id": "2026-12-17-four-cities"
+      }
+    },
+    {
+      "name_or_address": "Ресторан «Ленинград», апарт-отель «Маяк»",
+      "address": "Сортавала, улица Ленина, 1",
+      "latitude": 61.700174,
+      "longitude": 30.690946,
+      "event_keys": [
+        "run-20261217-sortavala-newyear-leningrad"
+      ],
+      "observations": [
+        {
+          "key": "run-20261217-sortavala-newyear-leningrad",
+          "status": "found",
+          "provider": "organizer",
+          "source_url": "https://hotelmayak.com/new-year",
+          "latitude": 61.700174,
+          "longitude": 30.690946,
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "note": "Отдельная точка соответствующей площадки прямо на странице программы.",
+          "run_id": "2026-12-17-four-cities"
+        }
+      ],
+      "provenance": {
+        "source_event_key": "run-20261217-sortavala-newyear-leningrad",
+        "run_id": "2026-12-17-four-cities"
+      }
+    },
+    {
+      "name_or_address": "Исторический парк «Бастiонъ»",
+      "address": "Сортавала, Приозёрная улица, 5",
+      "latitude": 61.710743043799,
+      "longitude": 30.723169619156,
+      "event_keys": [
+        "run-20261217-sortavala-bastion"
+      ],
+      "observations": [
+        {
+          "key": "run-20261217-sortavala-bastion",
+          "status": "unavailable",
+          "provider": "Photon / OpenStreetMap",
+          "query": "Sortavala Priozernaya 5",
+          "url": "https://photon.komoot.io/api/?q=Sortavala+Priozernaya+5&limit=2",
+          "checked_at": "2026-12-17T17:08:16.211588+00:00",
+          "attribution": "© OpenStreetMap contributors",
+          "response": "Web tool: Internal Error / URL not accessible; no GeoJSON obtained.",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "correction_id": "2026-12-17-remaining-29-coordinates",
+          "checked_at": "2026-12-17T17:25:06.145119+00:00",
+          "event_keys": [
+            "run-20261217-sortavala-bastion"
+          ],
+          "latitude": 61.710743043799,
+          "longitude": 30.723169619156,
+          "provider": "Официальный сайт парка / встроенная карта Яндекс",
+          "status": "found",
+          "selection_method": "reviewed_venue_and_address",
+          "reason": "Использован явный маркер Бастионъ на официальной странице контактов, не центр карты и не соседний дом 5.",
+          "selected": {
+            "lat": 61.710743043799,
+            "lon": 30.723169619156,
+            "name": "Бастионъ",
+            "source": "official_placemark"
+          },
+          "source_urls": [
+            "https://bastionpark.ru/contacts/"
+          ],
+          "attribution": "Маркер Бастионъ на официальной странице контактов; Яндекс Карты"
+        }
+      ],
+      "provenance": {
+        "latitude": 61.710743043799,
+        "longitude": 30.723169619156,
+        "provider": "Официальный сайт парка / встроенная карта Яндекс",
+        "checked_at": "2026-12-17T17:25:06.145119+00:00",
+        "status": "found",
+        "selection_method": "reviewed_venue_and_address",
+        "reason": "Использован явный маркер Бастионъ на официальной странице контактов, не центр карты и не соседний дом 5.",
+        "selected": {
+          "lat": 61.710743043799,
+          "lon": 30.723169619156,
+          "name": "Бастионъ",
+          "source": "official_placemark"
+        },
+        "source_urls": [
+          "https://bastionpark.ru/contacts/"
+        ],
+        "attribution": "Маркер Бастионъ на официальной странице контактов; Яндекс Карты",
+        "correction_id": "2026-12-17-remaining-29-coordinates"
+      }
+    },
+    {
+      "name_or_address": "Социально-культурный молодёжный центр Сортавалы",
+      "address": "Сортавала, Карельская улица, 22",
+      "latitude": 61.701495,
+      "longitude": 30.688576,
+      "event_keys": [
+        "run-20261217-sortavala-lukinsky",
+        "run-20261217-sortavala-odnazhdy"
+      ],
+      "observations": [
+        {
+          "key": "run-20261217-sortavala-lukinsky",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "key": "run-20261217-sortavala-odnazhdy",
+          "run_id": "2026-12-17-four-cities"
+        },
+        {
+          "correction_id": "2026-12-17-sortavala-center-user-coordinates",
+          "checked_at": "2026-12-17T17:20:11.806888+00:00",
+          "status": "user_provided",
+          "source": "user",
+          "event_keys": [
+            "run-20261217-sortavala-lukinsky",
+            "run-20261217-sortavala-odnazhdy"
+          ],
+          "address": "Сортавала, Карельская улица, 22",
+          "latitude": 61.701495,
+          "longitude": 30.688576
+        },
+        {
+          "correction_id": "2026-12-17-sortavala-center-user-coordinates",
+          "provider": "Geoapify / OpenStreetMap",
+          "status": "rejected",
+          "checked_at": "2026-12-17T17:20:11.806888+00:00",
+          "reason": "Не использовать адресные кандидаты геокодера: пользователь указал точные координаты площадки.",
+          "response": {
+            "results": [
+              {
+                "datasource": {
+                  "sourcename": "openstreetmap",
+                  "attribution": "© OpenStreetMap contributors",
+                  "license": "Open Database License",
+                  "url": "https://www.openstreetmap.org/copyright"
+                },
+                "other_names": {
+                  "name:fi": "Karjalankatu"
+                },
+                "country": "Россия",
+                "country_code": "ru",
+                "region": "Северо-Западный федеральный округ",
+                "state": "Карелия",
+                "county": "Сортавальский муниципальный округ",
+                "city": "Сортавала",
+                "postcode": "186790",
+                "street": "Карельская улица",
+                "iso3166_2": "RU-KR",
+                "lon": 30.691302,
+                "lat": 61.7031936,
+                "result_type": "building",
+                "housenumber": "22",
+                "formatted": "Карельская улица 22, Сортавала, Карелия, Россия, 186790",
+                "address_line1": "Карельская улица 22",
+                "address_line2": "Сортавала, Карелия, Россия, 186790",
+                "timezone": {
+                  "name": "Europe/Moscow",
+                  "offset_STD": "+03:00",
+                  "offset_DST": "+03:00",
+                  "offset_STD_seconds": 10800,
+                  "offset_DST_seconds": 10800,
+                  "abbreviation_STD": "MSK",
+                  "abbreviation_DST": "MSK"
+                },
+                "plus_code": "9GHGPM3R+7G",
+                "rank": {
+                  "importance": 0.05339378271152816,
+                  "popularity": 1.6352838422160962,
+                  "confidence": 0.75,
+                  "confidence_city_level": 1,
+                  "confidence_street_level": 1,
+                  "confidence_building_level": 0.75,
+                  "match_type": "full_match"
+                },
+                "place_id": "51cea8f92af9b03e4059d560753f02da4e40c00203"
+              },
+              {
+                "datasource": {
+                  "sourcename": "openstreetmap",
+                  "attribution": "© OpenStreetMap contributors",
+                  "license": "Open Database License",
+                  "url": "https://www.openstreetmap.org/copyright"
+                },
+                "ref": "А-121",
+                "other_names": {
+                  "ref": "А-121",
+                  "name:fi": "Karjalankatu",
+                  "old_ref": "А129"
+                },
+                "country": "Россия",
+                "country_code": "ru",
+                "region": "Северо-Западный федеральный округ",
+                "state": "Карелия",
+                "county": "Сортавальский муниципальный округ",
+                "city": "Сортавала",
+                "postcode": "186791",
+                "street": "Карельская улица",
+                "iso3166_2": "RU-KR",
+                "lon": 30.691302,
+                "lat": 61.7031936,
+                "result_type": "building",
+                "housenumber": "22",
+                "formatted": "Карельская улица 22, Сортавала, Карелия, Россия, 186791",
+                "address_line1": "Карельская улица 22",
+                "address_line2": "Сортавала, Карелия, Россия, 186791",
+                "timezone": {
+                  "name": "Europe/Moscow",
+                  "offset_STD": "+03:00",
+                  "offset_DST": "+03:00",
+                  "offset_STD_seconds": 10800,
+                  "offset_DST_seconds": 10800,
+                  "abbreviation_STD": "MSK",
+                  "abbreviation_DST": "MSK"
+                },
+                "plus_code": "9GHGPM3R+7G",
+                "rank": {
+                  "importance": 0.05339378271152816,
+                  "popularity": 1.7722908821365122,
+                  "confidence": 0.75,
+                  "confidence_city_level": 1,
+                  "confidence_street_level": 1,
+                  "confidence_building_level": 0.75,
+                  "match_type": "full_match"
+                },
+                "place_id": "51cea8f92af9b03e4059d560753f02da4e40c00203"
+              }
+            ],
+            "query": {
+              "text": "Карельская улица, 22, Сортавала, Россия",
+              "parsed": {
+                "housenumber": "22",
+                "street": "карельская улица",
+                "city": "сортавала",
+                "country": "россия",
+                "expected_type": "building"
+              }
+            }
+          }
+        },
+        {
+          "correction_id": "2026-12-17-sortavala-center-user-coordinates",
+          "provider": "Geoapify / OpenStreetMap",
+          "status": "rejected",
+          "checked_at": "2026-12-17T17:20:11.806888+00:00",
+          "reason": "Не использовать адресные кандидаты геокодера: пользователь указал точные координаты площадки.",
+          "response": [
+            {
+              "query": "Социально-культурный молодежный центр, Сортавала, Карельская улица, 22",
+              "response": {
+                "results": [
+                  {
+                    "datasource": {
+                      "sourcename": "openstreetmap",
+                      "attribution": "© OpenStreetMap contributors",
+                      "license": "Open Database License",
+                      "url": "https://www.openstreetmap.org/copyright"
+                    },
+                    "country": "Казахстан",
+                    "country_code": "kz",
+                    "city": "Алматы",
+                    "postcode": "050028",
+                    "district": "Турксибский район",
+                    "suburb": "Нижняя Пятилетка",
+                    "street": "Карельская улица",
+                    "housenumber": "22",
+                    "iso3166_2": "KZ-75",
+                    "lon": 76.9482906,
+                    "lat": 43.3492651,
+                    "county": "Алматинская Область",
+                    "state": "Алматинская Область",
+                    "state_code": "AC",
+                    "result_type": "building",
+                    "formatted": "Казахстан, AC, 050028 Алматы, Нижняя Пятилетка, Карельская улица, 22",
+                    "address_line1": "Казахстан",
+                    "address_line2": "AC, 050028 Алматы, Нижняя Пятилетка, Карельская улица, 22",
+                    "category": "building.residential",
+                    "timezone": {
+                      "name": "Asia/Almaty",
+                      "offset_STD": "+05:00",
+                      "offset_DST": "+05:00",
+                      "offset_STD_seconds": 18000,
+                      "offset_DST_seconds": 18000
+                    },
+                    "plus_code": "8JMR8WXX+P8",
+                    "rank": {
+                      "importance": 7.436255436021999e-05,
+                      "popularity": 4.065925373729377,
+                      "confidence": 0.9,
+                      "confidence_street_level": 1,
+                      "confidence_building_level": 1,
+                      "match_type": "match_by_building"
+                    },
+                    "place_id": "51ac860ecbb03c5340592c1103b8b4ac4540f00102f90149b4fd1000000000c00203e203236f70656e7374726565746d61703a616464726573733a7761792f323835303632323137",
+                    "bbox": {
+                      "lon1": 76.9482065,
+                      "lat1": 43.3492147,
+                      "lon2": 76.9483748,
+                      "lat2": 43.3493155
+                    }
+                  },
+                  {
+                    "datasource": {
+                      "sourcename": "openstreetmap",
+                      "attribution": "© OpenStreetMap contributors",
+                      "license": "Open Database License",
+                      "url": "https://www.openstreetmap.org/copyright"
+                    },
+                    "country": "Россия",
+                    "country_code": "ru",
+                    "region": "Приволжский федеральный округ",
+                    "state": "Татарстан",
+                    "city": "Казань",
+                    "postcode": "420030",
+                    "district": "Кировский район",
+                    "street": "Карельская улица",
+                    "housenumber": "22",
+                    "iso3166_2": "RU-TA",
+                    "lon": 49.057279,
+                    "lat": 55.7943855,
+                    "county": "Устюженский район",
+                    "state_code": "TT",
+                    "result_type": "building",
+                    "formatted": "Карельская улица 22, Казань, TT, Россия, 420030",
+                    "address_line1": "Карельская улица 22",
+                    "address_line2": "Казань, TT, Россия, 420030",
+                    "category": "building",
+                    "timezone": {
+                      "name": "Europe/Moscow",
+                      "offset_STD": "+03:00",
+                      "offset_DST": "+03:00",
+                      "offset_STD_seconds": 10800,
+                      "offset_DST_seconds": 10800,
+                      "abbreviation_STD": "MSK",
+                      "abbreviation_DST": "MSK"
+                    },
+                    "plus_code": "9H7FQ3V4+QW",
+                    "rank": {
+                      "importance": 7.395971618214721e-05,
+                      "popularity": 5.154323272098495,
+                      "confidence": 0.9,
+                      "confidence_street_level": 1,
+                      "confidence_building_level": 1,
+                      "match_type": "match_by_building"
+                    },
+                    "place_id": "51b1df13eb548748405953758f6caee54b40f00102f90105d8510a00000000c00203e203236f70656e7374726565746d61703a616464726573733a7761792f313733313335383737",
+                    "bbox": {
+                      "lon1": 49.0571627,
+                      "lat1": 55.7943422,
+                      "lon2": 49.0573953,
+                      "lat2": 55.7944288
+                    }
+                  },
+                  {
+                    "datasource": {
+                      "sourcename": "openstreetmap",
+                      "attribution": "© OpenStreetMap contributors",
+                      "license": "Open Database License",
+                      "url": "https://www.openstreetmap.org/copyright"
+                    },
+                    "country": "Россия",
+                    "country_code": "ru",
+                    "region": "Южный федеральный округ",
+                    "state": "Волгоградская область",
+                    "county": "муниципальный округ Михайловка",
+                    "city": "Михайловка",
+                    "postcode": "403300",
+                    "street": "Карельская улица",
+                    "housenumber": "22",
+                    "iso3166_2": "RU-VGG",
+                    "lon": 43.2063325,
+                    "lat": 50.0571625,
+                    "state_code": "VG",
+                    "result_type": "building",
+                    "formatted": "Карельская улица 22, Михайловка, VG, Россия, 403300",
+                    "address_line1": "Карельская улица 22",
+                    "address_line2": "Михайловка, VG, Россия, 403300",
+                    "category": "building",
+                    "timezone": {
+                      "name": "Europe/Volgograd",
+                      "offset_STD": "+03:00",
+                      "offset_DST": "+03:00",
+                      "offset_STD_seconds": 10800,
+                      "offset_DST_seconds": 10800,
+                      "abbreviation_STD": "MSK",
+                      "abbreviation_DST": "MSK"
+                    },
+                    "plus_code": "9H253644+VG",
+                    "rank": {
+                      "importance": 5.840924696722389e-05,
+                      "popularity": 1.703902586369201,
+                      "confidence": 0.9,
+                      "confidence_street_level": 1,
+                      "confidence_building_level": 1,
+                      "match_type": "match_by_building"
+                    },
+                    "place_id": "510ccd751a699a4540595f07ce1951074940f00102f901a460412a00000000c00203e203236f70656e7374726565746d61703a616464726573733a7761792f373038393237363532",
+                    "bbox": {
+                      "lon1": 43.2062085,
+                      "lat1": 50.0570827,
+                      "lon2": 43.2064564,
+                      "lat2": 50.0572423
+                    }
+                  },
+                  {
+                    "datasource": {
+                      "sourcename": "openstreetmap",
+                      "attribution": "© OpenStreetMap contributors",
+                      "license": "Open Database License",
+                      "url": "https://www.openstreetmap.org/copyright"
+                    },
+                    "country": "Россия",
+                    "country_code": "ru",
+                    "region": "Сибирский федеральный округ",
+                    "state": "Алтайский край",
+                    "county": "городской округ Барнаул",
+                    "city": "Власиха",
+                    "postcode": "656902",
+                    "district": "Индустриальный район",
+                    "street": "Карельская улица",
+                    "housenumber": "22",
+                    "iso3166_2": "RU-ALT",
+                    "lon": 83.5646407,
+                    "lat": 53.3017432,
+                    "state_code": "AL",
+                    "county_code": "BA",
+                    "result_type": "building",
+                    "formatted": "Карельская улица 22, Власиха, AL, Россия, 656902",
+                    "address_line1": "Карельская улица 22",
+                    "address_line2": "Власиха, AL, Россия, 656902",
+                    "category": "building.residential",
+                    "timezone": {
+                      "name": "Asia/Barnaul",
+                      "offset_STD": "+07:00",
+                      "offset_DST": "+07:00",
+                      "offset_STD_seconds": 25200,
+                      "offset_DST_seconds": 25200
+                    },
+                    "plus_code": "9M558H27+MV",
+                    "rank": {
+                      "importance": 5.652170595860254e-05,
+                      "popularity": 1.731282809612765,
+                      "confidence": 0.9,
+                      "confidence_street_level": 1,
+                      "confidence_building_level": 1,
+                      "match_type": "match_by_building"
+                    },
+                    "place_id": "51651fbf1223e45440592be56b859fa64a40f00102f9010d3f6b3200000000c00203e203236f70656e7374726565746d61703a616464726573733a7761792f383435383839323933",
+                    "bbox": {
+                      "lon1": 83.5645208,
+                      "lat1": 53.3017114,
+                      "lon2": 83.5647582,
+                      "lat2": 53.3018145
+                    }
+                  },
+                  {
+                    "datasource": {
+                      "sourcename": "openstreetmap",
+                      "attribution": "© OpenStreetMap contributors",
+                      "license": "Open Database License",
+                      "url": "https://www.openstreetmap.org/copyright"
+                    },
+                    "country": "Россия",
+                    "country_code": "ru",
+                    "region": "Северо-Западный федеральный округ",
+                    "state": "Ленинградская область",
+                    "county": "Приозерский район",
+                    "city": "Сосново",
+                    "municipality": "Сосновское сельское поселение",
+                    "postcode": "188730",
+                    "street": "Карельская улица",
+                    "housenumber": "22",
+                    "iso3166_2": "RU-LEN",
+                    "lon": 30.2145578,
+                    "lat": 60.5610335,
+                    "state_code": "LN",
+                    "county_code": "PR",
+                    "result_type": "building",
+                    "formatted": "Карельская улица 22, Сосново, LN, Россия, 188730",
+                    "address_line1": "Карельская улица 22",
+                    "address_line2": "Сосново, LN, Россия, 188730",
+                    "category": "building",
+                    "timezone": {
+                      "name": "Europe/Moscow",
+                      "offset_STD": "+03:00",
+                      "offset_DST": "+03:00",
+                      "offset_STD_seconds": 10800,
+                      "offset_DST_seconds": 10800,
+                      "abbreviation_STD": "MSK",
+                      "abbreviation_DST": "MSK"
+                    },
+                    "plus_code": "9GGGH667+CR",
+                    "rank": {
+                      "importance": 4.407949950403628e-05,
+                      "popularity": 2.5877230993304767,
+                      "confidence": 0.9,
+                      "confidence_street_level": 1,
+                      "confidence_building_level": 1,
+                      "match_type": "match_by_building"
+                    },
+                    "place_id": "510a1a8e42ed363e4059ef3a1bf2cf474e40f00102f90173c0862700000000c00203e203236f70656e7374726565746d61703a616464726573733a7761792f363633313432353135",
+                    "bbox": {
+                      "lon1": 30.2144685,
+                      "lat1": 60.5609965,
+                      "lon2": 30.214647,
+                      "lat2": 60.5610704
+                    }
+                  }
+                ],
+                "query": {
+                  "text": "Социально-культурный молодежный центр, Сортавала, Карельская улица, 22",
+                  "parsed": {
+                    "house": "социально-культурный молодежный центр сортавала",
+                    "housenumber": "22",
+                    "street": "карельская улица",
+                    "expected_type": "amenity"
+                  }
+                }
+              }
+            },
+            {
+              "query": "Карельская улица 22/9, Сортавала",
+              "response": {
+                "results": [
+                  {
+                    "datasource": {
+                      "sourcename": "openstreetmap",
+                      "attribution": "© OpenStreetMap contributors",
+                      "license": "Open Database License",
+                      "url": "https://www.openstreetmap.org/copyright"
+                    },
+                    "other_names": {
+                      "name:fi": "Karjalankatu"
+                    },
+                    "country": "Россия",
+                    "country_code": "ru",
+                    "region": "Северо-Западный федеральный округ",
+                    "state": "Карелия",
+                    "county": "Сортавальский муниципальный округ",
+                    "city": "Сортавала",
+                    "postcode": "186790",
+                    "street": "Карельская улица",
+                    "iso3166_2": "RU-KR",
+                    "lon": 30.691302,
+                    "lat": 61.7031936,
+                    "result_type": "building",
+                    "housenumber": "22",
+                    "formatted": "Карельская улица 22, Сортавала, Карелия, Россия, 186790",
+                    "address_line1": "Карельская улица 22",
+                    "address_line2": "Сортавала, Карелия, Россия, 186790",
+                    "timezone": {
+                      "name": "Europe/Moscow",
+                      "offset_STD": "+03:00",
+                      "offset_DST": "+03:00",
+                      "offset_STD_seconds": 10800,
+                      "offset_DST_seconds": 10800,
+                      "abbreviation_STD": "MSK",
+                      "abbreviation_DST": "MSK"
+                    },
+                    "plus_code": "9GHGPM3R+7G",
+                    "rank": {
+                      "importance": 0.05339378271152816,
+                      "popularity": 1.6352838422160962,
+                      "confidence": 0.75,
+                      "confidence_city_level": 1,
+                      "confidence_street_level": 1,
+                      "confidence_building_level": 0.75,
+                      "match_type": "full_match"
+                    },
+                    "place_id": "51cea8f92af9b03e4059d560753f02da4e40c00203"
+                  },
+                  {
+                    "datasource": {
+                      "sourcename": "openstreetmap",
+                      "attribution": "© OpenStreetMap contributors",
+                      "license": "Open Database License",
+                      "url": "https://www.openstreetmap.org/copyright"
+                    },
+                    "ref": "А-121",
+                    "other_names": {
+                      "ref": "А-121",
+                      "name:fi": "Karjalankatu",
+                      "old_ref": "А129"
+                    },
+                    "country": "Россия",
+                    "country_code": "ru",
+                    "region": "Северо-Западный федеральный округ",
+                    "state": "Карелия",
+                    "county": "Сортавальский муниципальный округ",
+                    "city": "Сортавала",
+                    "postcode": "186791",
+                    "street": "Карельская улица",
+                    "iso3166_2": "RU-KR",
+                    "lon": 30.691302,
+                    "lat": 61.7031936,
+                    "result_type": "building",
+                    "housenumber": "22",
+                    "formatted": "Карельская улица 22, Сортавала, Карелия, Россия, 186791",
+                    "address_line1": "Карельская улица 22",
+                    "address_line2": "Сортавала, Карелия, Россия, 186791",
+                    "timezone": {
+                      "name": "Europe/Moscow",
+                      "offset_STD": "+03:00",
+                      "offset_DST": "+03:00",
+                      "offset_STD_seconds": 10800,
+                      "offset_DST_seconds": 10800,
+                      "abbreviation_STD": "MSK",
+                      "abbreviation_DST": "MSK"
+                    },
+                    "plus_code": "9GHGPM3R+7G",
+                    "rank": {
+                      "importance": 0.05339378271152816,
+                      "popularity": 1.7722908821365122,
+                      "confidence": 0.75,
+                      "confidence_city_level": 1,
+                      "confidence_street_level": 1,
+                      "confidence_building_level": 0.75,
+                      "match_type": "full_match"
+                    },
+                    "place_id": "51cea8f92af9b03e4059d560753f02da4e40c00203"
+                  }
+                ],
+                "query": {
+                  "text": "Карельская улица 22/9, Сортавала",
+                  "parsed": {
+                    "housenumber": "22/9",
+                    "street": "карельская улица",
+                    "city": "сортавала",
+                    "expected_type": "building"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "status": "user_provided",
+        "coordinate_source": "user",
+        "selection_method": "explicit_user_coordinates",
+        "checked_at": "2026-12-17T17:20:11.806888+00:00",
+        "correction_id": "2026-12-17-sortavala-center-user-coordinates"
+      }
     }
   ],
   "query_cache": {
@@ -11692,6 +14160,2032 @@
         }
       ],
       "selected_index": 0
+    },
+    "Сортавала, Карельская улица, 22": {
+      "status": "user_provided",
+      "coordinate_source": "user",
+      "checked_at": "2026-12-17T17:20:11.806888+00:00",
+      "latitude": 61.701495,
+      "longitude": 30.688576,
+      "selection_method": "explicit_user_coordinates"
+    },
+    "Белград, Studentski trg 5, Сербия": {
+      "correction_id": "2026-12-17-remaining-29-coordinates",
+      "latitude": 44.81927,
+      "longitude": 20.456632,
+      "provider": "Geoapify / OpenStreetMap",
+      "checked_at": "2026-12-17T17:25:06.145119+00:00",
+      "status": "found",
+      "selection_method": "reviewed_venue_and_address",
+      "reason": "Сверены город, улица, дом 5; каталог памятников подтверждает здание Коларца по этому адресу.",
+      "selected": {
+        "country_code": "rs",
+        "housenumber": "5",
+        "street": "Studentski Trg",
+        "country": "Сербия",
+        "datasource": {
+          "sourcename": "openaddresses",
+          "attribution": "© OpenAddresses contributors",
+          "license": "BSD-3-Clause License"
+        },
+        "state": "Центральная Сербия",
+        "district": "Савски-Венац",
+        "city": "Белград",
+        "county": "Белград",
+        "county_code": "BG",
+        "iso3166_2": "RS-00",
+        "lon": 20.456632,
+        "lat": 44.81927,
+        "result_type": "building",
+        "postcode": "11000",
+        "NUTS_3": "RS110",
+        "formatted": "Studentski Trg 5, 11000 Белград, Сербия",
+        "address_line1": "Studentski Trg 5",
+        "address_line2": "11000 Белград, Сербия",
+        "timezone": {
+          "name": "Europe/Belgrade",
+          "offset_STD": "+01:00",
+          "offset_DST": "+02:00",
+          "offset_STD_seconds": 3600,
+          "offset_DST_seconds": 7200,
+          "abbreviation_STD": "CET",
+          "abbreviation_DST": "CEST"
+        },
+        "plus_code": "8GP2RF94+PM",
+        "rank": {
+          "popularity": 8.772949960694271,
+          "confidence": 1,
+          "confidence_city_level": 1,
+          "confidence_street_level": 1,
+          "confidence_building_level": 1,
+          "match_type": "full_match"
+        },
+        "place_id": "519c4eb2d5e574344059064ce0d6dd684640c00203e203476f70656e6164647265737365733a616464726573733a72732f636f756e747279776964652d6164647265737365732d636f756e7472793a66363931373166653766613937396430"
+      },
+      "source_urls": [
+        "https://srpskispomenici.rs/en/monument/kolarac/"
+      ],
+      "evidence": {
+        "name": "Большой зал Коларца",
+        "address": "Белград, Studentski trg 5, Сербия",
+        "event_count": 6,
+        "provider": "Geoapify / OpenStreetMap",
+        "checked_at": "2026-12-17T17:21:57.800036+00:00",
+        "query": "Studentski trg 5, Beograd, Srbija",
+        "status": "received",
+        "response": {
+          "results": [
+            {
+              "country_code": "rs",
+              "housenumber": "5",
+              "street": "Studentski Trg",
+              "country": "Сербия",
+              "datasource": {
+                "sourcename": "openaddresses",
+                "attribution": "© OpenAddresses contributors",
+                "license": "BSD-3-Clause License"
+              },
+              "state": "Центральная Сербия",
+              "district": "Савски-Венац",
+              "city": "Белград",
+              "county": "Белград",
+              "county_code": "BG",
+              "iso3166_2": "RS-00",
+              "lon": 20.456632,
+              "lat": 44.81927,
+              "result_type": "building",
+              "postcode": "11000",
+              "NUTS_3": "RS110",
+              "formatted": "Studentski Trg 5, 11000 Белград, Сербия",
+              "address_line1": "Studentski Trg 5",
+              "address_line2": "11000 Белград, Сербия",
+              "timezone": {
+                "name": "Europe/Belgrade",
+                "offset_STD": "+01:00",
+                "offset_DST": "+02:00",
+                "offset_STD_seconds": 3600,
+                "offset_DST_seconds": 7200,
+                "abbreviation_STD": "CET",
+                "abbreviation_DST": "CEST"
+              },
+              "plus_code": "8GP2RF94+PM",
+              "rank": {
+                "popularity": 8.772949960694271,
+                "confidence": 1,
+                "confidence_city_level": 1,
+                "confidence_street_level": 1,
+                "confidence_building_level": 1,
+                "match_type": "full_match"
+              },
+              "place_id": "519c4eb2d5e574344059064ce0d6dd684640c00203e203476f70656e6164647265737365733a616464726573733a72732f636f756e747279776964652d6164647265737365732d636f756e7472793a66363931373166653766613937396430"
+            }
+          ],
+          "query": {
+            "text": "Studentski trg 5, Beograd, Srbija",
+            "parsed": {
+              "housenumber": "5",
+              "street": "studentski trg",
+              "city": "beograd",
+              "country": "srbija",
+              "expected_type": "building"
+            }
+          }
+        }
+      },
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    "Сортавала, Приозёрная улица, 5": {
+      "correction_id": "2026-12-17-remaining-29-coordinates",
+      "latitude": 61.710743043799,
+      "longitude": 30.723169619156,
+      "provider": "Официальный сайт парка / встроенная карта Яндекс",
+      "checked_at": "2026-12-17T17:25:06.145119+00:00",
+      "status": "found",
+      "selection_method": "reviewed_venue_and_address",
+      "reason": "Использован явный маркер Бастионъ на официальной странице контактов, не центр карты и не соседний дом 5.",
+      "selected": {
+        "lat": 61.710743043799,
+        "lon": 30.723169619156,
+        "name": "Бастионъ",
+        "source": "official_placemark"
+      },
+      "source_urls": [
+        "https://bastionpark.ru/contacts/"
+      ],
+      "evidence": {
+        "name": "Исторический парк «Бастiонъ»",
+        "address": "Сортавала, Приозёрная улица, 5",
+        "event_count": 1,
+        "provider": "Geoapify / OpenStreetMap",
+        "checked_at": "2026-12-17T17:21:57.800036+00:00",
+        "query": "Сортавала, Приозёрная улица, 5",
+        "status": "received",
+        "response": {
+          "results": [
+            {
+              "datasource": {
+                "sourcename": "openstreetmap",
+                "attribution": "© OpenStreetMap contributors",
+                "license": "Open Database License",
+                "url": "https://www.openstreetmap.org/copyright"
+              },
+              "country": "Россия",
+              "country_code": "ru",
+              "region": "Северо-Западный федеральный округ",
+              "state": "Карелия",
+              "county": "Сортавальский муниципальный округ",
+              "city": "Сортавала",
+              "postcode": "186790",
+              "street": "Приозёрная улица",
+              "housenumber": "5",
+              "iso3166_2": "RU-KR",
+              "lon": 30.723241,
+              "lat": 61.7075599,
+              "result_type": "building",
+              "formatted": "Приозёрная улица 5, Сортавала, Карелия, Россия, 186790",
+              "address_line1": "Приозёрная улица 5",
+              "address_line2": "Сортавала, Карелия, Россия, 186790",
+              "category": "building",
+              "timezone": {
+                "name": "Europe/Moscow",
+                "offset_STD": "+03:00",
+                "offset_DST": "+03:00",
+                "offset_STD_seconds": 10800,
+                "offset_DST_seconds": 10800,
+                "abbreviation_STD": "MSK",
+                "abbreviation_DST": "MSK"
+              },
+              "plus_code": "9GHGPP5F+27",
+              "rank": {
+                "importance": 6.04493781948122e-05,
+                "popularity": 1.458216041480265,
+                "confidence": 1,
+                "confidence_city_level": 1,
+                "confidence_street_level": 1,
+                "confidence_building_level": 1,
+                "match_type": "full_match"
+              },
+              "place_id": "5158207a5226b93e4059033ba35291da4e40f00102f9010c3d8e1900000000c00203",
+              "bbox": {
+                "lon1": 30.7231271,
+                "lat1": 61.7075142,
+                "lon2": 30.7233549,
+                "lat2": 61.7076056
+              }
+            }
+          ],
+          "query": {
+            "text": "Сортавала, Приозёрная улица, 5",
+            "parsed": {
+              "housenumber": "5",
+              "street": "приозёрная улица",
+              "city": "сортавала",
+              "expected_type": "building"
+            }
+          }
+        },
+        "official_map_evidence": [
+          {
+            "source_url": "https://bastionpark.ru/contacts/",
+            "official_map_coordinate_snippets": [
+              "-menu__link--light switcher-title dark_link\" href=\"https://yandex.ru/maps/org/bastion/49753932289/reviews/?ll=30.725100%2C61.712502&utm_campaign=v1&utm_medium=rating&utm_source=badge&z=15\">\n\t\t\t\t\tОтзывы\t\t\t\t</a>\n\t\t\t\t<span class=\"burger-menu__item-delimiter\"></span>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"burger-menu__item--large     ",
+              "-light switcher-title dark_link\" href=\"https://yandex.ru/maps/org/bastion/49753932289/reviews/?ll=30.725100%2C61.712502&utm_campaign=v1&utm_medium=rating&utm_source=badge&z=15\">\n\t\t\t\t\tОтзывы\t\t\t\t</a>\n\t\t\t\t<span class=\"burger-menu__item-delimiter\"></span>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"burger-menu__item--large     \">\n\t\t\t\t<a cl",
+              "menu-light-text banner-light-text dark_link\" href=\"https://yandex.ru/maps/org/bastion/49753932289/reviews/?ll=30.725100%2C61.712502&utm_campaign=v1&utm_medium=rating&utm_source=badge&z=15\" target=\"_blank\">\n\t\t\t\t\t\t<span class=\"header-menu__title\">\n\t\t\t\t\t\t\tОтзывы\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div class",
+              "ext banner-light-text dark_link\" href=\"https://yandex.ru/maps/org/bastion/49753932289/reviews/?ll=30.725100%2C61.712502&utm_campaign=v1&utm_medium=rating&utm_source=badge&z=15\" target=\"_blank\">\n\t\t\t\t\t\t<span class=\"header-menu__title\">\n\t\t\t\t\t\t\tОтзывы\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"header-men",
+              "heme-parent-all\">\n\t\t\t\t\t\t<a class=\"dark_link\" href=\"https://yandex.ru/maps/org/bastion/49753932289/reviews/?ll=30.725100%2C61.712502&utm_campaign=v1&utm_medium=rating&utm_source=badge&z=15\"  title=\"Отзывы\">\n\t\t\t\t\t\t\t<span class=\"font_bold font_18\">Отзывы</span>\n\t\t\t\t\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<li c",
+              "all\">\n\t\t\t\t\t\t<a class=\"dark_link\" href=\"https://yandex.ru/maps/org/bastion/49753932289/reviews/?ll=30.725100%2C61.712502&utm_campaign=v1&utm_medium=rating&utm_source=badge&z=15\"  title=\"Отзывы\">\n\t\t\t\t\t\t\t<span class=\"font_bold font_18\">Отзывы</span>\n\t\t\t\t\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<li class=\"mobile",
+              " data-name=\"Ellipse 276 copy\" class=\"cls-cluster3\" cx=\"28\" cy=\"28\" r=\"18\"/></svg></div>';\n\t\t\t\t\nfunction BX_SetPlacemarks_MAP_mF8Ev4(map)\n{\n\tif(typeof window[\"BX_YMapAddPlacemark\"] != 'function')\n\t{\n\t\t/* If component's result was cached as html,\n\t\t * script.js will not been loaded next time.\n\t\t * let's do it manualy.\n\t\t*/\n\n\t\t(fun",
+              "rvalId = setInterval( function(){\n\t\t\t\tif(typeof window[\"BX_YMapAddPlacemark\"] == 'function')\n\t\t\t\t{\n\t\t\t\t\tBX_SetPlacemarks_MAP_mF8Ev4(map);\n\t\t\t\t\tclearInterval(ymWaitIntervalId);\n\t\t\t\t}\n\t\t\t}, 300\n\t\t);\n\n\t\treturn;\n\t}\n\tvar arObjects = {PLACEMARKS:[],POLYLINES:[]};\n\t// clusterer = new ymaps.Clusterer();\n\narObjects.PLACEMARKS[arObjects.P",
+              "s_MAP_mF8Ev4(map);\n\t\t\t\t\tclearInterval(ymWaitIntervalId);\n\t\t\t\t}\n\t\t\t}, 300\n\t\t);\n\n\t\treturn;\n\t}\n\tvar arObjects = {PLACEMARKS:[],POLYLINES:[]};\n\t// clusterer = new ymaps.Clusterer();\n\narObjects.PLACEMARKS[arObjects.PLACEMARKS.length] = BX_YMapAddPlacemark(map, {'LON':'30.723169619156','LAT':'61.710743043799','TEXT':'Бастионъ'});\n\t/* ",
+              "\t\treturn;\n\t}\n\tvar arObjects = {PLACEMARKS:[],POLYLINES:[]};\n\t// clusterer = new ymaps.Clusterer();\n\narObjects.PLACEMARKS[arObjects.PLACEMARKS.length] = BX_YMapAddPlacemark(map, {'LON':'30.723169619156','LAT':'61.710743043799','TEXT':'Бастионъ'});\n\t/* set dynamic zoom for ballons */\n\t// map.setBounds(map.geoObjects.getBounds(), {",
+              "bjects = {PLACEMARKS:[],POLYLINES:[]};\n\t// clusterer = new ymaps.Clusterer();\n\narObjects.PLACEMARKS[arObjects.PLACEMARKS.length] = BX_YMapAddPlacemark(map, {'LON':'30.723169619156','LAT':'61.710743043799','TEXT':'Бастионъ'});\n\t/* set dynamic zoom for ballons */\n\t// map.setBounds(map.geoObjects.getBounds(), {checkZoomRange: true}",
+              " new ymaps.Clusterer();\n\narObjects.PLACEMARKS[arObjects.PLACEMARKS.length] = BX_YMapAddPlacemark(map, {'LON':'30.723169619156','LAT':'61.710743043799','TEXT':'Бастионъ'});\n\t/* set dynamic zoom for ballons */\n\t// map.setBounds(map.geoObjects.getBounds(), {checkZoomRange: true});\n\t   \n\t\t\n}\n\n$(document).ready(function(){\n\t$('.conta",
+              "\narObjects.PLACEMARKS[arObjects.PLACEMARKS.length] = BX_YMapAddPlacemark(map, {'LON':'30.723169619156','LAT':'61.710743043799','TEXT':'Бастионъ'});\n\t/* set dynamic zoom for ballons */\n\t// map.setBounds(map.geoObjects.getBounds(), {checkZoomRange: true});\n\t   \n\t\t\n}\n\n$(document).ready(function(){\n\t$('.contacts-list__item .show_on_",
+              "\");\n\tnode.innerHTML = '';\n\n\tmap = window.GLOBAL_arMapObjects['MAP_mF8Ev4'] = new ymaps.Map(node, {\n\t\tcenter: [61.710682160419, 30.722789140937],\n\t\tzoom: 17,\n\t\ttype: 'yandex#map',\n\t\t// adjustZoomOnTypeChange: true\n\t});\n\t\n\t/*map.geoObjects.events.add('balloonclose', function (e){\n\t\tsetTimeout(function(){\n\t\t\t$('.ymaps-image-with-co",
+              "ML = '';\n\n\tmap = window.GLOBAL_arMapObjects['MAP_mF8Ev4'] = new ymaps.Map(node, {\n\t\tcenter: [61.710682160419, 30.722789140937],\n\t\tzoom: 17,\n\t\ttype: 'yandex#map',\n\t\t// adjustZoomOnTypeChange: true\n\t});\n\t\n\t/*map.geoObjects.events.add('balloonclose', function (e){\n\t\tsetTimeout(function(){\n\t\t\t$('.ymaps-image-with-content').each(func",
+              "d('zoomControl');\n\tmap.controls.add('smallZoomControl');\n\tmap.controls.add('typeSelector');\n\tif (window.BX_SetPlacemarks_MAP_mF8Ev4)\n\t{\n\t\twindow.BX_SetPlacemarks_MAP_mF8Ev4(map);\n\t}\n}\n\n(function bx_ymaps_waiter(){\n\tsetTimeout(function(){\n\t\t/*if(!('.ymaps-default-cluster').length)\n\t\t{*/\n\t\t\t/*$('.ymaps-image-with-content').each(fu",
+              "lZoomControl');\n\tmap.controls.add('typeSelector');\n\tif (window.BX_SetPlacemarks_MAP_mF8Ev4)\n\t{\n\t\twindow.BX_SetPlacemarks_MAP_mF8Ev4(map);\n\t}\n}\n\n(function bx_ymaps_waiter(){\n\tsetTimeout(function(){\n\t\t/*if(!('.ymaps-default-cluster').length)\n\t\t{*/\n\t\t\t/*$('.ymaps-image-with-content').each(function(){\n\t\t\t\tif(!$(this).find('.marker')"
+            ]
+          }
+        ]
+      },
+      "attribution": "Маркер Бастионъ на официальной странице контактов; Яндекс Карты"
+    },
+    "Москва, Бакунинская улица, 81": {
+      "correction_id": "2026-12-17-remaining-29-coordinates",
+      "latitude": 55.7812,
+      "longitude": 37.6948148,
+      "provider": "Geoapify / OpenStreetMap",
+      "checked_at": "2026-12-17T17:25:06.145119+00:00",
+      "status": "found",
+      "selection_method": "reviewed_venue_and_address",
+      "reason": "Точное здание Бакунинская, 81 по адресу организатора; остальные результаты — заведения внутри комплекса.",
+      "selected": {
+        "datasource": {
+          "sourcename": "openstreetmap",
+          "attribution": "© OpenStreetMap contributors",
+          "license": "Open Database License",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        "country": "Россия",
+        "country_code": "ru",
+        "region": "Центральный федеральный округ",
+        "state": "Москва",
+        "city": "Москва",
+        "postcode": "105082",
+        "suburb": "Бауманка",
+        "street": "Бакунинская улица",
+        "housenumber": "81",
+        "iso3166_2": "RU-MOW",
+        "lon": 37.6948148,
+        "lat": 55.7812,
+        "result_type": "building",
+        "formatted": "Бакунинская улица 81, Бауманка, Москва, Россия, 105082",
+        "address_line1": "Бакунинская улица 81",
+        "address_line2": "Бауманка, Москва, Россия, 105082",
+        "category": "building.commercial",
+        "timezone": {
+          "name": "Europe/Moscow",
+          "offset_STD": "+03:00",
+          "offset_DST": "+03:00",
+          "offset_STD_seconds": 10800,
+          "offset_DST_seconds": 10800,
+          "abbreviation_STD": "MSK",
+          "abbreviation_DST": "MSK"
+        },
+        "plus_code": "9G7VQMJV+FW",
+        "rank": {
+          "importance": 8.908293278396304e-05,
+          "popularity": 7.563405201676902,
+          "confidence": 1,
+          "confidence_city_level": 1,
+          "confidence_street_level": 1,
+          "confidence_building_level": 1,
+          "match_type": "full_match"
+        },
+        "place_id": "516e63fdb0efd84240594ed1915cfee34b40f00102f9015ea9f40200000000c00203",
+        "bbox": {
+          "lon1": 37.6933292,
+          "lat1": 55.7806244,
+          "lon2": 37.6952721,
+          "lat2": 55.7817767
+        }
+      },
+      "source_urls": [
+        "https://edh.psk-mp.ru/public/objects/object12140.html"
+      ],
+      "evidence": {
+        "name": "Суворовский зал при храме Александра Невского",
+        "address": "Москва, Бакунинская улица, 81",
+        "event_count": 2,
+        "provider": "Geoapify / OpenStreetMap",
+        "checked_at": "2026-12-17T17:21:57.801037+00:00",
+        "query": "Москва, Бакунинская улица, 81",
+        "status": "received",
+        "response": {
+          "results": [
+            {
+              "datasource": {
+                "sourcename": "openstreetmap",
+                "attribution": "© OpenStreetMap contributors",
+                "license": "Open Database License",
+                "url": "https://www.openstreetmap.org/copyright"
+              },
+              "country": "Россия",
+              "country_code": "ru",
+              "region": "Центральный федеральный округ",
+              "state": "Москва",
+              "city": "Москва",
+              "postcode": "105082",
+              "suburb": "Бауманка",
+              "street": "Бакунинская улица",
+              "housenumber": "81",
+              "iso3166_2": "RU-MOW",
+              "lon": 37.6948148,
+              "lat": 55.7812,
+              "result_type": "building",
+              "formatted": "Бакунинская улица 81, Бауманка, Москва, Россия, 105082",
+              "address_line1": "Бакунинская улица 81",
+              "address_line2": "Бауманка, Москва, Россия, 105082",
+              "category": "building.commercial",
+              "timezone": {
+                "name": "Europe/Moscow",
+                "offset_STD": "+03:00",
+                "offset_DST": "+03:00",
+                "offset_STD_seconds": 10800,
+                "offset_DST_seconds": 10800,
+                "abbreviation_STD": "MSK",
+                "abbreviation_DST": "MSK"
+              },
+              "plus_code": "9G7VQMJV+FW",
+              "rank": {
+                "importance": 8.908293278396304e-05,
+                "popularity": 7.563405201676902,
+                "confidence": 1,
+                "confidence_city_level": 1,
+                "confidence_street_level": 1,
+                "confidence_building_level": 1,
+                "match_type": "full_match"
+              },
+              "place_id": "516e63fdb0efd84240594ed1915cfee34b40f00102f9015ea9f40200000000c00203",
+              "bbox": {
+                "lon1": 37.6933292,
+                "lat1": 55.7806244,
+                "lon2": 37.6952721,
+                "lat2": 55.7817767
+              }
+            },
+            {
+              "datasource": {
+                "sourcename": "openstreetmap",
+                "attribution": "© OpenStreetMap contributors",
+                "license": "Open Database License",
+                "url": "https://www.openstreetmap.org/copyright"
+              },
+              "name": "\"Фоспасс\" фонд социально-психологической адаптации ветеранов спецслужб",
+              "other_names": {
+                "name:uk": "\"Фоспас\" фонд соціально-психологічної адаптації ветеранів спецслужб"
+              },
+              "country": "Россия",
+              "country_code": "ru",
+              "region": "Центральный федеральный округ",
+              "state": "Москва",
+              "city": "Москва",
+              "postcode": "105082",
+              "suburb": "Бауманка",
+              "street": "Бакунинская улица",
+              "housenumber": "81",
+              "iso3166_2": "RU-MOW",
+              "lon": 37.6939389,
+              "lat": 55.7809837,
+              "result_type": "amenity",
+              "formatted": "\"Фоспасс\" фонд социально-психологической адаптации ветеранов спецслужб, Бакунинская улица 81, Бауманка, Москва, Россия, 105082",
+              "address_line1": "\"Фоспасс\" фонд социально-психологической адаптации ветеранов спецслужб",
+              "address_line2": "Бакунинская улица 81, Бауманка, Москва, Россия, 105082",
+              "timezone": {
+                "name": "Europe/Moscow",
+                "offset_STD": "+03:00",
+                "offset_DST": "+03:00",
+                "offset_STD_seconds": 10800,
+                "offset_DST_seconds": 10800,
+                "abbreviation_STD": "MSK",
+                "abbreviation_DST": "MSK"
+              },
+              "plus_code": "9G7VQMJV+9H",
+              "rank": {
+                "importance": 8.908293278396304e-05,
+                "popularity": 7.521289545840235,
+                "confidence": 1,
+                "confidence_city_level": 1,
+                "confidence_street_level": 1,
+                "confidence_building_level": 1,
+                "match_type": "inner_part"
+              },
+              "place_id": "510b7668fdd2d8424059c31a1d46f7e34b40f00103f901d3fbfbe901000000c002019203840122d0a4d0bed181d0bfd0b0d181d1812220d184d0bed0bdd0b420d181d0bed186d0b8d0b0d0bbd18cd0bdd0be2dd0bfd181d0b8d185d0bed0bbd0bed0b3d0b8d187d0b5d181d0bad0bed0b920d0b0d0b4d0b0d0bfd182d0b0d186d0b8d0b820d0b2d0b5d182d0b5d180d0b0d0bdd0bed0b220d181d0bfd0b5d186d181d0bbd183d0b6d0b1",
+              "bbox": {
+                "lon1": 37.6938889,
+                "lat1": 55.7809337,
+                "lon2": 37.6939889,
+                "lat2": 55.7810337
+              }
+            },
+            {
+              "datasource": {
+                "sourcename": "openstreetmap",
+                "attribution": "© OpenStreetMap contributors",
+                "license": "Open Database License",
+                "url": "https://www.openstreetmap.org/copyright"
+              },
+              "name": "Православная книга",
+              "country": "Россия",
+              "country_code": "ru",
+              "region": "Центральный федеральный округ",
+              "state": "Москва",
+              "city": "Москва",
+              "postcode": "105082",
+              "suburb": "Бауманка",
+              "street": "Бакунинская улица",
+              "housenumber": "81",
+              "iso3166_2": "RU-MOW",
+              "lon": 37.6949528,
+              "lat": 55.7812213,
+              "result_type": "amenity",
+              "formatted": "Православная книга, Бакунинская улица 81, Бауманка, Москва, Россия, 105082",
+              "address_line1": "Православная книга",
+              "address_line2": "Бакунинская улица 81, Бауманка, Москва, Россия, 105082",
+              "category": "commercial.books",
+              "timezone": {
+                "name": "Europe/Moscow",
+                "offset_STD": "+03:00",
+                "offset_DST": "+03:00",
+                "offset_STD_seconds": 10800,
+                "offset_DST_seconds": 10800,
+                "abbreviation_STD": "MSK",
+                "abbreviation_DST": "MSK"
+              },
+              "plus_code": "9G7VQMJV+FX",
+              "rank": {
+                "importance": 8.908293278396304e-05,
+                "popularity": 7.572807548620531,
+                "confidence": 1,
+                "confidence_city_level": 1,
+                "confidence_street_level": 1,
+                "confidence_building_level": 1,
+                "match_type": "inner_part"
+              },
+              "place_id": "51bf219e36f4d842405924383f0fffe34b40f00103f9016e90fa2401000000c00201920323d09fd180d0b0d0b2d0bed181d0bbd0b0d0b2d0bdd0b0d18f20d0bad0bdd0b8d0b3d0b0",
+              "bbox": {
+                "lon1": 37.6949028,
+                "lat1": 55.7811713,
+                "lon2": 37.6950028,
+                "lat2": 55.7812713
+              }
+            }
+          ],
+          "query": {
+            "text": "Москва, Бакунинская улица, 81",
+            "parsed": {
+              "housenumber": "81",
+              "street": "бакунинская улица",
+              "city": "москва",
+              "expected_type": "building"
+            }
+          }
+        }
+      },
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    "Томск, проспект Ленина, 75": {
+      "correction_id": "2026-12-17-remaining-29-coordinates",
+      "latitude": 56.4765145,
+      "longitude": 84.9507209,
+      "provider": "Geoapify / OpenStreetMap",
+      "checked_at": "2026-12-17T17:25:06.145119+00:00",
+      "status": "found",
+      "selection_method": "reviewed_venue_and_address",
+      "reason": "Адрес точно совпадает; органный зал расположен в здании краеведческого музея. Одноимённые залы других городов отклонены.",
+      "selected": {
+        "datasource": {
+          "sourcename": "openstreetmap",
+          "attribution": "© OpenStreetMap contributors",
+          "license": "Open Database License",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        "name": "Краеведческий музей",
+        "other_names": {
+          "name:en": "Local history museum"
+        },
+        "country": "Россия",
+        "country_code": "ru",
+        "region": "Сибирский федеральный округ",
+        "state": "Томская область",
+        "county": "городской округ Томск",
+        "city": "Томск",
+        "postcode": "634050",
+        "district": "Советский район",
+        "suburb": "Юрточная гора",
+        "street": "проспект Ленина",
+        "housenumber": "75",
+        "iso3166_2": "RU-TOM",
+        "lon": 84.9507209,
+        "lat": 56.4765145,
+        "result_type": "amenity",
+        "formatted": "Краеведческий музей, проспект Ленина 75, Юрточная гора, Томск, Томская область, Россия, 634050",
+        "address_line1": "Краеведческий музей",
+        "address_line2": "проспект Ленина 75, Юрточная гора, Томск, Томская область, Россия, 634050",
+        "category": "entertainment.museum",
+        "timezone": {
+          "name": "Asia/Tomsk",
+          "offset_STD": "+07:00",
+          "offset_DST": "+07:00",
+          "offset_STD_seconds": 25200,
+          "offset_DST_seconds": 25200
+        },
+        "plus_code": "9M86FXG2+J7",
+        "rank": {
+          "importance": 6.274280918588567e-05,
+          "popularity": 5.936702688491252,
+          "confidence": 1,
+          "confidence_city_level": 1,
+          "confidence_street_level": 1,
+          "confidence_building_level": 1,
+          "match_type": "inner_part"
+        },
+        "place_id": "51ea47799cd83c554059efc8586dfe3c4c40f00102f9017642820600000000c00201920325d09ad180d0b0d0b5d0b2d0b5d0b4d187d0b5d181d0bad0b8d0b920d0bcd183d0b7d0b5d0b9",
+        "bbox": {
+          "lon1": 84.9502615,
+          "lat1": 56.4762855,
+          "lon2": 84.9513673,
+          "lat2": 56.4767836
+        }
+      },
+      "source_urls": [
+        "https://tomskfil.ru/zali/organnyj-konczertnyj-zal/",
+        "https://nkvd.tomsk.ru/projects/ruinedtemplesoftomsk/archhome/"
+      ],
+      "evidence": {
+        "name": "Органный концертный зал Томской филармонии",
+        "address": "Томск, проспект Ленина, 75",
+        "event_count": 3,
+        "provider": "Geoapify / OpenStreetMap",
+        "checked_at": "2026-12-17T17:21:58.536019+00:00",
+        "query": "Томск, проспект Ленина, 75",
+        "status": "received",
+        "response": {
+          "results": [
+            {
+              "datasource": {
+                "sourcename": "openstreetmap",
+                "attribution": "© OpenStreetMap contributors",
+                "license": "Open Database License",
+                "url": "https://www.openstreetmap.org/copyright"
+              },
+              "name": "Краеведческий музей",
+              "other_names": {
+                "name:en": "Local history museum"
+              },
+              "country": "Россия",
+              "country_code": "ru",
+              "region": "Сибирский федеральный округ",
+              "state": "Томская область",
+              "county": "городской округ Томск",
+              "city": "Томск",
+              "postcode": "634050",
+              "district": "Советский район",
+              "suburb": "Юрточная гора",
+              "street": "проспект Ленина",
+              "housenumber": "75",
+              "iso3166_2": "RU-TOM",
+              "lon": 84.9507209,
+              "lat": 56.4765145,
+              "result_type": "amenity",
+              "formatted": "Краеведческий музей, проспект Ленина 75, Юрточная гора, Томск, Томская область, Россия, 634050",
+              "address_line1": "Краеведческий музей",
+              "address_line2": "проспект Ленина 75, Юрточная гора, Томск, Томская область, Россия, 634050",
+              "category": "entertainment.museum",
+              "timezone": {
+                "name": "Asia/Tomsk",
+                "offset_STD": "+07:00",
+                "offset_DST": "+07:00",
+                "offset_STD_seconds": 25200,
+                "offset_DST_seconds": 25200
+              },
+              "plus_code": "9M86FXG2+J7",
+              "rank": {
+                "importance": 6.274280918588567e-05,
+                "popularity": 5.936702688491252,
+                "confidence": 1,
+                "confidence_city_level": 1,
+                "confidence_street_level": 1,
+                "confidence_building_level": 1,
+                "match_type": "inner_part"
+              },
+              "place_id": "51ea47799cd83c554059efc8586dfe3c4c40f00102f9017642820600000000c00201920325d09ad180d0b0d0b5d0b2d0b5d0b4d187d0b5d181d0bad0b8d0b920d0bcd183d0b7d0b5d0b9",
+              "bbox": {
+                "lon1": 84.9502615,
+                "lat1": 56.4762855,
+                "lon2": 84.9513673,
+                "lat2": 56.4767836
+              }
+            }
+          ],
+          "query": {
+            "text": "Томск, проспект Ленина, 75",
+            "parsed": {
+              "housenumber": "75",
+              "street": "проспект ленина",
+              "city": "томск",
+              "expected_type": "building"
+            }
+          }
+        }
+      },
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    "Москва, Крутицкая улица, 17, строение 9": {
+      "correction_id": "2026-12-17-remaining-29-coordinates",
+      "latitude": 55.728443,
+      "longitude": 37.6584908,
+      "provider": "Geoapify / OpenStreetMap",
+      "checked_at": "2026-12-17T17:25:06.145119+00:00",
+      "status": "found",
+      "selection_method": "reviewed_venue_and_address",
+      "reason": "Именованная Чайная на Крутицах с точным номером 17 с9; не другое строение подворья.",
+      "selected": {
+        "datasource": {
+          "sourcename": "openstreetmap",
+          "attribution": "© OpenStreetMap contributors",
+          "license": "Open Database License",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        "name": "Чайная на Крутицах",
+        "country": "Россия",
+        "country_code": "ru",
+        "region": "Центральный федеральный округ",
+        "state": "Москва",
+        "city": "Москва",
+        "postcode": "109044",
+        "suburb": "Таганский район",
+        "street": "Крутицкая улица",
+        "housenumber": "17 с9",
+        "iso3166_2": "RU-MOW",
+        "lon": 37.6584908,
+        "lat": 55.728443,
+        "result_type": "amenity",
+        "formatted": "Чайная на Крутицах, Крутицкая улица 17 с9, Таганский район, Москва, Россия, 109044",
+        "address_line1": "Чайная на Крутицах",
+        "address_line2": "Крутицкая улица 17 с9, Таганский район, Москва, Россия, 109044",
+        "category": "catering.cafe",
+        "timezone": {
+          "name": "Europe/Moscow",
+          "offset_STD": "+03:00",
+          "offset_DST": "+03:00",
+          "offset_STD_seconds": 10800,
+          "offset_DST_seconds": 10800,
+          "abbreviation_STD": "MSK",
+          "abbreviation_DST": "MSK"
+        },
+        "plus_code": "9G7VPMH5+99",
+        "rank": {
+          "importance": 8.908293278396304e-05,
+          "popularity": 7.759530175921101,
+          "confidence": 1,
+          "confidence_city_level": 1,
+          "confidence_street_level": 1,
+          "confidence_building_level": 1,
+          "match_type": "inner_part"
+        },
+        "place_id": "51c35b316d49d44240590400c79e3ddd4b40f00103f9013257374003000000c00201920322d0a7d0b0d0b9d0bdd0b0d18f20d0bdd0b020d09ad180d183d182d0b8d186d0b0d185",
+        "bbox": {
+          "lon1": 37.6584408,
+          "lat1": 55.728393,
+          "lon2": 37.6585408,
+          "lat2": 55.728493
+        }
+      },
+      "source_urls": [
+        "https://castle.moscow/teahouse/"
+      ],
+      "evidence": {
+        "name": "Чайная на Крутицах",
+        "address": "Москва, Крутицкая улица, 17, строение 9",
+        "event_count": 1,
+        "provider": "Geoapify / OpenStreetMap",
+        "checked_at": "2026-12-17T17:21:59.307914+00:00",
+        "query": "Москва, Крутицкая улица, 17с9",
+        "status": "received",
+        "response": {
+          "results": [
+            {
+              "datasource": {
+                "sourcename": "openstreetmap",
+                "attribution": "© OpenStreetMap contributors",
+                "license": "Open Database License",
+                "url": "https://www.openstreetmap.org/copyright"
+              },
+              "country": "Россия",
+              "country_code": "ru",
+              "region": "Центральный федеральный округ",
+              "state": "Москва",
+              "city": "Москва",
+              "postcode": "109044",
+              "suburb": "Таганский район",
+              "street": "Крутицкая улица",
+              "housenumber": "17 с9",
+              "iso3166_2": "RU-MOW",
+              "lon": 37.6584086,
+              "lat": 55.7284246,
+              "result_type": "building",
+              "formatted": "Крутицкая улица 17 с9, Таганский район, Москва, Россия, 109044",
+              "address_line1": "Крутицкая улица 17 с9",
+              "address_line2": "Таганский район, Москва, Россия, 109044",
+              "category": "building.residential",
+              "timezone": {
+                "name": "Europe/Moscow",
+                "offset_STD": "+03:00",
+                "offset_DST": "+03:00",
+                "offset_STD_seconds": 10800,
+                "offset_DST_seconds": 10800,
+                "abbreviation_STD": "MSK",
+                "abbreviation_DST": "MSK"
+              },
+              "plus_code": "9G7VPMH5+99",
+              "rank": {
+                "importance": 8.908293278396304e-05,
+                "popularity": 7.759530175921101,
+                "confidence": 1,
+                "confidence_city_level": 1,
+                "confidence_street_level": 1,
+                "confidence_building_level": 1,
+                "match_type": "full_match"
+              },
+              "place_id": "51dc33a6bb46d44240590a4d6d043ddd4b40f00102f90189d6680e00000000c00203",
+              "bbox": {
+                "lon1": 37.6582296,
+                "lat1": 55.7283707,
+                "lon2": 37.6585844,
+                "lat2": 55.7285094
+              }
+            },
+            {
+              "datasource": {
+                "sourcename": "openstreetmap",
+                "attribution": "© OpenStreetMap contributors",
+                "license": "Open Database License",
+                "url": "https://www.openstreetmap.org/copyright"
+              },
+              "name": "Чайная на Крутицах",
+              "country": "Россия",
+              "country_code": "ru",
+              "region": "Центральный федеральный округ",
+              "state": "Москва",
+              "city": "Москва",
+              "postcode": "109044",
+              "suburb": "Таганский район",
+              "street": "Крутицкая улица",
+              "housenumber": "17 с9",
+              "iso3166_2": "RU-MOW",
+              "lon": 37.6584908,
+              "lat": 55.728443,
+              "result_type": "amenity",
+              "formatted": "Чайная на Крутицах, Крутицкая улица 17 с9, Таганский район, Москва, Россия, 109044",
+              "address_line1": "Чайная на Крутицах",
+              "address_line2": "Крутицкая улица 17 с9, Таганский район, Москва, Россия, 109044",
+              "category": "catering.cafe",
+              "timezone": {
+                "name": "Europe/Moscow",
+                "offset_STD": "+03:00",
+                "offset_DST": "+03:00",
+                "offset_STD_seconds": 10800,
+                "offset_DST_seconds": 10800,
+                "abbreviation_STD": "MSK",
+                "abbreviation_DST": "MSK"
+              },
+              "plus_code": "9G7VPMH5+99",
+              "rank": {
+                "importance": 8.908293278396304e-05,
+                "popularity": 7.759530175921101,
+                "confidence": 1,
+                "confidence_city_level": 1,
+                "confidence_street_level": 1,
+                "confidence_building_level": 1,
+                "match_type": "inner_part"
+              },
+              "place_id": "51c35b316d49d44240590400c79e3ddd4b40f00103f9013257374003000000c00201920322d0a7d0b0d0b9d0bdd0b0d18f20d0bdd0b020d09ad180d183d182d0b8d186d0b0d185",
+              "bbox": {
+                "lon1": 37.6584408,
+                "lat1": 55.728393,
+                "lon2": 37.6585408,
+                "lat2": 55.728493
+              }
+            }
+          ],
+          "query": {
+            "text": "Москва, Крутицкая улица, 17с9",
+            "parsed": {
+              "housenumber": "17с9",
+              "street": "крутицкая улица",
+              "city": "москва",
+              "expected_type": "building"
+            }
+          }
+        }
+      },
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    "Томск, площадь Ленина, 12а": {
+      "correction_id": "2026-12-17-remaining-29-coordinates",
+      "latitude": 56.4867991,
+      "longitude": 84.9499568,
+      "provider": "Geoapify / OpenStreetMap",
+      "checked_at": "2026-12-17T17:25:06.145119+00:00",
+      "status": "found",
+      "selection_method": "reviewed_venue_and_address",
+      "reason": "Именованный Большой концертный зал, площадь Ленина 12А, Томск; не органный зал.",
+      "selected": {
+        "datasource": {
+          "sourcename": "openstreetmap",
+          "attribution": "© OpenStreetMap contributors",
+          "license": "Open Database License",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        "name": "Большой концертный зал",
+        "ref": "БКЗ",
+        "other_names": {
+          "ref": "БКЗ",
+          "name:en": "Big Concert Hall"
+        },
+        "country": "Россия",
+        "country_code": "ru",
+        "region": "Сибирский федеральный округ",
+        "state": "Томская область",
+        "county": "городской округ Томск",
+        "city": "Томск",
+        "postcode": "634000",
+        "district": "Ленинский район",
+        "suburb": "Пески",
+        "street": "площадь Ленина",
+        "housenumber": "12А",
+        "iso3166_2": "RU-TOM",
+        "lon": 84.9499568,
+        "lat": 56.4867991,
+        "result_type": "amenity",
+        "formatted": "Большой концертный зал, площадь Ленина 12А, Пески, Томск, Томская область, Россия, 634000",
+        "address_line1": "Большой концертный зал",
+        "address_line2": "площадь Ленина 12А, Пески, Томск, Томская область, Россия, 634000",
+        "category": "entertainment.culture.theatre",
+        "timezone": {
+          "name": "Asia/Tomsk",
+          "offset_STD": "+07:00",
+          "offset_DST": "+07:00",
+          "offset_STD_seconds": 25200,
+          "offset_DST_seconds": 25200
+        },
+        "plus_code": "9M86FWPX+PX",
+        "rank": {
+          "importance": 6.274280918588567e-05,
+          "popularity": 5.825727320484374,
+          "confidence": 1,
+          "confidence_city_level": 1,
+          "confidence_street_level": 1,
+          "confidence_building_level": 1,
+          "match_type": "inner_part"
+        },
+        "place_id": "5138279b17cc3c554059721cd36e4f3e4c40f00102f9016195730500000000c0020192032ad091d0bed0bbd18cd188d0bed0b920d0bad0bed0bdd186d0b5d180d182d0bdd18bd0b920d0b7d0b0d0bb",
+        "bbox": {
+          "lon1": 84.9494436,
+          "lat1": 56.4865391,
+          "lon2": 84.9504776,
+          "lat2": 56.4871874
+        }
+      },
+      "source_urls": [
+        "https://tomskfil.ru/zali/bolshoj-konczertnyj-zal/"
+      ],
+      "evidence": {
+        "name": "Большой концертный зал Томской филармонии",
+        "address": "Томск, площадь Ленина, 12а",
+        "event_count": 2,
+        "provider": "Geoapify / OpenStreetMap",
+        "checked_at": "2026-12-17T17:21:59.497698+00:00",
+        "query": "Томск, площадь Ленина, 12а",
+        "status": "received",
+        "response": {
+          "results": [
+            {
+              "datasource": {
+                "sourcename": "openstreetmap",
+                "attribution": "© OpenStreetMap contributors",
+                "license": "Open Database License",
+                "url": "https://www.openstreetmap.org/copyright"
+              },
+              "name": "Большой концертный зал",
+              "ref": "БКЗ",
+              "other_names": {
+                "ref": "БКЗ",
+                "name:en": "Big Concert Hall"
+              },
+              "country": "Россия",
+              "country_code": "ru",
+              "region": "Сибирский федеральный округ",
+              "state": "Томская область",
+              "county": "городской округ Томск",
+              "city": "Томск",
+              "postcode": "634000",
+              "district": "Ленинский район",
+              "suburb": "Пески",
+              "street": "площадь Ленина",
+              "housenumber": "12А",
+              "iso3166_2": "RU-TOM",
+              "lon": 84.9499568,
+              "lat": 56.4867991,
+              "result_type": "amenity",
+              "formatted": "Большой концертный зал, площадь Ленина 12А, Пески, Томск, Томская область, Россия, 634000",
+              "address_line1": "Большой концертный зал",
+              "address_line2": "площадь Ленина 12А, Пески, Томск, Томская область, Россия, 634000",
+              "category": "entertainment.culture.theatre",
+              "timezone": {
+                "name": "Asia/Tomsk",
+                "offset_STD": "+07:00",
+                "offset_DST": "+07:00",
+                "offset_STD_seconds": 25200,
+                "offset_DST_seconds": 25200
+              },
+              "plus_code": "9M86FWPX+PX",
+              "rank": {
+                "importance": 6.274280918588567e-05,
+                "popularity": 5.825727320484374,
+                "confidence": 1,
+                "confidence_city_level": 1,
+                "confidence_street_level": 1,
+                "confidence_building_level": 1,
+                "match_type": "inner_part"
+              },
+              "place_id": "5138279b17cc3c554059721cd36e4f3e4c40f00102f9016195730500000000c0020192032ad091d0bed0bbd18cd188d0bed0b920d0bad0bed0bdd186d0b5d180d182d0bdd18bd0b920d0b7d0b0d0bb",
+              "bbox": {
+                "lon1": 84.9494436,
+                "lat1": 56.4865391,
+                "lon2": 84.9504776,
+                "lat2": 56.4871874
+              }
+            }
+          ],
+          "query": {
+            "text": "Томск, площадь Ленина, 12а",
+            "parsed": {
+              "housenumber": "12а",
+              "street": "площадь ленина",
+              "city": "томск",
+              "expected_type": "building"
+            }
+          }
+        }
+      },
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    "Москва, Крутицкая улица, 17, строение 3": {
+      "correction_id": "2026-12-17-remaining-29-coordinates",
+      "latitude": 55.7277153,
+      "longitude": 37.6581911,
+      "provider": "Geoapify / OpenStreetMap",
+      "checked_at": "2026-12-17T17:25:06.145119+00:00",
+      "status": "found",
+      "selection_method": "reviewed_venue_and_address",
+      "reason": "Точное здание 17 с3 по адресу экскурсии; не соседняя чайная 17 с9.",
+      "selected": {
+        "datasource": {
+          "sourcename": "openstreetmap",
+          "attribution": "© OpenStreetMap contributors",
+          "license": "Open Database License",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        "country": "Россия",
+        "country_code": "ru",
+        "region": "Центральный федеральный округ",
+        "state": "Москва",
+        "city": "Москва",
+        "postcode": "109044",
+        "suburb": "Таганский район",
+        "street": "Крутицкая улица",
+        "housenumber": "17 с3",
+        "iso3166_2": "RU-MOW",
+        "lon": 37.6581911,
+        "lat": 55.7277153,
+        "result_type": "building",
+        "formatted": "Крутицкая улица 17 с3, Таганский район, Москва, Россия, 109044",
+        "address_line1": "Крутицкая улица 17 с3",
+        "address_line2": "Таганский район, Москва, Россия, 109044",
+        "category": "building.public_and_civil",
+        "timezone": {
+          "name": "Europe/Moscow",
+          "offset_STD": "+03:00",
+          "offset_DST": "+03:00",
+          "offset_STD_seconds": 10800,
+          "offset_DST_seconds": 10800,
+          "abbreviation_STD": "MSK",
+          "abbreviation_DST": "MSK"
+        },
+        "plus_code": "9G7VPMH5+37",
+        "rank": {
+          "importance": 8.908293278396304e-05,
+          "popularity": 7.704150837476669,
+          "confidence": 1,
+          "confidence_city_level": 1,
+          "confidence_street_level": 1,
+          "confidence_building_level": 1,
+          "match_type": "full_match"
+        },
+        "place_id": "515782209b3fd4424059402663c625dd4b40f00102f9014a67772600000000c00203",
+        "bbox": {
+          "lon1": 37.6579033,
+          "lat1": 55.7275664,
+          "lon2": 37.6584944,
+          "lat2": 55.7278262
+        }
+      },
+      "source_urls": [
+        "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
+      ],
+      "evidence": {
+        "name": "Музей ратной истории, Крутицкое подворье",
+        "address": "Москва, Крутицкая улица, 17, строение 3",
+        "event_count": 12,
+        "provider": "Geoapify / OpenStreetMap",
+        "checked_at": "2026-12-17T17:21:59.673220+00:00",
+        "query": "Москва, Крутицкая улица, 17с3",
+        "status": "received",
+        "response": {
+          "results": [
+            {
+              "datasource": {
+                "sourcename": "openstreetmap",
+                "attribution": "© OpenStreetMap contributors",
+                "license": "Open Database License",
+                "url": "https://www.openstreetmap.org/copyright"
+              },
+              "country": "Россия",
+              "country_code": "ru",
+              "region": "Центральный федеральный округ",
+              "state": "Москва",
+              "city": "Москва",
+              "postcode": "109044",
+              "suburb": "Таганский район",
+              "street": "Крутицкая улица",
+              "housenumber": "17 с3",
+              "iso3166_2": "RU-MOW",
+              "lon": 37.6581911,
+              "lat": 55.7277153,
+              "result_type": "building",
+              "formatted": "Крутицкая улица 17 с3, Таганский район, Москва, Россия, 109044",
+              "address_line1": "Крутицкая улица 17 с3",
+              "address_line2": "Таганский район, Москва, Россия, 109044",
+              "category": "building.public_and_civil",
+              "timezone": {
+                "name": "Europe/Moscow",
+                "offset_STD": "+03:00",
+                "offset_DST": "+03:00",
+                "offset_STD_seconds": 10800,
+                "offset_DST_seconds": 10800,
+                "abbreviation_STD": "MSK",
+                "abbreviation_DST": "MSK"
+              },
+              "plus_code": "9G7VPMH5+37",
+              "rank": {
+                "importance": 8.908293278396304e-05,
+                "popularity": 7.704150837476669,
+                "confidence": 1,
+                "confidence_city_level": 1,
+                "confidence_street_level": 1,
+                "confidence_building_level": 1,
+                "match_type": "full_match"
+              },
+              "place_id": "515782209b3fd4424059402663c625dd4b40f00102f9014a67772600000000c00203",
+              "bbox": {
+                "lon1": 37.6579033,
+                "lat1": 55.7275664,
+                "lon2": 37.6584944,
+                "lat2": 55.7278262
+              }
+            },
+            {
+              "datasource": {
+                "sourcename": "openstreetmap",
+                "attribution": "© OpenStreetMap contributors",
+                "license": "Open Database License",
+                "url": "https://www.openstreetmap.org/copyright"
+              },
+              "name": "Воскресенские переходы",
+              "country": "Россия",
+              "country_code": "ru",
+              "region": "Центральный федеральный округ",
+              "state": "Москва",
+              "city": "Москва",
+              "postcode": "109044",
+              "suburb": "Таганский район",
+              "street": "Крутицкая улица",
+              "housenumber": "17 с3",
+              "iso3166_2": "RU-MOW",
+              "lon": 37.6584076,
+              "lat": 55.7278127,
+              "result_type": "amenity",
+              "formatted": "Воскресенские переходы, Крутицкая улица 17 с3, Таганский район, Москва, Россия, 109044",
+              "address_line1": "Воскресенские переходы",
+              "address_line2": "Крутицкая улица 17 с3, Таганский район, Москва, Россия, 109044",
+              "category": "tourism.sights.memorial",
+              "timezone": {
+                "name": "Europe/Moscow",
+                "offset_STD": "+03:00",
+                "offset_DST": "+03:00",
+                "offset_STD_seconds": 10800,
+                "offset_DST_seconds": 10800,
+                "abbreviation_STD": "MSK",
+                "abbreviation_DST": "MSK"
+              },
+              "plus_code": "9G7VPMH5+49",
+              "rank": {
+                "importance": 8.908293278396304e-05,
+                "popularity": 7.7289954884279854,
+                "confidence": 1,
+                "confidence_city_level": 1,
+                "confidence_street_level": 1,
+                "confidence_building_level": 1,
+                "match_type": "inner_part"
+              },
+              "place_id": "510bb842b346d4424059860e70f728dd4b40f00103f901b1aaf11f02000000c0020192032bd092d0bed181d0bad180d0b5d181d0b5d0bdd181d0bad0b8d0b520d0bfd0b5d180d0b5d185d0bed0b4d18b",
+              "bbox": {
+                "lon1": 37.6583576,
+                "lat1": 55.7277627,
+                "lon2": 37.6584576,
+                "lat2": 55.7278627
+              }
+            }
+          ],
+          "query": {
+            "text": "Москва, Крутицкая улица, 17с3",
+            "parsed": {
+              "housenumber": "17с3",
+              "street": "крутицкая улица",
+              "city": "москва",
+              "expected_type": "building"
+            }
+          }
+        }
+      },
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    "Белград, Milentija Popovića 9, Сербия": {
+      "correction_id": "2026-12-17-remaining-29-coordinates",
+      "latitude": 44.8093541,
+      "longitude": 20.4321281,
+      "provider": "Geoapify / OpenStreetMap",
+      "checked_at": "2026-12-17T17:25:06.145119+00:00",
+      "status": "found",
+      "selection_method": "reviewed_venue_and_address",
+      "reason": "Выбран именованный Сава центар по адресу Милентија Поповића 9. Дальний одноимённый адрес, остановки и другие объекты отклонены.",
+      "selected": {
+        "datasource": {
+          "sourcename": "openstreetmap",
+          "attribution": "© OpenStreetMap contributors",
+          "license": "Open Database License",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        "name": "Сава центар",
+        "other_names": {
+          "name:en": "Sava Center",
+          "int_name": "Sava centar",
+          "name:sr-Latn": "Sava centar"
+        },
+        "country": "Сербия",
+        "country_code": "rs",
+        "county": "Город Белград",
+        "province": "Центральная Сербия",
+        "city": "Белград",
+        "postcode": "11000",
+        "district": "МЗ Старо Сајмиште",
+        "suburb": "Новый Белград",
+        "street": "Милентија Поповића",
+        "housenumber": "9",
+        "iso3166_2": "RS-00",
+        "lon": 20.4321281,
+        "lat": 44.8093541,
+        "result_type": "amenity",
+        "NUTS_3": "RS110",
+        "formatted": "Сава центар, Милентија Поповића 9, 11000 Белград, Сербия",
+        "address_line1": "Сава центар",
+        "address_line2": "Милентија Поповића 9, 11000 Белград, Сербия",
+        "category": "tourism.sights.conference_centre",
+        "timezone": {
+          "name": "Europe/Belgrade",
+          "offset_STD": "+01:00",
+          "offset_DST": "+02:00",
+          "offset_STD_seconds": 3600,
+          "offset_DST_seconds": 7200,
+          "abbreviation_STD": "CET",
+          "abbreviation_DST": "CEST"
+        },
+        "plus_code": "8GP2RC5J+PV",
+        "rank": {
+          "importance": 0.42012812644844244,
+          "popularity": 8.479697994445456,
+          "confidence": 0,
+          "match_type": "full_match"
+        },
+        "place_id": "51c02e79f29f6e344059173147ea98674640f00102f90116011c0c00000000c00201920315d0a1d0b0d0b2d0b020d186d0b5d0bdd182d0b0d180",
+        "bbox": {
+          "lon1": 20.4308523,
+          "lat1": 44.8080765,
+          "lon2": 20.433339,
+          "lat2": 44.8103546
+        }
+      },
+      "source_urls": [
+        "https://savacentar.rs/kontakt/",
+        "https://yandex.com/maps/10522/belgrade/house/ZkkYcgRiSUIEQFpufXRxeH1lYg%3D%3D/"
+      ],
+      "evidence": {
+        "name": "Sava Centar",
+        "address": "Белград, Milentija Popovića 9, Сербия",
+        "event_count": 1,
+        "provider": "Geoapify / OpenStreetMap",
+        "checked_at": "2026-12-17T17:21:59.947971+00:00",
+        "query": "Milentija Popovića 9, Beograd, Srbija",
+        "status": "received",
+        "response": {
+          "results": [
+            {
+              "country_code": "rs",
+              "housenumber": "9",
+              "street": "Milentija Popovića",
+              "country": "Сербия",
+              "datasource": {
+                "sourcename": "openaddresses",
+                "attribution": "© OpenAddresses contributors",
+                "license": "BSD-3-Clause License"
+              },
+              "state": "Центральная Сербия",
+              "district": "Савски-Венац",
+              "city": "Белград",
+              "county": "Белград",
+              "county_code": "BG",
+              "iso3166_2": "RS-00",
+              "lon": 20.431528,
+              "lat": 44.809381,
+              "result_type": "building",
+              "postcode": "11031",
+              "NUTS_3": "RS110",
+              "formatted": "Milentija Popovića 9, 11031 Белград, Сербия",
+              "address_line1": "Milentija Popovića 9",
+              "address_line2": "11031 Белград, Сербия",
+              "timezone": {
+                "name": "Europe/Belgrade",
+                "offset_STD": "+01:00",
+                "offset_DST": "+02:00",
+                "offset_STD_seconds": 3600,
+                "offset_DST_seconds": 7200,
+                "abbreviation_STD": "CET",
+                "abbreviation_DST": "CEST"
+              },
+              "plus_code": "8GP2RC5J+QJ",
+              "rank": {
+                "popularity": 8.568327899052095,
+                "confidence": 1,
+                "confidence_city_level": 1,
+                "confidence_street_level": 1,
+                "confidence_building_level": 1,
+                "match_type": "full_match"
+              },
+              "place_id": "51ec4e779e786e3440597c80eecb99674640c00203e203476f70656e6164647265737365733a616464726573733a72732f636f756e747279776964652d6164647265737365732d636f756e7472793a64323436346463616361666462323734"
+            },
+            {
+              "country_code": "rs",
+              "housenumber": "9",
+              "street": "Milentija Popovića",
+              "country": "Сербия",
+              "datasource": {
+                "sourcename": "openaddresses",
+                "attribution": "© OpenAddresses contributors",
+                "license": "BSD-3-Clause License"
+              },
+              "state": "Центральная Сербия",
+              "county": "Белград",
+              "county_code": "BG",
+              "city": "Belgrade",
+              "iso3166_2": "RS-00",
+              "lon": 20.568668,
+              "lat": 44.757418,
+              "result_type": "building",
+              "postcode": "11000",
+              "NUTS_3": "RS110",
+              "formatted": "Milentija Popovića 9, 11000 Belgrade, Сербия",
+              "address_line1": "Milentija Popovića 9",
+              "address_line2": "11000 Belgrade, Сербия",
+              "timezone": {
+                "name": "Europe/Belgrade",
+                "offset_STD": "+01:00",
+                "offset_DST": "+02:00",
+                "offset_STD_seconds": 3600,
+                "offset_DST_seconds": 7200,
+                "abbreviation_STD": "CET",
+                "abbreviation_DST": "CEST"
+              },
+              "plus_code": "8GP2QH49+XF",
+              "plus_code_short": "QH49+XF Belgrade, Белград, Сербия",
+              "rank": {
+                "popularity": 5.530121641911099,
+                "confidence": 1,
+                "confidence_city_level": 1,
+                "confidence_street_level": 1,
+                "confidence_building_level": 1,
+                "match_type": "full_match"
+              },
+              "place_id": "511f48de3994913440596cb3b112f3604640c00203e203476f70656e6164647265737365733a616464726573733a72732f636f756e747279776964652d6164647265737365732d636f756e7472793a31633535623333333830333364363835"
+            }
+          ],
+          "query": {
+            "text": "Milentija Popovića 9, Beograd, Srbija",
+            "parsed": {
+              "housenumber": "9",
+              "street": "milentija popovića",
+              "city": "beograd",
+              "country": "srbija",
+              "expected_type": "building"
+            }
+          }
+        },
+        "name_lookup": {
+          "query": "Sava Centar, Beograd",
+          "response": {
+            "results": [
+              {
+                "country_code": "rs",
+                "name": "Sava",
+                "country": "Сербия",
+                "datasource": {
+                  "sourcename": "geonames",
+                  "attribution": "GeoNames",
+                  "license": "CC BY 4.0",
+                  "url": "https://www.geonames.org/datasources/"
+                },
+                "state": "Центральная Сербия",
+                "district": "Surcin",
+                "city": "Sava",
+                "county": "Белград",
+                "county_code": "BG",
+                "iso3166_2": "RS-00",
+                "lon": 20.32194,
+                "lat": 44.75861,
+                "result_type": "city",
+                "NUTS_3": "RS110",
+                "formatted": "Surcin, Sava, Белград, Сербия",
+                "address_line1": "Surcin",
+                "address_line2": "Sava, Белград, Сербия",
+                "timezone": {
+                  "name": "Europe/Belgrade",
+                  "offset_STD": "+01:00",
+                  "offset_DST": "+02:00",
+                  "offset_STD_seconds": 3600,
+                  "offset_DST_seconds": 7200,
+                  "abbreviation_STD": "CET",
+                  "abbreviation_DST": "CEST"
+                },
+                "plus_code": "8GP2Q85C+CQ",
+                "rank": {
+                  "popularity": 5.03920107132106,
+                  "confidence": 0.33333333333333337,
+                  "confidence_city_level": 0.33333333333333337,
+                  "match_type": "full_match"
+                },
+                "place_id": "513546eba86a523440599335ea211a614640c0020892030453617661e2031867656f6e616d65733a6c6f63616c6974793a383435323535"
+              },
+              {
+                "datasource": {
+                  "sourcename": "openstreetmap",
+                  "attribution": "© OpenStreetMap contributors",
+                  "license": "Open Database License",
+                  "url": "https://www.openstreetmap.org/copyright"
+                },
+                "name": "Сава центар",
+                "other_names": {
+                  "name:en": "Sava Center",
+                  "int_name": "Sava centar",
+                  "name:sr-Latn": "Sava centar"
+                },
+                "country": "Сербия",
+                "country_code": "rs",
+                "county": "Город Белград",
+                "province": "Центральная Сербия",
+                "city": "Белград",
+                "postcode": "11000",
+                "district": "МЗ Старо Сајмиште",
+                "suburb": "Новый Белград",
+                "street": "Милентија Поповића",
+                "housenumber": "9",
+                "iso3166_2": "RS-00",
+                "lon": 20.4321281,
+                "lat": 44.8093541,
+                "result_type": "amenity",
+                "NUTS_3": "RS110",
+                "formatted": "Сава центар, Милентија Поповића 9, 11000 Белград, Сербия",
+                "address_line1": "Сава центар",
+                "address_line2": "Милентија Поповића 9, 11000 Белград, Сербия",
+                "category": "tourism.sights.conference_centre",
+                "timezone": {
+                  "name": "Europe/Belgrade",
+                  "offset_STD": "+01:00",
+                  "offset_DST": "+02:00",
+                  "offset_STD_seconds": 3600,
+                  "offset_DST_seconds": 7200,
+                  "abbreviation_STD": "CET",
+                  "abbreviation_DST": "CEST"
+                },
+                "plus_code": "8GP2RC5J+PV",
+                "rank": {
+                  "importance": 0.42012812644844244,
+                  "popularity": 8.479697994445456,
+                  "confidence": 0,
+                  "match_type": "full_match"
+                },
+                "place_id": "51c02e79f29f6e344059173147ea98674640f00102f90116011c0c00000000c00201920315d0a1d0b0d0b2d0b020d186d0b5d0bdd182d0b0d180",
+                "bbox": {
+                  "lon1": 20.4308523,
+                  "lat1": 44.8080765,
+                  "lon2": 20.433339,
+                  "lat2": 44.8103546
+                }
+              },
+              {
+                "country_code": "rs",
+                "name": "Sava osiguranje",
+                "country": "Сербия",
+                "datasource": {
+                  "sourcename": "openstreetmap",
+                  "attribution": "© OpenStreetMap contributors",
+                  "license": "Open Database License",
+                  "url": "https://www.openstreetmap.org/copyright"
+                },
+                "state": "Центральная Сербия",
+                "district": "Савски-Венац",
+                "city": "Белград",
+                "county": "Белград",
+                "county_code": "BG",
+                "iso3166_2": "RS-00",
+                "lon": 20.40659,
+                "lat": 44.806042,
+                "result_type": "amenity",
+                "postcode": "11073",
+                "NUTS_3": "RS110",
+                "formatted": "Sava osiguranje, 11073 Белград, Сербия",
+                "address_line1": "Sava osiguranje",
+                "address_line2": "11073 Белград, Сербия",
+                "timezone": {
+                  "name": "Europe/Belgrade",
+                  "offset_STD": "+01:00",
+                  "offset_DST": "+02:00",
+                  "offset_STD_seconds": 3600,
+                  "offset_DST_seconds": 7200,
+                  "abbreviation_STD": "CET",
+                  "abbreviation_DST": "CEST"
+                },
+                "plus_code": "8GP2RC44+CJ",
+                "rank": {
+                  "popularity": 8.61849202850507,
+                  "confidence": 0,
+                  "match_type": "full_match"
+                },
+                "place_id": "5172e140481668344059e9995e622c674640f00103f901e3e5da9301000000c0020192030f53617661206f7369677572616e6a65e203236f70656e7374726565746d61703a76656e75653a6e6f64652f36373735353633373437"
+              },
+              {
+                "datasource": {
+                  "sourcename": "openstreetmap",
+                  "attribution": "© OpenStreetMap contributors",
+                  "license": "Open Database License",
+                  "url": "https://www.openstreetmap.org/copyright"
+                },
+                "name": "Сава Центар",
+                "ref": "121",
+                "other_names": {
+                  "ref": "121",
+                  "int_name": "Sava Centar",
+                  "name:sr-Latn": "Sava Centar"
+                },
+                "country": "Сербия",
+                "country_code": "rs",
+                "county": "Город Белград",
+                "province": "Центральная Сербия",
+                "city": "Белград",
+                "postcode": "11000",
+                "district": "МЗ Старо Сајмиште",
+                "suburb": "Новый Белград",
+                "street": "Милентија Поповића",
+                "iso3166_2": "RS-00",
+                "lon": 20.4306562,
+                "lat": 44.8100717,
+                "result_type": "amenity",
+                "NUTS_3": "RS110",
+                "formatted": "Сава Центар, Милентија Поповића, 11000 Белград, Сербия",
+                "address_line1": "Сава Центар",
+                "address_line2": "Милентија Поповића, 11000 Белград, Сербия",
+                "category": "public_transport.bus",
+                "timezone": {
+                  "name": "Europe/Belgrade",
+                  "offset_STD": "+01:00",
+                  "offset_DST": "+02:00",
+                  "offset_STD_seconds": 3600,
+                  "offset_DST_seconds": 7200,
+                  "abbreviation_STD": "CET",
+                  "abbreviation_DST": "CEST"
+                },
+                "plus_code": "8GP2RC6J+27",
+                "rank": {
+                  "importance": 8.159685664144377e-05,
+                  "popularity": 8.568327899052095,
+                  "confidence": 0,
+                  "match_type": "full_match"
+                },
+                "place_id": "51d4d1167c3f6e3440592375f16db0674640f00103f9016fd6d37b00000000c00201920315d0a1d0b0d0b2d0b020d0a6d0b5d0bdd182d0b0d180",
+                "bbox": {
+                  "lon1": 20.4306062,
+                  "lat1": 44.8100217,
+                  "lon2": 20.4307062,
+                  "lat2": 44.8101217
+                }
+              },
+              {
+                "datasource": {
+                  "sourcename": "openstreetmap",
+                  "attribution": "© OpenStreetMap contributors",
+                  "license": "Open Database License",
+                  "url": "https://www.openstreetmap.org/copyright"
+                },
+                "name": "Сава центар",
+                "ref": "398",
+                "other_names": {
+                  "ref": "398",
+                  "int_name": "Sava centar",
+                  "name:sr-Latn": "Sava centar"
+                },
+                "country": "Сербия",
+                "country_code": "rs",
+                "county": "Город Белград",
+                "province": "Центральная Сербия",
+                "city": "Белград",
+                "postcode": "11000",
+                "district": "Савски насип",
+                "suburb": "Новый Белград",
+                "street": "Булевар Арсенија Чарнојевића",
+                "iso3166_2": "RS-00",
+                "lon": 20.4309808,
+                "lat": 44.8071953,
+                "result_type": "amenity",
+                "NUTS_3": "RS110",
+                "formatted": "Сава центар, Булевар Арсенија Чарнојевића, 11000 Белград, Сербия",
+                "address_line1": "Сава центар",
+                "address_line2": "Булевар Арсенија Чарнојевића, 11000 Белград, Сербия",
+                "category": "public_transport.bus",
+                "timezone": {
+                  "name": "Europe/Belgrade",
+                  "offset_STD": "+01:00",
+                  "offset_DST": "+02:00",
+                  "offset_STD_seconds": 3600,
+                  "offset_DST_seconds": 7200,
+                  "abbreviation_STD": "CET",
+                  "abbreviation_DST": "CEST"
+                },
+                "plus_code": "8GP2RC4J+V9",
+                "rank": {
+                  "importance": 8.159685664144377e-05,
+                  "popularity": 8.554151079858864,
+                  "confidence": 0,
+                  "match_type": "full_match"
+                },
+                "place_id": "513434f9c1546e344059117ef32c52674640f00103f901702f7d4f00000000c00201920315d0a1d0b0d0b2d0b020d186d0b5d0bdd182d0b0d180",
+                "bbox": {
+                  "lon1": 20.4309308,
+                  "lat1": 44.8071453,
+                  "lon2": 20.4310308,
+                  "lat2": 44.8072453
+                }
+              }
+            ],
+            "query": {
+              "text": "Sava Centar, Beograd"
+            }
+          }
+        }
+      },
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    "Белград, Bulevar vojvode Mišića 14, Сербия": {
+      "correction_id": "2026-12-17-remaining-29-coordinates",
+      "latitude": 44.7968668,
+      "longitude": 20.4375867,
+      "provider": "Geoapify / OpenStreetMap",
+      "checked_at": "2026-12-17T17:25:06.145119+00:00",
+      "status": "found",
+      "selection_method": "reviewed_venue_and_address",
+      "reason": "Выбран именованный Београдски сајам с точным адресом Булевар војводе Мишића 14; заведение Vera и район Sajam отклонены.",
+      "selected": {
+        "datasource": {
+          "sourcename": "openstreetmap",
+          "attribution": "© OpenStreetMap contributors",
+          "license": "Open Database License",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        "name": "Београдски сајам",
+        "other_names": {
+          "name:en": "Belgrade Fair",
+          "name:hr": "Beogradski sajam",
+          "int_name": "Beogradski sajam",
+          "name:sr-Latn": "Beogradski sajam"
+        },
+        "country": "Сербия",
+        "country_code": "rs",
+        "county": "Город Белград",
+        "province": "Центральная Сербия",
+        "city": "Белград",
+        "postcode": "11040",
+        "district": "Сеняк",
+        "suburb": "Београд (Савски венац)",
+        "street": "Булевар војводе Мишића",
+        "housenumber": "14",
+        "iso3166_2": "RS-00",
+        "lon": 20.4375867,
+        "lat": 44.7968668,
+        "result_type": "amenity",
+        "NUTS_3": "RS110",
+        "formatted": "Београдски сајам, Булевар војводе Мишића 14, 11040 Белград, Сербия",
+        "address_line1": "Београдски сајам",
+        "address_line2": "Булевар војводе Мишића 14, 11040 Белград, Сербия",
+        "timezone": {
+          "name": "Europe/Belgrade",
+          "offset_STD": "+01:00",
+          "offset_DST": "+02:00",
+          "offset_STD_seconds": 3600,
+          "offset_DST_seconds": 7200,
+          "abbreviation_STD": "CET",
+          "abbreviation_DST": "CEST"
+        },
+        "plus_code": "8GP2QCWQ+P2",
+        "rank": {
+          "importance": 8.159685664144377e-05,
+          "popularity": 8.08671260086523,
+          "confidence": 0,
+          "match_type": "full_match"
+        },
+        "place_id": "5121aa95ae057034405953a236bbff654640f00102f9014938bd0a00000000c0020192031fd091d0b5d0bed0b3d180d0b0d0b4d181d0bad0b820d181d0b0d198d0b0d0bc",
+        "bbox": {
+          "lon1": 20.4299394,
+          "lat1": 44.7944414,
+          "lon2": 20.4411196,
+          "lat2": 44.799203
+        }
+      },
+      "source_urls": [
+        "https://sajam.rs/kontakt/",
+        "https://agrobelgrade.com/posetite-sajam/"
+      ],
+      "evidence": {
+        "name": "Beogradski sajam, павильоны 1, 1A, 2A и 2C",
+        "address": "Белград, Bulevar vojvode Mišića 14, Сербия",
+        "event_count": 1,
+        "provider": "Geoapify / OpenStreetMap",
+        "checked_at": "2026-12-17T17:22:00.225513+00:00",
+        "query": "Bulevar vojvode Mišića 14, Beograd, Srbija",
+        "status": "received",
+        "response": {
+          "results": [
+            {
+              "country_code": "rs",
+              "housenumber": "14",
+              "street": "Bulevar vojvode Mišića",
+              "country": "Сербия",
+              "datasource": {
+                "sourcename": "openstreetmap",
+                "attribution": "© OpenStreetMap contributors",
+                "license": "Open Database License",
+                "url": "https://www.openstreetmap.org/copyright"
+              },
+              "postcode": "11000",
+              "state": "Центральная Сербия",
+              "district": "Савски-Венац",
+              "city": "Белград",
+              "county": "Белград",
+              "county_code": "BG",
+              "iso3166_2": "RS-00",
+              "lon": 20.437582,
+              "lat": 44.798477,
+              "result_type": "building",
+              "name": "Vera",
+              "province": "Центральная Сербия",
+              "suburb": "Београд (Савски венац)",
+              "NUTS_3": "RS110",
+              "formatted": "Vera, Bulevar vojvode Mišića 14, 11000 Белград, Сербия",
+              "address_line1": "Vera",
+              "address_line2": "Bulevar vojvode Mišića 14, 11000 Белград, Сербия",
+              "category": "catering.restaurant",
+              "timezone": {
+                "name": "Europe/Belgrade",
+                "offset_STD": "+01:00",
+                "offset_DST": "+02:00",
+                "offset_STD_seconds": 3600,
+                "offset_DST_seconds": 7200,
+                "abbreviation_STD": "CET",
+                "abbreviation_DST": "CEST"
+              },
+              "plus_code": "8GP2QCXQ+92",
+              "rank": {
+                "importance": 8.159685664144377e-05,
+                "popularity": 7.869499937561932,
+                "confidence": 1,
+                "confidence_city_level": 1,
+                "confidence_street_level": 1,
+                "confidence_building_level": 1,
+                "match_type": "full_match"
+              },
+              "place_id": "517a51bb5f0570344059d9cd8c7e34664640f00102f90189ab5c5c00000000c0020392030456657261e203246f70656e7374726565746d61703a616464726573733a7761792f31353439353737303937"
+            }
+          ],
+          "query": {
+            "text": "Bulevar vojvode Mišića 14, Beograd, Srbija",
+            "parsed": {
+              "housenumber": "14",
+              "street": "bulevar vojvode mišića",
+              "city": "beograd",
+              "country": "srbija",
+              "expected_type": "building"
+            }
+          }
+        },
+        "name_lookup": {
+          "query": "Beogradski sajam, Beograd",
+          "response": {
+            "results": [
+              {
+                "country_code": "rs",
+                "name": "Sajam",
+                "country": "Сербия",
+                "datasource": {
+                  "sourcename": "geonames",
+                  "attribution": "GeoNames",
+                  "license": "CC BY 4.0",
+                  "url": "https://www.geonames.org/datasources/"
+                },
+                "state": "Центральная Сербия",
+                "district": "Савски-Венац",
+                "city": "Белград",
+                "county": "Белград",
+                "county_code": "BG",
+                "iso3166_2": "RS-00",
+                "lon": 20.43412,
+                "lat": 44.79562,
+                "result_type": "suburb",
+                "NUTS_3": "RS110",
+                "formatted": "Савски-Венац, Белград, Сербия",
+                "address_line1": "Савски-Венац",
+                "address_line2": "Белград, Сербия",
+                "timezone": {
+                  "name": "Europe/Belgrade",
+                  "offset_STD": "+01:00",
+                  "offset_DST": "+02:00",
+                  "offset_STD_seconds": 3600,
+                  "offset_DST_seconds": 7200,
+                  "abbreviation_STD": "CET",
+                  "abbreviation_DST": "CEST"
+                },
+                "plus_code": "8GP2QCWM+6J",
+                "rank": {
+                  "popularity": 8.03542532778444,
+                  "confidence": 0,
+                  "match_type": "full_match"
+                },
+                "place_id": "511e8a027d226f34405992054ce0d6654640c0020592030553616a616de2031d67656f6e616d65733a6e65696768626f7572686f6f643a383435323730"
+              },
+              {
+                "country_code": "rs",
+                "name": "Beogradski padel klub",
+                "country": "Сербия",
+                "datasource": {
+                  "sourcename": "openstreetmap",
+                  "attribution": "© OpenStreetMap contributors",
+                  "license": "Open Database License",
+                  "url": "https://www.openstreetmap.org/copyright"
+                },
+                "state": "Центральная Сербия",
+                "district": "Савски-Венац",
+                "city": "Белград",
+                "county": "Белград",
+                "county_code": "BG",
+                "iso3166_2": "RS-00",
+                "lon": 20.473728,
+                "lat": 44.827578,
+                "result_type": "amenity",
+                "postcode": "11000",
+                "NUTS_3": "RS110",
+                "formatted": "Beogradski padel klub, 11000 Белград, Сербия",
+                "address_line1": "Beogradski padel klub",
+                "address_line2": "11000 Белград, Сербия",
+                "timezone": {
+                  "name": "Europe/Belgrade",
+                  "offset_STD": "+01:00",
+                  "offset_DST": "+02:00",
+                  "offset_STD_seconds": 3600,
+                  "offset_DST_seconds": 7200,
+                  "abbreviation_STD": "CET",
+                  "abbreviation_DST": "CEST"
+                },
+                "plus_code": "8GP2RFHF+2F",
+                "rank": {
+                  "popularity": 7.317494328606394,
+                  "confidence": 0,
+                  "match_type": "full_match"
+                },
+                "place_id": "511233fb3c4679344059ce716e13ee694640f00103f9014121d7d802000000c0020192031542656f67726164736b6920706164656c206b6c7562e203246f70656e7374726565746d61703a76656e75653a6e6f64652f3132323237393132303031"
+              },
+              {
+                "datasource": {
+                  "sourcename": "openstreetmap",
+                  "attribution": "© OpenStreetMap contributors",
+                  "license": "Open Database License",
+                  "url": "https://www.openstreetmap.org/copyright"
+                },
+                "name": "Београдски сајам",
+                "other_names": {
+                  "name:en": "Belgrade Fair",
+                  "name:hr": "Beogradski sajam",
+                  "int_name": "Beogradski sajam",
+                  "name:sr-Latn": "Beogradski sajam"
+                },
+                "country": "Сербия",
+                "country_code": "rs",
+                "county": "Город Белград",
+                "province": "Центральная Сербия",
+                "city": "Белград",
+                "postcode": "11040",
+                "district": "Сеняк",
+                "suburb": "Београд (Савски венац)",
+                "street": "Булевар војводе Мишића",
+                "housenumber": "14",
+                "iso3166_2": "RS-00",
+                "lon": 20.4375867,
+                "lat": 44.7968668,
+                "result_type": "amenity",
+                "NUTS_3": "RS110",
+                "formatted": "Београдски сајам, Булевар војводе Мишића 14, 11040 Белград, Сербия",
+                "address_line1": "Београдски сајам",
+                "address_line2": "Булевар војводе Мишића 14, 11040 Белград, Сербия",
+                "timezone": {
+                  "name": "Europe/Belgrade",
+                  "offset_STD": "+01:00",
+                  "offset_DST": "+02:00",
+                  "offset_STD_seconds": 3600,
+                  "offset_DST_seconds": 7200,
+                  "abbreviation_STD": "CET",
+                  "abbreviation_DST": "CEST"
+                },
+                "plus_code": "8GP2QCWQ+P2",
+                "rank": {
+                  "importance": 8.159685664144377e-05,
+                  "popularity": 8.08671260086523,
+                  "confidence": 0,
+                  "match_type": "full_match"
+                },
+                "place_id": "5121aa95ae057034405953a236bbff654640f00102f9014938bd0a00000000c0020192031fd091d0b5d0bed0b3d180d0b0d0b4d181d0bad0b820d181d0b0d198d0b0d0bc",
+                "bbox": {
+                  "lon1": 20.4299394,
+                  "lat1": 44.7944414,
+                  "lon2": 20.4411196,
+                  "lat2": 44.799203
+                }
+              },
+              {
+                "datasource": {
+                  "sourcename": "openstreetmap",
+                  "attribution": "© OpenStreetMap contributors",
+                  "license": "Open Database License",
+                  "url": "https://www.openstreetmap.org/copyright"
+                },
+                "name": "Beogradski vodovod i kanalizacija",
+                "country": "Сербия",
+                "country_code": "rs",
+                "county": "Город Белград",
+                "province": "Центральная Сербия",
+                "city": "Белград",
+                "postcode": "11000",
+                "suburb": "Београд (Звездара)",
+                "city_block": "МЗ Северни булевар",
+                "street": "Северни булевар",
+                "housenumber": "3",
+                "iso3166_2": "RS-00",
+                "lon": 20.4934806,
+                "lat": 44.8118854,
+                "state": "Центральная Сербия",
+                "district": "Савски-Венац",
+                "county_code": "BG",
+                "result_type": "amenity",
+                "NUTS_3": "RS110",
+                "formatted": "Beogradski vodovod i kanalizacija, Северни булевар 3, 11000 Белград, Сербия",
+                "address_line1": "Beogradski vodovod i kanalizacija",
+                "address_line2": "Северни булевар 3, 11000 Белград, Сербия",
+                "timezone": {
+                  "name": "Europe/Belgrade",
+                  "offset_STD": "+01:00",
+                  "offset_DST": "+02:00",
+                  "offset_STD_seconds": 3600,
+                  "offset_DST_seconds": 7200,
+                  "abbreviation_STD": "CET",
+                  "abbreviation_DST": "CEST"
+                },
+                "plus_code": "8GP2RF6V+Q9",
+                "rank": {
+                  "importance": 8.159685664144377e-05,
+                  "popularity": 7.96705231578669,
+                  "confidence": 0,
+                  "match_type": "full_match"
+                },
+                "place_id": "51e1359ebe547e344059c98c5cdceb674640f00103f9011992f40d01000000c0020192032142656f67726164736b6920766f646f766f642069206b616e616c697a6163696a61e203236f70656e7374726565746d61703a76656e75653a6e6f64652f34353239303939323839",
+                "bbox": {
+                  "lon1": 20.4934306,
+                  "lat1": 44.8118354,
+                  "lon2": 20.4935306,
+                  "lat2": 44.8119354
+                }
+              },
+              {
+                "datasource": {
+                  "sourcename": "openstreetmap",
+                  "attribution": "© OpenStreetMap contributors",
+                  "license": "Open Database License",
+                  "url": "https://www.openstreetmap.org/copyright"
+                },
+                "name": "Beogradski padel klub",
+                "country": "Сербия",
+                "country_code": "rs",
+                "county": "Город Белград",
+                "province": "Центральная Сербия",
+                "city": "Белград",
+                "postcode": "11000",
+                "suburb": "Градска општина Стари град",
+                "industrial": "Лука Београд",
+                "street": "Жоржа Клемансоа",
+                "housenumber": "41",
+                "iso3166_2": "RS-00",
+                "lon": 20.4737283,
+                "lat": 44.8275777,
+                "result_type": "amenity",
+                "NUTS_3": "RS110",
+                "formatted": "Beogradski padel klub, Жоржа Клемансоа 41, 11000 Белград, Сербия",
+                "address_line1": "Beogradski padel klub",
+                "address_line2": "Жоржа Клемансоа 41, 11000 Белград, Сербия",
+                "category": "sport.sports_centre",
+                "timezone": {
+                  "name": "Europe/Belgrade",
+                  "offset_STD": "+01:00",
+                  "offset_DST": "+02:00",
+                  "offset_STD_seconds": 3600,
+                  "offset_DST_seconds": 7200,
+                  "abbreviation_STD": "CET",
+                  "abbreviation_DST": "CEST"
+                },
+                "plus_code": "8GP2RFHF+2F",
+                "rank": {
+                  "importance": 8.159685664144377e-05,
+                  "confidence": 0,
+                  "match_type": "full_match"
+                },
+                "place_id": "518fb0034246793440590f33ea10ee694640f00103f9014121d7d802000000c0020192031542656f67726164736b6920706164656c206b6c7562",
+                "bbox": {
+                  "lon1": 20.4736783,
+                  "lat1": 44.8275277,
+                  "lon2": 20.4737783,
+                  "lat2": 44.8276277
+                }
+              }
+            ],
+            "query": {
+              "text": "Beogradski sajam, Beograd"
+            }
+          }
+        }
+      },
+      "attribution": "© OpenStreetMap contributors, ODbL"
+    },
+    "Москва, Михалковская улица, 15": {
+      "status": "user_provided",
+      "coordinate_source": "user",
+      "selection_method": "explicit_user_coordinates",
+      "checked_at": "2026-12-17T17:28:23.630855+00:00",
+      "correction_id": "2026-12-17-two-earlier-venues-user-coordinates",
+      "latitude": 55.839426,
+      "longitude": 37.526949
+    },
+    "Москва, Комсомольская площадь, 6": {
+      "status": "user_provided",
+      "coordinate_source": "user",
+      "selection_method": "explicit_user_coordinates",
+      "checked_at": "2026-12-17T17:28:23.630855+00:00",
+      "correction_id": "2026-12-17-two-earlier-venues-user-coordinates",
+      "latitude": 55.7759,
+      "longitude": 37.660524
     }
   },
   "legacy_summary": {
