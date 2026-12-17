@@ -121,14 +121,14 @@ def finalize(run_id):
     for kind in ('incremental', 'full'):
         item = manifest['exports'][kind]
         report += f'- [{kind}]({files[kind].name}): {item["validation"]["total"]} событий, {item["validation"]["drafts"]} черновиков.\n'
-    report += '\nИнкремент содержит целые новые/изменённые карточки, а не патчи. Импорт добавляет записи: изменённые существующие события автоматически не обновляются; сверять ключи и изменения ниже. Не загружать оба набора совместно.\n\n'
+    report += '\nИнкремент содержит целые новые/изменённые карточки, а не патчи. При загрузке проверить план добавлений и обновлений импортёра. Полный и инкрементальный наборы — альтернативные выгрузки; не загружать их совместно.\n\n'
     report += '| Набор | № | Ключ | Изменение |\n| --- | --- | --- | --- |\n'
     delta_keys = {r['key']: r['change'] for r in delta}
     for kind, entries in [('incremental', delta), ('full', full)]:
         for pos, entry in enumerate(entries, 1):
             report += f'| {kind} | {pos} | {entry["key"]} | {delta_keys.get(entry["key"], "unchanged")} |\n'
     unknown = [r['key'] for r in full if not r['event']['start_date'] or
-               (r['event']['end_date'] == finished.astimezone(zone(r['event']['timezone'])).date().isoformat()
+               (r['event']['end_date'] == finished.astimezone(zone(r['event']['timezone'], finished)).date().isoformat()
                 and not r['event']['end_time'])]
     report += '\nДаты/окончание требуют уточнения: ' + (', '.join(unknown) or 'нет') + '.\n'
     # All checks finish before publishing or changing shared memory.

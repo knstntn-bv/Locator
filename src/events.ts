@@ -46,3 +46,18 @@ export async function loadEvents(from: string, until: string, signal: AbortSigna
     if (data.length < pageSize) return events;
   }
 }
+
+export interface Category { id: string; name: string }
+
+export async function loadCategories(): Promise<Category[]> {
+  if (!client) throw new Error('Подключите Supabase: заполните .env.local по инструкции в README.');
+  const categories: Category[] = [];
+  const pageSize = 500;
+  for (let offset = 0; ; offset += pageSize) {
+    const { data, error } = await client.from('categories').select('id,name')
+      .order('name').order('id').range(offset, offset + pageSize - 1).returns<Category[]>();
+    if (error) throw new Error('Не удалось загрузить категории. Откройте фильтр ещё раз.');
+    categories.push(...data);
+    if (data.length < pageSize) return categories;
+  }
+}

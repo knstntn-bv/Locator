@@ -1,8 +1,10 @@
 """Time filtering, enrichment backlog and reproducible import comparisons."""
 import copy
 import re
+import subprocess
+from functools import lru_cache
 from datetime import datetime, timedelta, timezone
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 IMPORT_DEFAULTS = dict(title=None, description='', start_date=None, end_date=None,
                       start_time=None, end_time=None, timezone='Europe/Moscow',
@@ -21,9 +23,33 @@ def moment(value):
     return result
 
 
-def zone(name):
-    # Moscow has a fixed UTC+3 offset; Windows Python may have no tzdata package.
-    return timezone(timedelta(hours=3)) if name == 'Europe/Moscow' else ZoneInfo(name)
+@lru_cache(maxsize=256)
+def _intl_zone(name, instant):
+    # Node's ICU database is available with the project's JSON validator on Windows.
+    # Resolve at the actual instant: Belgrade's winter and summer offsets differ.
+    result = subprocess.run(['node', '-e',
+        "const [z,t]=process.argv.slice(1);const p=new Intl.DateTimeFormat('en',"
+        "{timeZone:z,timeZoneName:'longOffset'}).formatToParts(new Date(t));"
+        "process.stdout.write(p.find(x=>x.type==='timeZoneName').value);",
+        name, instant], check=True, capture_output=True, text=True)
+    offset = result.stdout.strip()
+    if offset == 'GMT':
+        return timezone.utc
+    match = re.fullmatch(r'GMT([+-])(\d{2}):(\d{2})', offset)
+    if not match:
+        raise ValueError(f'Unsupported timezone offset: {offset}')
+    minutes = (int(match[2]) * 60 + int(match[3])) * (1 if match[1] == '+' else -1)
+    return timezone(timedelta(minutes=minutes))
+
+
+def zone(name, at=None):
+    if name == 'Europe/Moscow':
+        return timezone(timedelta(hours=3))
+    try:
+        return ZoneInfo(name)
+    except ZoneInfoNotFoundError:
+        instant = (at or datetime.now(timezone.utc)).astimezone(timezone.utc)
+        return _intl_zone(name, instant.isoformat())
 
 
 def placeholder(event):
@@ -43,7 +69,7 @@ def import_event(event):
 
 def active(event, at):
     """Unknown dates remain drafts; completed sessions never enter either export."""
-    local = at.astimezone(zone(event.get('timezone') or 'Europe/Moscow'))
+    local = at.astimezone(zone(event.get('timezone') or 'Europe/Moscow', at))
     today = local.date().isoformat()
     end = event.get('end_date') or event.get('start_date')
     if not end:

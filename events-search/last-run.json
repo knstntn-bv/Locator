@@ -1,903 +1,60 @@
 {
   "protocol_version": 2,
-  "run_id": "2026-12-14-refresh",
+  "run_id": "2026-12-17-four-cities",
   "status": "complete",
   "timezone": "Europe/Moscow",
-  "started_at": "2026-12-14T16:24:03.983185+00:00",
-  "final_time_filter_at": "2026-12-14T19:36:31.166263+03:00",
-  "city": "Москва",
-  "discovery_window_end": "2027-01-13",
-  "scope": "Новый глобальный поиск по категориям, проверенный WHOIS и повторное обогащение всей очереди из 74 незавершившихся записей.",
-  "baseline_mode": "bootstrap_from_registry",
-  "reviewed_count": 74,
-  "discovered_count": 5,
-  "source_page_attempts": [
-    {
-      "batch": "discovery1",
-      "url": "https://msk.quizwhois.ru/",
-      "result": "read"
-    },
-    {
-      "batch": "discovery2",
-      "url": "https://spontanno.space/moscow/games/igra-cashflow-trenirovka-finansovogo-myshleniya--q4kqmds0",
-      "result": "unavailable"
-    },
-    {
-      "batch": "discovery2",
-      "url": "https://iwenty.ru/moskva/event/zima-v-prostokvashino-vkdt3zwN",
-      "result": "read"
-    },
-    {
-      "batch": "discovery2",
-      "url": "https://msk.quizwhois.ru/games",
-      "result": "read"
-    },
-    {
-      "batch": "review1",
-      "url": "https://afisha.timepad.ru/moscow/events/yaponskiy-madzhong-dlya-novichkov-i-prodvinutyh-po-sredam-3925662",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review1",
-      "url": "https://afisha.timepad.ru/moscow/events/knizhnyy-klub-13-plus-v-poiskah-prikliucheniy-4026774",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review1",
-      "url": "https://rudagames.com/moskva/schedule",
-      "result": "read"
-    },
-    {
-      "batch": "review2",
-      "url": "https://morepost.ru/moscow/event/literaturnyi-kviz-156058",
-      "result": "read"
-    },
-    {
-      "batch": "review2",
-      "url": "https://spontanno.space/moscow/workshops/masterskaya-novogodnyaya-igrushka--vh5s084j",
-      "result": "read"
-    },
-    {
-      "batch": "review2",
-      "url": "https://spontanno.space/moscow/concerts/novogodniy-muzykalnyy-vecher-mne-nuzhno-pet--dk0xdeyq",
-      "result": "read"
-    },
-    {
-      "batch": "review2",
-      "url": "https://expoafisha.ru/events/gurman-fest/",
-      "result": "read"
-    },
-    {
-      "batch": "review2",
-      "url": "https://rudagames.com/moskva/schedule",
-      "result": "read"
-    },
-    {
-      "batch": "review2",
-      "url": "https://msk.quizwhois.ru/",
-      "result": "read"
-    },
-    {
-      "batch": "review3",
-      "url": "https://ladya-expo.ru/",
-      "result": "read"
-    },
-    {
-      "batch": "review3",
-      "url": "https://localceramics.ru/",
-      "result": "read"
-    },
-    {
-      "batch": "review3",
-      "url": "https://artflection.ru/festival26-27-dec",
-      "result": "read"
-    },
-    {
-      "batch": "review3",
-      "url": "https://gamesday.ru/index.html",
-      "result": "read"
-    },
-    {
-      "batch": "review4",
-      "url": "https://toguchi.ru/",
-      "result": "read"
-    },
-    {
-      "batch": "review4",
-      "url": "https://nhp-dpi.ru/media/press-reliz",
-      "result": "read"
-    },
-    {
-      "batch": "review4",
-      "url": "https://www.afisha.ru/exhibition/kukly-na-tishinke-1016881/",
-      "result": "read"
-    },
-    {
-      "batch": "review4",
-      "url": "https://foursiz.com/",
-      "result": "read"
-    },
-    {
-      "batch": "review4",
-      "url": "https://artflection.ru/festival26-27-dec",
-      "result": "read"
-    },
-    {
-      "batch": "review4",
-      "url": "https://localceramics.ru/",
-      "result": "read"
-    },
-    {
-      "batch": "review4",
-      "url": "https://gamesday.ru/index.html",
-      "result": "read"
-    },
-    {
-      "batch": "review5",
-      "url": "https://marketumorya.ru/",
-      "result": "read"
-    },
-    {
-      "batch": "review5",
-      "url": "https://kaverafisha.ru/moscow/events/popkorn-market-315290",
-      "result": "read"
-    },
-    {
-      "batch": "review5",
-      "url": "https://avitotech.timepad.ru/event/4326902/",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review5",
-      "url": "https://moscowqa.ru/events/29-infoteks-yuztech-t1/",
-      "result": "read"
-    },
-    {
-      "batch": "review6",
-      "url": "https://vk.company.ru/ru/press/events/1550/",
-      "result": "read"
-    },
-    {
-      "batch": "review6",
-      "url": "https://squiz.ru/game/msk-90-e-2000-e-27-2-261215",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review6",
-      "url": "https://squiz.ru/game/msk-tematicheskiy-1",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review6",
-      "url": "https://squiz.ru/game/msk-russkie-hity-6-261217",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review7",
-      "url": "https://squiz.ru/game/msk-party-18-plus-xxl-5-261218",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review7",
-      "url": "https://squiz.ru/game/msk-garri-potter-261219",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review7",
-      "url": "https://quiz-hunter.ru/igra/23031-serialy-kino-muzyka-layt-21-1/",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review7",
-      "url": "https://www.tretyakovgallery.ru/exhibitions/o/russkiy-khudozhnik-ivan-lubennikov/",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review8",
-      "url": "https://www.tretyakovgallery.ru/exhibitions/o/priroda-fotografii/",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review8",
-      "url": "https://www.tretyakovgallery.ru/exhibitions/o/aleksandr-ivanov-bibleyskie-eskizy-chudesa-i-propovedi-khrista/",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review8",
-      "url": "https://www.tretyakovgallery.ru/exhibitions/o/uchitel-i-uchenitsa-vasiliy-mate-i-anna-ostroumova-lebedeva/",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review8",
-      "url": "https://kudamoscow.ru/event/vystavka-pavel-tretjakov-i-vasilij-polenov/",
-      "result": "read"
-    },
-    {
-      "batch": "review8",
-      "url": "https://www.tretyakovgallery.ru/tickets/exhibitions/",
-      "result": "read"
-    },
-    {
-      "batch": "review9",
-      "url": "https://kreml.ru/ru/exhibitions/iakov-brius-sotlandskii-genii-petrovskoi-epoxi",
-      "result": "read"
-    },
-    {
-      "batch": "review9",
-      "url": "https://pushkinmuseum.ru/vystavki/vystavka-ivan-bilibin-skazka-stsena-sudba-k-150-letiyu-khudozhnika/",
-      "result": "read"
-    },
-    {
-      "batch": "review9",
-      "url": "https://www.pushkinmuseum.ru/vystavki/vystavka-tam-lebedi-zhivut-/",
-      "result": "read"
-    },
-    {
-      "batch": "review9",
-      "url": "https://pushkinmuseum.ru/vystavki/vystavka-polkovodets-k-190-letiyu-napisaniya-odnoimennogo-stikhotvoreniya-a-s-pushkina/",
-      "result": "read"
-    },
-    {
-      "batch": "review10",
-      "url": "https://pushkinmuseum.art/events/archive/2026/exhibitions/art_about_food/tickets_and_excursions/index.php",
-      "result": "read"
-    },
-    {
-      "batch": "review10",
-      "url": "https://www.ticketland.ru/koncertnye-zaly/mkz-zaryade/gala-koncert-iv-blagotvoritelnogo-festivalya-zvezda-rozhdestva/",
-      "result": "read"
-    },
-    {
-      "batch": "review10",
-      "url": "https://afisha-russia.ru/moscow/amadej-07-01-2027",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review10",
-      "url": "https://www.spesivcev.ru/1215/1303.html",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review11",
-      "url": "https://www.afisha.ru/performance/gadkiy-utenok-1006559/",
-      "result": "read"
-    },
-    {
-      "batch": "review11",
-      "url": "https://teatrpushkin.ru/spektakli/detail/sdelka/",
-      "result": "read"
-    },
-    {
-      "batch": "review11",
-      "url": "https://mdtbenefis.ru/игра-по-правилам-и-без/",
-      "result": "read"
-    },
-    {
-      "batch": "review11",
-      "url": "https://portalbilet.ru/msk/pokaz-zapisi-opery-puchchini-toska",
-      "result": "read"
-    },
-    {
-      "batch": "review11",
-      "url": "https://max.ru/theartsmuseum/AaJVhngyF8k",
-      "result": "read"
-    },
-    {
-      "batch": "review11",
-      "url": "https://msk.afishagoroda.ru/events/mertvye-dusi-6?at=1802012400000",
-      "result": "read"
-    },
-    {
-      "batch": "review12",
-      "url": "https://spontanno.space/moscow/events/roblox--vvm45fqf",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review12",
-      "url": "https://morepost.ru/moscow/event/igra-cashflow-trenirovka-finansovogo-myshleniia-174500?s=174556",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review12",
-      "url": "https://rvio.ru/activities/news/shahmatnaya-liga-hod-istorii-startuet-v-moskve",
-      "result": "read"
-    },
-    {
-      "batch": "review12",
-      "url": "https://pro-teatr.com/page126055756.html",
-      "result": "read"
-    },
-    {
-      "batch": "review13",
-      "url": "https://zapovednysouvenir.ru/",
-      "result": "read"
-    },
-    {
-      "batch": "review13",
-      "url": "https://taplink.cc/vstrecha_market",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review13",
-      "url": "https://msk.quizwhois.ru/games/kinonovogodnyaya",
-      "result": "read"
-    },
-    {
-      "batch": "review13",
-      "url": "https://squiz.ru/game/msk-liga-novichkov-240-1-261214",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review14",
-      "url": "https://tryvibe.online/events/1020158",
-      "result": "read"
-    },
-    {
-      "batch": "review14",
-      "url": "https://afisha.yandex.ru/moscow/concert/argishti-2027",
-      "result": "read"
-    },
-    {
-      "batch": "review14",
-      "url": "https://fomenki.ru/performance/egypt_stamp/",
-      "result": "read"
-    },
-    {
-      "batch": "review14",
-      "url": "https://morepost.ru/moscow/event/20-00-klaus-v-kinobare-167738",
-      "result": "read"
-    },
-    {
-      "batch": "review15",
-      "url": "https://fanstationfest.ru/",
-      "result": "read"
-    },
-    {
-      "batch": "review15",
-      "url": "https://msk.quizwhois.ru/games/whois-muzbingo-novogodnyaya",
-      "result": "read"
-    },
-    {
-      "batch": "review15",
-      "url": "https://msk.quizwhois.ru/games/happy-new-her-2027-novogodnyaya-igra",
-      "result": "read"
-    },
-    {
-      "batch": "review15",
-      "url": "https://msk.quizwhois.ru/games/pohmelnaya",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review16",
-      "url": "https://spontanno.space/moscow/games/igroteka-lev-v-igre--ep65xky4",
-      "result": "read"
-    },
-    {
-      "batch": "review16",
-      "url": "https://music-museum.ru/events/exhibition/muzyikalnaya-evolyucziya-ot-kamnej-do-nejroseti.html",
-      "result": "read"
-    },
-    {
-      "batch": "review16",
-      "url": "https://findquiz.ru/event/quiz-who-is-msc/360368-18-igra-s-perchinkoy",
-      "result": "read"
-    },
-    {
-      "batch": "review16",
-      "url": "https://20071812.ticketscloud.org/",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review16",
-      "url": "https://msk.quizwhois.ru/games/happy-new-her-2027-novogodnyaya-igra",
-      "result": "read"
-    },
-    {
-      "batch": "review16",
-      "url": "https://msk.quizwhois.ru/games/whois-muzbingo-novogodnyaya",
-      "result": "read"
-    },
-    {
-      "batch": "review17",
-      "url": "https://grinch1912.ticketscloud.org/",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review17",
-      "url": "https://orlovmc.ticketscloud.org/",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review17",
-      "url": "https://grinch2612.ticketscloud.org/",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review17",
-      "url": "https://kinogrinch2812.ticketscloud.org/",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review18",
-      "url": "https://odindoma2912.ticketscloud.org/",
-      "result": "unavailable"
-    },
-    {
-      "batch": "review18",
-      "url": "https://odindoma23012.ticketscloud.org/",
-      "result": "unavailable"
-    },
-    {
-      "batch": "details1",
-      "url": "https://msk.quizwhois.ru/games",
-      "result": "read"
-    },
-    {
-      "batch": "details1",
-      "url": "https://artflection.ru/festival26-27-dec",
-      "result": "read"
-    },
-    {
-      "batch": "details1",
-      "url": "https://gamesday.ru/index.html",
-      "result": "read"
-    },
-    {
-      "batch": "details1",
-      "url": "https://localceramics.ru/",
-      "result": "read"
-    },
-    {
-      "batch": "details1",
-      "url": "https://vk.company.ru/ru/press/events/1550/",
-      "result": "read"
-    },
-    {
-      "batch": "details1",
-      "url": "https://kreml.ru/ru/exhibitions/iakov-brius-sotlandskii-genii-petrovskoi-epoxi",
-      "result": "read"
-    },
-    {
-      "batch": "details1",
-      "url": "https://pushkinmuseum.ru/vystavki/vystavka-ivan-bilibin-skazka-stsena-sudba-k-150-letiyu-khudozhnika/",
-      "result": "read"
-    },
-    {
-      "batch": "details1",
-      "url": "https://teatrpushkin.ru/spektakli/detail/sdelka/",
-      "result": "read"
-    },
-    {
-      "batch": "details1",
-      "url": "https://fomenki.ru/performance/egypt_stamp/",
-      "result": "read"
-    },
-    {
-      "batch": "details1",
-      "url": "https://music-museum.ru/events/exhibition/muzyikalnaya-evolyucziya-ot-kamnej-do-nejroseti.html",
-      "result": "read"
-    },
-    {
-      "batch": "details1",
-      "url": "https://iwenty.ru/moskva/event/zima-v-prostokvashino-vkdt3zwN",
-      "result": "read"
-    },
-    {
-      "batch": "details2",
-      "url": "https://artflection.ru/festival26-27-dec",
-      "result": "read"
-    },
-    {
-      "batch": "details2",
-      "url": "https://music-museum.ru/events/exhibition/muzyikalnaya-evolyucziya-ot-kamnej-do-nejroseti.html",
-      "result": "read"
-    },
-    {
-      "batch": "details2",
-      "url": "https://pushkinmuseum.ru/vystavki/vystavka-ivan-bilibin-skazka-stsena-sudba-k-150-letiyu-khudozhnika/",
-      "result": "read"
-    },
-    {
-      "batch": "details2",
-      "url": "https://www.pushkinmuseum.ru/vystavki/vystavka-tam-lebedi-zhivut-/",
-      "result": "read"
-    },
-    {
-      "batch": "details2",
-      "url": "https://teatrpushkin.ru/spektakli/detail/sdelka/",
-      "result": "read"
-    },
-    {
-      "batch": "details3",
-      "url": "https://morepost.ru/moscow/event/igra-cashflow-trenirovka-finansovogo-myshleniia-174500?s=174555",
-      "result": "read"
-    },
-    {
-      "batch": "details3",
-      "url": "https://www.ticketland.ru/journal/articles/reviews/novogodnie-yarmarki-moskvi/",
-      "result": "read"
-    },
-    {
-      "batch": "details3",
-      "url": "https://bablam.ru/sokolniki/pravoslavnyie-vyistavki-i-yarmarki-sokolniki/",
-      "result": "read"
-    },
-    {
-      "batch": "details3",
-      "url": "https://fanstationfest.ru/mini-fan",
-      "result": "read"
-    },
-    {
-      "batch": "details3",
-      "url": "https://msk.quizwhois.ru/games/pohmelnaya",
-      "result": "unavailable"
-    },
-    {
-      "batch": "details3",
-      "url": "https://localceramics.ru/",
-      "result": "read"
-    },
-    {
-      "batch": "details3",
-      "url": "https://widget.afisha.yandex.ru/w/events/869527?clientKey=9f4dc9e0-c9b5-4777-ad03-3185c3976bb3&regionId=213",
-      "result": "unavailable"
-    },
-    {
-      "batch": "details3",
-      "url": "https://iwenty.ru/moskva/event/zima-v-prostokvashino-vkdt3zwN",
-      "result": "read"
-    },
-    {
-      "batch": "details3",
-      "url": "https://tickets.artflectioncdn.online/e/26-27-dekabrya-masshtabnyy-glazastyy-festival-redkikh-veshchey",
-      "result": "unavailable"
-    },
-    {
-      "batch": "details3",
-      "url": "https://music-museum.tn-cloud.ru/event/28F60C35F7996295C30E2CD9E46D455B2B14A12C",
-      "result": "unavailable"
-    },
-    {
-      "batch": "details3",
-      "url": "https://pushkinmuseum.ru/posetitelyam/stoimost-biletov/",
-      "result": "read"
-    },
-    {
-      "batch": "details4",
-      "url": "https://msk.quizwhois.ru/games/happy-new-her-2027-novogodnyaya-igra",
-      "result": "read"
-    },
-    {
-      "batch": "details4",
-      "url": "https://msk.quizwhois.ru/games/kinonovogodnyaya",
-      "result": "read"
-    },
-    {
-      "batch": "details4",
-      "url": "https://pushkinmuseum.ru/posetitelyam/stoimost-biletov/",
-      "result": "read"
-    },
-    {
-      "batch": "details4",
-      "url": "https://kaverafisha.ru/moscow/events/kinovecher-odin-doma-322944",
-      "result": "read"
-    },
-    {
-      "batch": "details4",
-      "url": "https://kaverafisha.ru/moscow/events/grinch-pati-322942",
-      "result": "read"
-    },
-    {
-      "batch": "details4",
-      "url": "https://volly.ru/events/385822",
-      "result": "read"
-    },
-    {
-      "batch": "details4",
-      "url": "https://volly.ru/events/385821",
-      "result": "read"
-    },
-    {
-      "batch": "details4",
-      "url": "https://volly.ru/events/385825",
-      "result": "unavailable"
-    },
-    {
-      "batch": "details5",
-      "url": "https://operations.osmfoundation.org/policies/nominatim/",
-      "result": "read"
-    },
-    {
-      "batch": "details5",
-      "url": "https://kudago.com/msk/event/master-klass-yaponskij-madzhong-dlya-novichkov-i-prodvinutyih-po-sredam-xjrp73/",
-      "result": "read"
-    },
-    {
-      "batch": "details5",
-      "url": "https://tryvibe.online/events/1007588",
-      "result": "read"
-    },
-    {
-      "batch": "details5",
-      "url": "https://xn--e1aganlgfct3kc.xn--p1acf/events/security-ai-talks",
-      "result": "read"
-    },
-    {
-      "batch": "details5",
-      "url": "https://expoafisha.ru/events/unikalnaya-rossiya/",
-      "result": "read"
-    },
-    {
-      "batch": "details5",
-      "url": "https://www.nhp-dpi.ru/uchastnika-vystavki",
-      "result": "read"
-    },
-    {
-      "batch": "details6",
-      "url": "https://photon.komoot.io/",
-      "result": "read"
-    },
-    {
-      "batch": "details6",
-      "url": "https://photon.komoot.io/api/?q=Москва%20Михалковская%2015&limit=3",
-      "result": "unavailable"
-    },
-    {
-      "batch": "details6",
-      "url": "https://spontanno.space/moscow/lectures/knizhnyy-klub-13-v-poiskakh-priklyucheniy--7ftg4wbp",
-      "result": "unavailable"
-    },
-    {
-      "batch": "details6",
-      "url": "https://ladya-expo.ru/ladya-participants/zaezd",
-      "result": "read"
-    },
-    {
-      "batch": "details6",
-      "url": "https://kudago.com/msk/event/master-klass-yaponskij-madzhong-dlya-novichkov-i-prodvinutyih-po-sredam-xjrp73/",
-      "result": "read"
-    },
-    {
-      "batch": "details6",
-      "url": "https://pushkinmuseum.ru/posetitelyam/stoimost-biletov/",
-      "result": "read"
-    },
-    {
-      "batch": "details6",
-      "url": "https://morepost.ru/moscow/event/igra-cashflow-trenirovka-finansovogo-myshleniia-174500?s=174555",
-      "result": "read"
-    },
-    {
-      "batch": "details7",
-      "url": "https://photon.komoot.io/api/?q=Москва%20Комсомольская%20площадь%206&limit=3",
-      "result": "unavailable"
-    },
-    {
-      "batch": "details7",
-      "url": "https://votkuda.ru/event/knizhnyy-klub-13-v-poiskah-priklyucheniy-3578/",
-      "result": "read"
-    },
-    {
-      "batch": "details7",
-      "url": "https://www.tretyakovgallery.ru/tickets/exhibitions/",
-      "result": "read"
-    },
-    {
-      "batch": "details7",
-      "url": "https://morepost.ru/moscow/event/igra-cashflow-trenirovka-finansovogo-myshleniia-174500?s=174524",
-      "result": "read"
-    },
-    {
-      "batch": "details7",
-      "url": "https://morepost.ru/moscow/event/igra-cashflow-trenirovka-finansovogo-myshleniia-174500?s=174543",
-      "result": "unavailable"
-    },
-    {
-      "batch": "details7",
-      "url": "https://artphoenixgallery.timepad.ru/event/4339047/",
-      "result": "unavailable"
-    },
-    {
-      "batch": "details7",
-      "url": "https://qtickets.ru/event/268570",
-      "result": "unavailable"
-    },
-    {
-      "batch": "details7",
-      "url": "https://kaverafisha.ru/moscow/events/kinovecher-grinch-322943",
-      "result": "read"
-    },
-    {
-      "batch": "details7",
-      "url": "https://kaverafisha.ru/moscow/events/kinovecher-odin-doma-2-322945",
-      "result": "read"
-    },
-    {
-      "batch": "details8",
-      "url": "https://findquiz.ru/event/squiz/356329-tematicheskiy-1",
-      "result": "read"
-    },
-    {
-      "batch": "details8",
-      "url": "https://findquiz.ru/event/squiz/356279-russkie-hity-6-rok",
-      "result": "read"
-    },
-    {
-      "batch": "details8",
-      "url": "https://gid-kid.timepad.ru/event/4026777/",
-      "result": "unavailable"
-    },
-    {
-      "batch": "details8",
-      "url": "https://gid-kid.timepad.ru/event/4026778/",
-      "result": "unavailable"
-    },
-    {
-      "batch": "details8",
-      "url": "https://www.tretyakovgallery.ru/tickets/",
-      "result": "unavailable"
-    },
-    {
-      "batch": "details8",
-      "url": "https://www.tretyakovgallery.ru/tickets/",
-      "result": "unavailable"
-    },
-    {
-      "batch": "details8",
-      "url": "https://kaverafisha.ru/moscow/events/kinovecher-grinch-322943",
-      "result": "read"
-    },
-    {
-      "batch": "details8",
-      "url": "https://kaverafisha.ru/moscow/events/kinovecher-odin-doma-2-322945",
-      "result": "read"
-    },
-    {
-      "batch": "details8",
-      "url": "https://pushkinmuseum.ru/posetitelyam/stoimost-biletov/",
-      "result": "read"
-    },
-    {
-      "batch": "details8",
-      "url": "https://findquiz.ru/event/quiz-who-is-msc/360368-18-igra-s-perchinkoy",
-      "result": "read"
-    },
-    {
-      "batch": "details8",
-      "url": "https://msk.afishagoroda.ru/events/mertvye-dusi-6?at=1802012400000",
-      "result": "read"
-    },
-    {
-      "batch": "details8",
-      "url": "https://kudago.com/msk/event/master-klass-yaponskij-madzhong-dlya-novichkov-i-prodvinutyih-po-sredam-xjrp73/",
-      "result": "read"
-    },
-    {
-      "batch": "details9",
-      "url": "https://findquiz.ru/event/squiz/356279-russkie-hity-6-rok",
-      "result": "read"
-    },
-    {
-      "batch": "details9",
-      "url": "https://findquiz.ru/event/squiz/356329-tematicheskiy-1",
-      "result": "read"
-    },
-    {
-      "batch": "details9",
-      "url": "https://kudago.com/msk/event/master-klass-yaponskij-madzhong-dlya-novichkov-i-prodvinutyih-po-sredam-xjrp73/",
-      "result": "read"
-    },
-    {
-      "batch": "details9",
-      "url": "https://afisha.yandex.ru/moscow/concert/argishti-2027",
-      "result": "read"
-    },
-    {
-      "batch": "details9",
-      "url": "https://afisha.yandex.ru/moscow/concert/argishti-2027",
-      "result": "read"
-    },
-    {
-      "batch": "details10",
-      "url": "https://workevent.ru/event/rozhdestvenskiy-dar",
-      "result": "read"
-    },
-    {
-      "batch": "details10",
-      "url": "https://экспоника.рф/pravoslavnie",
-      "result": "read"
-    },
-    {
-      "batch": "details10",
-      "url": "https://tcket.ru/city/moscow/besplatno/event/zima-v-prostokvashino-2026-12-19",
-      "result": "read"
-    },
-    {
-      "batch": "details11",
-      "url": "https://bilet.mos.ru/event/754741257/",
+  "started_at": "2026-12-17T16:56:05.144928+00:00",
+  "cities": [
+    "Москва",
+    "Белград",
+    "Томск",
+    "Сортавала"
+  ],
+  "discovery_end_date": "2027-01-31",
+  "final_time_filter_at": "2026-12-17T17:08:16.254575+00:00",
+  "new_by_city": {
+    "Москва": 15,
+    "Белград": 8,
+    "Томск": 5,
+    "Сортавала": 5
+  },
+  "deferred_findings": [
+    {
+      "title": "Выставка «Златые лики»",
+      "url": "https://castle.moscow/event/vystavka-zlatye-liki-7-i-8-janvarja/",
+      "reason": "Текст 7–8 января, структурированное окончание 8 февраля. До уточнения не экспортируется."
+    }
+  ],
+  "source_access_notes": [
+    {
+      "url": "https://t.me/s/moscowtopafisha",
       "result": "unavailable"
     }
   ],
-  "discovery_queries": [
-    "Москва события декабрь 2026 январь 2027 выставки фестивали ярмарки 20 декабря",
-    "Москва 2026 декабрь 2027 январь концерт спектакль кинопоказ афиша",
-    "Москва настольные игры квиз митап 2026 2027 декабрь январь",
-    "site:msk.quizwhois.ru декабрь 2026 январь 2027"
-  ],
-  "coverage_gaps": "Поиск не исчерпывает интернет. Недоступные карточки, виджеты билетов, отсутствие точных часов и новые противоречия перечислены в журналах. Городские программы без отдельной площадки и непроверенные анонсы не добавлены.",
-  "geocoding": "Три сеанса используют сохранённую локацию Арт-Феникс; два новых запроса Photon недоступны, координаты не придуманы.",
   "outputs": {
-    "run_id": "2026-12-14-refresh",
-    "report_file": "events-import/2026-12-14-refresh.md",
+    "run_id": "2026-12-17-four-cities",
+    "report_file": "events-import/2026-12-17-four-cities.md",
     "exports": {
       "incremental": {
-        "file": "events-import/2026-12-14-refresh-incremental.json",
+        "file": "events-import/2026-12-17-four-cities-incremental.json",
         "validation": {
-          "total": 43,
-          "drafts": 2
+          "total": 36,
+          "drafts": 0
         },
-        "sha256": "143d94bbe01cf8cc0ea83b3c0dd0ccf1ee4c1b930d396a461918bdffe9920118"
+        "sha256": "9365e4ce95d5dc90e6a568e92dc1492c78832211aba7f4c0d163572c9d262056"
       },
       "full": {
-        "file": "events-import/2026-12-14-refresh-full.json",
+        "file": "events-import/2026-12-17-four-cities-full.json",
         "validation": {
-          "total": 83,
-          "drafts": 2
+          "total": 107,
+          "drafts": 0
         },
-        "sha256": "0b1935735325c5c48ba276ade4dbd775d4defc832853523e269bceca42d7c4a9"
+        "sha256": "86512327369ff15ba1c4d884cc1eee5ceb34ef1eda9c99c805dc651d4e43fafb"
       }
     },
     "changes": [
       {
-        "key": "legacy-export-113",
-        "change": "updated",
-        "changed_fields": [
-          "description",
-          "start_time",
-          "end_time",
-          "cost"
-        ]
-      },
-      {
-        "key": "legacy-export-105",
-        "change": "updated",
-        "changed_fields": [
-          "registration_url"
-        ]
-      },
-      {
-        "key": "legacy-export-107",
-        "change": "updated",
-        "changed_fields": [
-          "registration_url"
-        ]
-      },
-      {
-        "key": "legacy-export-110",
-        "change": "updated",
-        "changed_fields": [
-          "description",
-          "start_time",
-          "end_time"
-        ]
-      },
-      {
-        "key": "run-20261214-repeat-008",
-        "change": "updated",
-        "changed_fields": [
-          "registration_url"
-        ]
-      },
-      {
-        "key": "moscow-2026-062",
-        "change": "updated",
-        "changed_fields": [
-          "start_time",
-          "location_name"
-        ]
-      },
-      {
-        "key": "run-20261214-refresh-cashflow-2026-12-15",
+        "key": "run-20261217-bgf-2026-12-18",
         "change": "new",
         "changed_fields": [
           "title",
@@ -919,355 +76,742 @@
         ]
       },
       {
-        "key": "moscow-2026-074",
-        "change": "updated",
+        "key": "run-20261217-bgf-2026-12-24",
+        "change": "new",
         "changed_fields": [
+          "title",
           "description",
-          "start_time",
-          "end_time"
-        ]
-      },
-      {
-        "key": "legacy-export-94",
-        "change": "updated",
-        "changed_fields": [
-          "location_name"
-        ]
-      },
-      {
-        "key": "moscow-2026-001-2026-12-16",
-        "change": "updated",
-        "changed_fields": [
-          "start_time"
-        ]
-      },
-      {
-        "key": "run-20261214-cl-001",
-        "change": "updated",
-        "changed_fields": [
-          "end_time"
-        ]
-      },
-      {
-        "key": "legacy-export-112",
-        "change": "updated",
-        "changed_fields": [
-          "description",
+          "start_date",
+          "end_date",
           "start_time",
           "end_time",
-          "cost"
-        ]
-      },
-      {
-        "key": "moscow-2026-002",
-        "change": "updated",
-        "changed_fields": [
-          "end_time",
+          "timezone",
           "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-bgf-2026-12-25",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-sortavala-newyear-buffet",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-sortavala-newyear-leningrad",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-sortavala-bastion",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "legacy-export-104",
+        "change": "updated",
+        "changed_fields": [
+          "end_time",
           "registration_url"
         ]
       },
       {
-        "key": "legacy-export-91",
-        "change": "updated",
+        "key": "run-20261217-msk-imperial-tree-12",
+        "change": "new",
         "changed_fields": [
-          "end_time"
-        ]
-      },
-      {
-        "key": "legacy-export-111",
-        "change": "updated",
-        "changed_fields": [
+          "title",
           "description",
+          "start_date",
+          "end_date",
           "start_time",
           "end_time",
-          "cost"
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
         ]
       },
       {
-        "key": "run-20261214-repeat-001",
-        "change": "updated",
+        "key": "run-20261217-msk-imperial-tree-16",
+        "change": "new",
         "changed_fields": [
+          "title",
           "description",
-          "cost"
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-tomsk-2027-01-03",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-sortavala-lukinsky",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-tomsk-2027-01-04",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-msk-kremlin-cuisine",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-tomsk-2027-01-05",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-msk-krutitsy-tour-6-12",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-msk-krutitsy-tour-6-13",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-msk-krutitsy-tour-6-14",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-msk-krutitsy-tour-6-15",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-msk-krutitsy-tour-6-16",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-msk-krutitsy-tour-6-17",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-tomsk-2027-01-06",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-msk-krutitsy-tour-7-12",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-msk-krutitsy-tour-7-13",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-msk-krutitsy-tour-7-14",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-msk-krutitsy-tour-7-15",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-msk-krutitsy-tour-7-16",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-msk-krutitsy-tour-7-17",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-tomsk-2027-01-07",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-bgf-2027-01-15",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-belgrade-rock-voices",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-bgf-2027-01-22",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-agro-belgrade",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-sortavala-odnazhdy",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261217-bgf-2027-01-29",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
         ]
       },
       {
         "key": "run-20261214-refresh-prostokvashino",
-        "change": "new",
+        "change": "updated",
         "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
           "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "legacy-export-100",
-        "change": "updated",
-        "changed_fields": [
-          "end_time",
-          "registration_url"
-        ]
-      },
-      {
-        "key": "legacy-export-101",
-        "change": "updated",
-        "changed_fields": [
-          "end_time",
-          "registration_url"
-        ]
-      },
-      {
-        "key": "run-20261214-cl-003",
-        "change": "updated",
-        "changed_fields": [
-          "end_date",
-          "end_time"
-        ]
-      },
-      {
-        "key": "legacy-export-114",
-        "change": "updated",
-        "changed_fields": [
-          "description"
-        ]
-      },
-      {
-        "key": "run-20261214-refresh-cashflow-2026-12-22",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "moscow-2026-001-2026-12-23",
-        "change": "updated",
-        "changed_fields": [
-          "start_time"
-        ]
-      },
-      {
-        "key": "moscow-2026-063",
-        "change": "updated",
-        "changed_fields": [
-          "start_time",
-          "address"
-        ]
-      },
-      {
-        "key": "run-20261214-repeat-004",
-        "change": "updated",
-        "changed_fields": [
-          "cost"
+          "longitude"
         ]
       },
       {
         "key": "run-20261214-refresh-rozhdestvenskiy-dar",
-        "change": "new",
+        "change": "updated",
         "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
           "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "moscow-2026-036",
-        "change": "updated",
-        "changed_fields": [
-          "address"
-        ]
-      },
-      {
-        "key": "moscow-2026-064",
-        "change": "updated",
-        "changed_fields": [
-          "location_name"
-        ]
-      },
-      {
-        "key": "run-20261214-repeat-003",
-        "change": "updated",
-        "changed_fields": [
-          "cost"
-        ]
-      },
-      {
-        "key": "run-20261214-cl-006",
-        "change": "updated",
-        "changed_fields": [
-          "end_time"
-        ]
-      },
-      {
-        "key": "run-20261214-refresh-cashflow-2026-12-29",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261214-cl-007",
-        "change": "updated",
-        "changed_fields": [
-          "end_time"
-        ]
-      },
-      {
-        "key": "run-20261214-cl-008",
-        "change": "updated",
-        "changed_fields": [
-          "end_time"
-        ]
-      },
-      {
-        "key": "run-20261214-repeat-005",
-        "change": "updated",
-        "changed_fields": [
-          "address"
-        ]
-      },
-      {
-        "key": "run-20261214-007",
-        "change": "updated",
-        "changed_fields": [
-          "end_time"
-        ]
-      },
-      {
-        "key": "run-20261214-008",
-        "change": "updated",
-        "changed_fields": [
-          "end_time"
-        ]
-      },
-      {
-        "key": "moscow-2026-003",
-        "change": "updated",
-        "changed_fields": [
-          "end_time",
-          "location_name",
-          "registration_url"
-        ]
-      },
-      {
-        "key": "legacy-export-119",
-        "change": "updated",
-        "changed_fields": [
-          "end_time"
-        ]
-      },
-      {
-        "key": "legacy-export-82",
-        "change": "updated",
-        "changed_fields": [
-          "registration_url"
-        ]
-      },
-      {
-        "key": "legacy-export-84",
-        "change": "updated",
-        "changed_fields": [
-          "description",
-          "start_time",
-          "end_time"
-        ]
-      },
-      {
-        "key": "legacy-export-117",
-        "change": "updated",
-        "changed_fields": [
-          "end_time",
-          "registration_url"
-        ]
-      },
-      {
-        "key": "legacy-export-125",
-        "change": "updated",
-        "changed_fields": [
-          "end_time"
-        ]
-      },
-      {
-        "key": "legacy-export-83",
-        "change": "updated",
-        "changed_fields": [
-          "end_time"
+          "longitude"
         ]
       }
     ],
     "rechecked": [
-      "moscow-2026-001-2026-12-16",
       "moscow-2026-001-2026-12-23",
       "moscow-2026-001-2026-12-30",
-      "moscow-2026-002",
-      "moscow-2026-003",
-      "moscow-2026-035",
       "moscow-2026-036",
       "moscow-2026-049",
-      "moscow-2026-062",
-      "moscow-2026-063",
-      "moscow-2026-064",
       "moscow-2026-074",
       "moscow-2026-076",
       "moscow-2026-077",
-      "legacy-export-82",
-      "legacy-export-83",
       "legacy-export-84",
       "legacy-export-86",
       "legacy-export-87",
@@ -1275,11 +819,7 @@
       "legacy-export-89",
       "legacy-export-90",
       "legacy-export-91",
-      "legacy-export-93",
-      "legacy-export-94",
       "legacy-export-99",
-      "legacy-export-100",
-      "legacy-export-101",
       "legacy-export-102",
       "legacy-export-103",
       "legacy-export-104",
@@ -1288,14 +828,9 @@
       "legacy-export-107",
       "legacy-export-108",
       "legacy-export-109",
-      "legacy-export-110",
-      "legacy-export-111",
-      "legacy-export-112",
-      "legacy-export-113",
       "legacy-export-114",
       "legacy-export-115",
       "legacy-export-116",
-      "legacy-export-117",
       "legacy-export-118",
       "legacy-export-119",
       "legacy-export-120",
@@ -1303,98 +838,323 @@
       "legacy-export-122",
       "legacy-export-123",
       "legacy-export-124",
-      "legacy-export-125",
       "run-20261214-001",
       "run-20261214-002",
       "run-20261214-004",
-      "run-20261214-005",
       "run-20261214-006",
       "run-20261214-007",
       "run-20261214-008",
       "run-20261214-010",
-      "run-20261214-repeat-001",
       "run-20261214-repeat-003",
       "run-20261214-repeat-004",
       "run-20261214-repeat-005",
       "run-20261214-repeat-007",
       "run-20261214-repeat-008",
-      "run-20261214-cl-001",
       "run-20261214-cl-002",
       "run-20261214-cl-003",
       "run-20261214-cl-004",
       "run-20261214-cl-005",
       "run-20261214-cl-006",
       "run-20261214-cl-007",
-      "run-20261214-cl-008"
+      "run-20261214-cl-008",
+      "run-20261214-refresh-cashflow-2026-12-22",
+      "run-20261214-refresh-cashflow-2026-12-29",
+      "run-20261214-refresh-prostokvashino",
+      "run-20261214-refresh-rozhdestvenskiy-dar"
     ]
   },
   "candidates": [
     {
-      "key": "run-20261214-refresh-cashflow-2026-12-15",
-      "title": "Игра Cashflow: тренировка финансового мышления",
-      "date": "2026-12-15",
-      "category_name": "Игра",
-      "sources": [
-        "https://morepost.ru/moscow/event/igra-cashflow-trenirovka-finansovogo-myshleniia-174500?s=174524",
-        "https://morepost.ru/moscow/event/igra-cashflow-trenirovka-finansovogo-myshleniia-174500?s=174555"
-      ]
+      "key": "run-20261217-msk-kremlin-cuisine",
+      "city": "Москва",
+      "title": "Легенды кремлёвской кухни",
+      "url": "https://castle.moscow/event/gastronomicheskaja-jekskursija-legendy-kremljovskoj-kuhni-5-janvarja-v-18-00/"
     },
     {
-      "key": "run-20261214-refresh-cashflow-2026-12-22",
-      "title": "Игра Cashflow: тренировка финансового мышления",
-      "date": "2026-12-22",
-      "category_name": "Игра",
-      "sources": [
-        "https://morepost.ru/moscow/event/igra-cashflow-trenirovka-finansovogo-myshleniia-174500?s=174555",
-        "https://morepost.ru/moscow/event/igra-cashflow-trenirovka-finansovogo-myshleniia-174500?s=174555"
-      ]
+      "key": "run-20261217-msk-imperial-tree-12",
+      "city": "Москва",
+      "title": "Ёлка «Путешествие в Российскую Империю»",
+      "url": "https://castle.moscow/event/rozhdestvenskaja-jolka-puteshestvie-v-rossijskuju-imperiju-3-janvarja/"
     },
     {
-      "key": "run-20261214-refresh-cashflow-2026-12-29",
-      "title": "Игра Cashflow: тренировка финансового мышления",
-      "date": "2026-12-29",
-      "category_name": "Игра",
-      "sources": [
-        "https://morepost.ru/moscow/event/igra-cashflow-trenirovka-finansovogo-myshleniia-174500?s=174555",
-        "https://morepost.ru/moscow/event/igra-cashflow-trenirovka-finansovogo-myshleniia-174500?s=174555"
-      ]
+      "key": "run-20261217-msk-imperial-tree-16",
+      "city": "Москва",
+      "title": "Ёлка «Путешествие в Российскую Империю»",
+      "url": "https://castle.moscow/event/rozhdestvenskaja-jolka-puteshestvie-v-rossijskuju-imperiju-3-janvarja/"
     },
     {
-      "key": "run-20261214-refresh-prostokvashino",
-      "title": "Зима в Простоквашино",
-      "date": "2026-12-19",
-      "category_name": "Квиз",
-      "sources": [
-        "https://iwenty.ru/moskva/event/zima-v-prostokvashino-vkdt3zwN",
-        "https://tcket.ru/city/moscow/besplatno/event/zima-v-prostokvashino-2026-12-19"
-      ]
+      "key": "run-20261217-msk-krutitsy-tour-6-12",
+      "city": "Москва",
+      "title": "Рождественская обзорная экскурсия по Крутицкому подворью",
+      "url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
     },
     {
-      "key": "run-20261214-refresh-rozhdestvenskiy-dar",
-      "title": "Рождественский дар",
-      "date": "2026-12-24",
-      "category_name": "Ярмарка",
-      "sources": [
-        "https://экспоника.рф/pravoslavnie",
-        "https://www.ticketland.ru/journal/articles/reviews/novogodnie-yarmarki-moskvi/",
-        "https://bablam.ru/sokolniki/pravoslavnyie-vyistavki-i-yarmarki-sokolniki/",
-        "https://workevent.ru/event/rozhdestvenskiy-dar"
-      ]
+      "key": "run-20261217-msk-krutitsy-tour-6-13",
+      "city": "Москва",
+      "title": "Рождественская обзорная экскурсия по Крутицкому подворью",
+      "url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
+    },
+    {
+      "key": "run-20261217-msk-krutitsy-tour-6-14",
+      "city": "Москва",
+      "title": "Рождественская обзорная экскурсия по Крутицкому подворью",
+      "url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
+    },
+    {
+      "key": "run-20261217-msk-krutitsy-tour-6-15",
+      "city": "Москва",
+      "title": "Рождественская обзорная экскурсия по Крутицкому подворью",
+      "url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
+    },
+    {
+      "key": "run-20261217-msk-krutitsy-tour-6-16",
+      "city": "Москва",
+      "title": "Рождественская обзорная экскурсия по Крутицкому подворью",
+      "url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
+    },
+    {
+      "key": "run-20261217-msk-krutitsy-tour-6-17",
+      "city": "Москва",
+      "title": "Рождественская обзорная экскурсия по Крутицкому подворью",
+      "url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
+    },
+    {
+      "key": "run-20261217-msk-krutitsy-tour-7-12",
+      "city": "Москва",
+      "title": "Рождественская обзорная экскурсия по Крутицкому подворью",
+      "url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
+    },
+    {
+      "key": "run-20261217-msk-krutitsy-tour-7-13",
+      "city": "Москва",
+      "title": "Рождественская обзорная экскурсия по Крутицкому подворью",
+      "url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
+    },
+    {
+      "key": "run-20261217-msk-krutitsy-tour-7-14",
+      "city": "Москва",
+      "title": "Рождественская обзорная экскурсия по Крутицкому подворью",
+      "url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
+    },
+    {
+      "key": "run-20261217-msk-krutitsy-tour-7-15",
+      "city": "Москва",
+      "title": "Рождественская обзорная экскурсия по Крутицкому подворью",
+      "url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
+    },
+    {
+      "key": "run-20261217-msk-krutitsy-tour-7-16",
+      "city": "Москва",
+      "title": "Рождественская обзорная экскурсия по Крутицкому подворью",
+      "url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
+    },
+    {
+      "key": "run-20261217-msk-krutitsy-tour-7-17",
+      "city": "Москва",
+      "title": "Рождественская обзорная экскурсия по Крутицкому подворью",
+      "url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
+    },
+    {
+      "key": "run-20261217-bgf-2026-12-18",
+      "city": "Белград",
+      "title": "Гранди и Канг",
+      "url": "https://www.bgf.rs/repertoar_cp/grandi-i-kang/"
+    },
+    {
+      "key": "run-20261217-bgf-2026-12-24",
+      "city": "Белград",
+      "title": "Новогодний концерт Белградской филармонии",
+      "url": "https://www.bgf.rs/repertoar_cp/novogodisnji-koncert-beogradske-filharmonije/"
+    },
+    {
+      "key": "run-20261217-bgf-2026-12-25",
+      "city": "Белград",
+      "title": "Новогодний концерт Белградской филармонии",
+      "url": "https://www.bgf.rs/repertoar_cp/novogodishni-kontsert-beogradske-filharmonije/"
+    },
+    {
+      "key": "run-20261217-bgf-2027-01-15",
+      "city": "Белград",
+      "title": "Скальоне и Князев",
+      "url": "https://www.bgf.rs/repertoar_cp/skalone-i-knazev/"
+    },
+    {
+      "key": "run-20261217-bgf-2027-01-22",
+      "city": "Белград",
+      "title": "Смбатян и Сидорова",
+      "url": "https://www.bgf.rs/repertoar_cp/smbatjan-i-sidorova/"
+    },
+    {
+      "key": "run-20261217-bgf-2027-01-29",
+      "city": "Белград",
+      "title": "Хасан и Дебарг",
+      "url": "https://www.bgf.rs/repertoar_cp/kerem-hasan-i-luka-debarg/"
+    },
+    {
+      "key": "run-20261217-belgrade-rock-voices",
+      "city": "Белград",
+      "title": "Legendary Rock Voices",
+      "url": "https://legendaryrockvoices.com/serbia/"
+    },
+    {
+      "key": "run-20261217-agro-belgrade",
+      "city": "Белград",
+      "title": "Agro Belgrade 2027",
+      "url": "https://agrobelgrade.com/posetite-sajam/"
+    },
+    {
+      "key": "run-20261217-tomsk-2027-01-03",
+      "city": "Томск",
+      "title": "Чайковский на органе",
+      "url": "https://tomskfil.ru/afisha/chajkovskij-na-organe-2027/"
+    },
+    {
+      "key": "run-20261217-tomsk-2027-01-04",
+      "city": "Томск",
+      "title": "Новогоднее Ба-РОК-Ко",
+      "url": "https://tomskfil.ru/afisha/novogodnee-ba-rok-ko/"
+    },
+    {
+      "key": "run-20261217-tomsk-2027-01-05",
+      "city": "Томск",
+      "title": "Белорусские легенды: новогодний концерт",
+      "url": "https://tomskfil.ru/afisha/%C2%ABbelorusskie-legendy%C2%BB-v-novogodnem-konczerte/"
+    },
+    {
+      "key": "run-20261217-tomsk-2027-01-06",
+      "city": "Томск",
+      "title": "Рождественский вертеп на песке",
+      "url": "https://tomskfil.ru/afisha/rozhdestvenskij-vertep-na-peske-2027/"
+    },
+    {
+      "key": "run-20261217-tomsk-2027-01-07",
+      "city": "Томск",
+      "title": "Рождественский концерт",
+      "url": "https://tomskfil.ru/afisha/rozhdestvenskij-konczert-2027/"
+    },
+    {
+      "key": "run-20261217-sortavala-newyear-buffet",
+      "city": "Сортавала",
+      "title": "Новый год 2027 в кафе «Буфетъ»",
+      "url": "https://hotelmayak.com/new-year"
+    },
+    {
+      "key": "run-20261217-sortavala-newyear-leningrad",
+      "city": "Сортавала",
+      "title": "Новый год 2027 в ресторане «Ленинград»",
+      "url": "https://hotelmayak.com/new-year"
+    },
+    {
+      "key": "run-20261217-sortavala-bastion",
+      "city": "Сортавала",
+      "title": "Новогодние празднества в парке «Бастiонъ»",
+      "url": "https://bastionpark.ru/"
+    },
+    {
+      "key": "run-20261217-sortavala-lukinsky",
+      "city": "Сортавала",
+      "title": "Николай Лукинский",
+      "url": "https://www.orbilet.ru/city/sortavala"
+    },
+    {
+      "key": "run-20261217-sortavala-odnazhdy",
+      "city": "Сортавала",
+      "title": "Однажды вечером",
+      "url": "https://www.orbilet.ru/city/sortavala"
     }
   ],
   "finalized": true,
-  "verification": {
-    "tests_passed": 23,
-    "registry_total": 154,
-    "full": 83,
-    "incremental": 43,
-    "new": 5,
-    "updated": 38,
-    "unchanged": 40,
-    "drafts": 2,
-    "locations_before": 86,
-    "locations_after": 88,
-    "temp_removed": true,
-    "idempotent_comparison_empty": true
-  }
+  "sources_added": [
+    "belgrade-philharmonic",
+    "agro-belgrade",
+    "belgrade-fair",
+    "legendary-rock-voices",
+    "mticket-serbia",
+    "kolarac",
+    "tomsk-philharmonic",
+    "sortavala-mayak",
+    "sortavala-ladoga",
+    "sortavala-bastion",
+    "orbilet-sortavala",
+    "organ-sortavala"
+  ],
+  "discovery_query_labels": [
+    "Москва события декабрь 2026 январь 2027 выставки квизы концерты митапы",
+    "Belgrade events December 2026 January 2027 exhibitions concerts festivals",
+    "Томск события декабрь 2026 январь 2027 выставки спектакли концерты квизы",
+    "Сортавала события декабрь 2026 январь 2027 афиша"
+  ],
+  "coverage_note": "Групповые формулировки в discovery_query_labels обозначают направления охвата; точные выполненные запросы по каждой включённой карточке сохранены в events.json/research.",
+  "manual_corrections": [
+    {
+      "correction_id": "2026-12-17-sortavala-center-user-coordinates",
+      "checked_at": "2026-12-17T17:20:11.806888+00:00",
+      "event_keys": [
+        "run-20261217-sortavala-lukinsky",
+        "run-20261217-sortavala-odnazhdy"
+      ],
+      "source": "user",
+      "fields": [
+        "address",
+        "latitude",
+        "longitude"
+      ],
+      "database": "not_accessed_after_user_cancelled_database_work"
+    },
+    {
+      "correction_id": "2026-12-17-remaining-29-coordinates",
+      "checked_at": "2026-12-17T17:25:06.145119+00:00",
+      "event_keys": [
+        "run-20261217-agro-belgrade",
+        "run-20261217-belgrade-rock-voices",
+        "run-20261217-bgf-2026-12-18",
+        "run-20261217-bgf-2026-12-24",
+        "run-20261217-bgf-2026-12-25",
+        "run-20261217-bgf-2027-01-15",
+        "run-20261217-bgf-2027-01-22",
+        "run-20261217-bgf-2027-01-29",
+        "run-20261217-msk-imperial-tree-12",
+        "run-20261217-msk-imperial-tree-16",
+        "run-20261217-msk-kremlin-cuisine",
+        "run-20261217-msk-krutitsy-tour-6-12",
+        "run-20261217-msk-krutitsy-tour-6-13",
+        "run-20261217-msk-krutitsy-tour-6-14",
+        "run-20261217-msk-krutitsy-tour-6-15",
+        "run-20261217-msk-krutitsy-tour-6-16",
+        "run-20261217-msk-krutitsy-tour-6-17",
+        "run-20261217-msk-krutitsy-tour-7-12",
+        "run-20261217-msk-krutitsy-tour-7-13",
+        "run-20261217-msk-krutitsy-tour-7-14",
+        "run-20261217-msk-krutitsy-tour-7-15",
+        "run-20261217-msk-krutitsy-tour-7-16",
+        "run-20261217-msk-krutitsy-tour-7-17",
+        "run-20261217-sortavala-bastion",
+        "run-20261217-tomsk-2027-01-03",
+        "run-20261217-tomsk-2027-01-04",
+        "run-20261217-tomsk-2027-01-05",
+        "run-20261217-tomsk-2027-01-06",
+        "run-20261217-tomsk-2027-01-07"
+      ],
+      "fields": [
+        "latitude",
+        "longitude"
+      ],
+      "venues": 9,
+      "database": "not_accessed"
+    },
+    {
+      "correction_id": "2026-12-17-two-earlier-venues-user-coordinates",
+      "checked_at": "2026-12-17T17:28:23.630855+00:00",
+      "event_keys": [
+        "run-20261214-refresh-prostokvashino",
+        "run-20261214-refresh-rozhdestvenskiy-dar"
+      ],
+      "source": "user",
+      "fields": [
+        "latitude",
+        "longitude"
+      ],
+      "database": "not_accessed"
+    }
+  ]
 }

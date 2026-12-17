@@ -1,15 +1,29 @@
 import { setupFavorites } from './favorites';
 import { createCategoryMarker } from './category-markers';
+import { categoryAppearance, createCategoryMarker } from './category-markers';
 import { Map, Marker, Popup, NavigationControl, setWorkerUrl } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
 import { dateBounds, dateInputValue } from './dates';
 import { formatEventDates, formatEventTime } from './event-dates';
-import { loadEvents, type Event } from './events';
+import { loadCategories, loadEvents, type Category, type Event } from './events';
+import { popupFitBounds, popupPanOffset } from './popup-fit';
+import { setupProfile } from './profile';
+import { initialLocationView } from './initial-view';
 
 setWorkerUrl(workerUrl);
 const status = document.querySelector<HTMLParagraphElement>('#status')!;
+const resultCount = document.querySelector<HTMLParagraphElement>('#result-count')!;
+const toolbar = document.querySelector<HTMLElement>('.map-toolbar')!;
+const datesToggle = document.querySelector<HTMLButtonElement>('#dates-toggle')!;
+const categoriesToggle = document.querySelector<HTMLButtonElement>('#categories-toggle')!;
+const datesPanel = document.querySelector<HTMLElement>('#dates-panel')!;
+const categoriesPanel = document.querySelector<HTMLElement>('#categories-panel')!;
+const categoryList = document.querySelector<HTMLElement>('#categories-list')!;
+const categoriesStatus = document.querySelector<HTMLParagraphElement>('#categories-status')!;
+const allCategoriesRow = document.querySelector<HTMLLabelElement>('#all-categories-row')!;
+const allCategories = document.querySelector<HTMLInputElement>('#all-categories')!;
 const start = document.querySelector<HTMLInputElement>('#start')!;
 const end = document.querySelector<HTMLInputElement>('#end')!;
 const today = new Date();
@@ -19,13 +33,47 @@ weekEnd.setDate(weekEnd.getDate() + 6);
 start.value = dateInputValue(today);
 end.value = dateInputValue(weekEnd);
 
+function setStatus(message: string, hasResults = false) {
+  status.textContent = message;
+  status.classList.toggle('has-results', hasResults);
+}
+
 const map = new Map({
   container: 'map', style: 'https://tiles.openfreemap.org/styles/liberty',
   center: [37.6173, 55.7558], zoom: 11,
 });
 map.addControl(new NavigationControl({ showCompass: false }), 'bottom-right');
+
+function locateOnOpen() {
+  if (!navigator.geolocation) return;
+  const container = map.getContainer();
+  // Don't unexpectedly reset the camera if permission/location arrives after
+  // the user has already started interacting with the map.
+  const inputEvents = ['pointerdown', 'wheel', 'keydown'];
+  let cancelled = false;
+  function cleanup() {
+    inputEvents.forEach(type => container.removeEventListener(type, cancel, true));
+  }
+  function cancel() {
+    cancelled = true;
+    cleanup();
+  }
+  inputEvents.forEach(type => container.addEventListener(type, cancel, { capture: true, passive: true }));
+  try {
+    navigator.geolocation.getCurrentPosition(({ coords }) => {
+      cleanup();
+      if (cancelled) return;
+      const view = initialLocationView(coords.longitude, coords.latitude, container.clientWidth, container.clientHeight);
+      map.jumpTo(view);
+    }, cleanup, { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 });
+  } catch {
+    // Geolocation may also be blocked by the browser or embedding policy.
+    cleanup();
+  }
+}
+
 map.on('error', () => {
-  status.textContent = 'Не удалось загрузить часть карты. Проверьте интернет; события и карта загружаются отдельно.';
+  setStatus('Не удалось загрузить часть карты. Проверьте интернет; события и карта загружаются отдельно.');
 });
 
 const favorites = setupFavorites();
@@ -35,24 +83,148 @@ let request: AbortController | undefined;
 let version = 0;
 let activePopup: Popup | undefined;
 
+let popupFitVersion = 0;
+
 function keepPopupInView() {
   const popup = activePopup;
   if (!popup?.isOpen()) return;
-  // Measure after MapLibre positions the popup and applies its anchor transform.
-  requestAnimationFrame(() => {
-    if (popup !== activePopup || !popup.isOpen()) return;
-    const card = popup.getElement().getBoundingClientRect();
-    const canvas = map.getContainer().getBoundingClientRect();
-    const left = Math.max(0, canvas.left) + 12;
-    const right = Math.min(window.innerWidth, canvas.right) - 12;
-    const offset = card.left < left ? card.left - left : card.right > right ? card.right - right : 0;
-    if (Math.abs(offset) > 1) {
-      map.panBy([offset, 0], { duration: 220 });
-    }
+  const version = ++popupFitVersion;
+  // MapLibre chooses the anchor automatically. Pass it the same usable area
+  // as our final position check (including space taken by the toolbar).
+  const canvas = map.getContainer().getBoundingClientRect();
+  const bounds = popupFitBounds(canvas, { width: window.innerWidth, height: window.innerHeight }, toolbar.getBoundingClientRect().bottom);
+  popup.setPadding({
+    top: bounds.top - canvas.top,
+    right: canvas.right - bounds.right,
+    bottom: canvas.bottom - bounds.bottom,
+    left: bounds.left - canvas.left,
   });
+
+  function fit(attempt = 0) {
+    requestAnimationFrame(() => {
+      if (popup !== activePopup || !popup?.isOpen() || version !== popupFitVersion) return;
+      const offset = popupPanOffset(popup.getElement().getBoundingClientRect(), bounds);
+      if (Math.max(...offset.map(Math.abs)) <= 1) return;
+      // The automatic anchor can change while the camera moves. Check once
+      // the movement is complete, allowing a few small follow-up corrections.
+      if (attempt < 3) map.once('moveend', () => fit(attempt + 1));
+      map.panBy(offset, { duration: attempt === 0 ? 220 : 0 });
+    });
+  }
+
+  fit();
 }
 
 map.on('resize', keepPopupInView);
+
+const profilePanel = document.querySelector<HTMLElement>('#profile-panel')!;
+const panels = [
+  { button: document.querySelector<HTMLButtonElement>('#profile-toggle')!, panel: profilePanel },
+  { button: datesToggle, panel: datesPanel },
+  { button: categoriesToggle, panel: categoriesPanel },
+];
+let openPanel: HTMLElement | undefined;
+
+function setOpenPanel(next?: HTMLElement) {
+  if (openPanel === profilePanel && next !== profilePanel) resetProfile();
+  openPanel = next;
+  for (const { button, panel } of panels) {
+    panel.hidden = panel !== next;
+    button.setAttribute('aria-expanded', String(panel === next));
+  }
+  if (next) {
+    activePopup?.remove();
+    next.focus({ preventScroll: true });
+  }
+}
+
+const resetProfile = setupProfile(() => {
+  if (openPanel === profilePanel) {
+    setOpenPanel();
+    document.querySelector<HTMLButtonElement>('#profile-toggle')!.focus();
+  }
+});
+
+for (const { button, panel } of panels) {
+  button.addEventListener('click', () => {
+    const next = openPanel === panel ? undefined : panel;
+    setOpenPanel(next);
+    if (!next) button.focus();
+    if (next === categoriesPanel) void refreshCategories();
+  });
+}
+
+document.addEventListener('pointerdown', event => {
+  if (!openPanel || !(event.target instanceof Node)) return;
+  if (!openPanel.contains(event.target) && !toolbar.contains(event.target)) setOpenPanel();
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !openPanel) return;
+  const toggle = panels.find(({ panel }) => panel === openPanel)?.button;
+  setOpenPanel();
+  toggle?.focus();
+});
+
+let categories: Category[] = [];
+let categoriesLoading = false;
+let categoriesLoaded = false;
+const excludedCategories = new Set<string>();
+let loadedEvents: Event[] | undefined;
+
+function syncCategoryControls() {
+  const selected = categories.filter(category => !excludedCategories.has(category.id)).length;
+  allCategories.checked = selected === categories.length;
+  allCategories.indeterminate = selected > 0 && selected < categories.length;
+  categoryList.querySelectorAll<HTMLInputElement>('input').forEach(input => {
+    input.checked = !excludedCategories.has(input.value);
+  });
+  categoriesToggle.classList.toggle('is-filtered', selected < categories.length);
+}
+
+async function refreshCategories() {
+  if (categoriesLoading || categoriesLoaded) return;
+  categoriesLoading = true;
+  categoriesStatus.textContent = 'Загружаем категории…';
+  try {
+    categories = await loadCategories();
+    categoriesLoaded = true;
+    categoriesStatus.textContent = categories.length ? '' : 'Категорий пока нет.';
+    allCategoriesRow.hidden = categories.length === 0;
+    for (const category of categories) {
+      const row = document.createElement('label');
+      row.className = 'category-option';
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.value = category.id;
+      const { color, icon } = categoryAppearance(category.name);
+      const symbol = document.createElement('span');
+      symbol.style.color = color;
+      symbol.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icon}</svg>`;
+      row.append(input, symbol, category.name);
+      input.addEventListener('change', () => {
+        if (input.checked) excludedCategories.delete(category.id);
+        else excludedCategories.add(category.id);
+        syncCategoryControls();
+        renderMarkers();
+      });
+      categoryList.append(row);
+    }
+    syncCategoryControls();
+  } catch (error) {
+    categoriesStatus.textContent = (error as Error).message;
+  } finally {
+    categoriesLoading = false;
+  }
+}
+
+allCategories.addEventListener('change', () => {
+  excludedCategories.clear();
+  if (!allCategories.checked) {
+    categories.forEach(category => excludedCategories.add(category.id));
+  }
+  syncCategoryControls();
+  renderMarkers();
+});
 
 const details = document.createElement('dialog');
 details.className = 'event-details';
@@ -145,18 +317,52 @@ function popupContent(event: Event) {
   return root;
 }
 
-async function refresh() {
-  const current = ++version;
-  request?.abort();
+function clearMarkers() {
   activePopup?.remove();
   details.close();
   markers.forEach(marker => marker.remove());
   markers = [];
+}
+
+function renderMarkers() {
+  if (!loadedEvents) return;
+  clearMarkers();
+  const events = loadedEvents.filter(event => !excludedCategories.has(event.category_id));
+  markers = events.map(event => {
+    const popup = new Popup({ offset: { center: [0, -28], bottom: [0, -56], 'bottom-left': [0, -52], 'bottom-right': [0, -52], top: [0, 4], 'top-left': [0, 4], 'top-right': [0, 4], left: [23, -28], right: [-23, -28] }, maxWidth: 'min(300px, calc(100vw - 32px))' })
+      .setDOMContent(popupContent(event));
+    popup.on('open', () => {
+      setOpenPanel();
+      activePopup = popup;
+      keepPopupInView();
+    });
+    popup.on('close', () => {
+      if (activePopup === popup) activePopup = undefined;
+    });
+    const marker = new Marker({ element: createCategoryMarker(event.title, event.category?.name), anchor: 'bottom' })
+      .setLngLat([event.longitude, event.latitude])
+      .setPopup(popup)
+      .addTo(map);
+    return marker;
+  });
+  const message = events.length
+    ? `Событий: ${events.length}.`
+    : loadedEvents.length ? 'Нет событий выбранных категорий.' : 'В этом интервале событий нет.';
+  resultCount.textContent = message;
+  setStatus(message, events.length > 0);
+}
+
+async function refresh() {
+  const current = ++version;
+  request?.abort();
+  loadedEvents = undefined;
+  clearMarkers();
+  resultCount.textContent = '';
   let bounds;
   try { bounds = dateBounds(start.value, end.value); }
-  catch (error) { status.textContent = (error as Error).message; return; }
+  catch (error) { setStatus((error as Error).message); return; }
   request = new AbortController();
-  status.textContent = 'Загружаем события…';
+  setStatus('Загружаем события…');
   try {
     const events = await loadEvents(bounds.from, bounds.until, request.signal);
     if (current !== version) return;
@@ -177,11 +383,15 @@ async function refresh() {
       return marker;
     });
     status.textContent = events.length ? `Событий: ${events.length}. Нажмите на метку, чтобы узнать больше.` : 'В этом интервале событий нет.';
+    loadedEvents = events;
+    renderMarkers();
   } catch (error) {
-    if (current === version) status.textContent = (error as Error).message;
+    if (current === version) setStatus((error as Error).message);
   }
 }
 
 start.addEventListener('change', refresh);
 end.addEventListener('change', refresh);
 map.on('load', refresh);
+void refreshCategories();
+locateOnOpen();
