@@ -79,3 +79,22 @@ button:focus-visible { outline: 2px solid #247c83; outline-offset: 3px; }
 .event-marker:hover > svg, .event-marker:focus-visible > svg { transform: scale(1.1); filter: drop-shadow(0 3px 5px #172b3a60); }
 .event-marker:focus-visible { outline: 2px solid #172b3a; outline-offset: 4px; border-radius: 22px 22px 8px 8px; }
 @media (prefers-reduced-motion: reduce) { .event-marker > svg { transition: none; } }
+
+#profile-panel { width: min(340px, calc(100% - 24px)); }
+#profile-panel:has(#logout:not([hidden])) { width: fit-content; min-width: 144px; padding: 6px; }
+#profile-panel nav, .username-input { display: flex; align-items: center; gap: 8px; }
+#profile-panel button {
+  flex: 1; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 8px;
+  background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+#profile-panel button[aria-pressed="true"] { background: #e2f1f0; color: #176b73; font-weight: 600; }
+#profile-panel button:disabled { opacity: .6; cursor: wait; }
+#profile-panel #login { background: #176b73; color: white; width: 100%; }
+#logout { width: 100%; text-align: left; }
+#logout:hover { background: #eef4f4; }
+#auth-form { display: grid; gap: 14px; margin-top: 16px; }
+#auth-form label:not([hidden]) { display: grid; gap: 6px; font-size: 14px; }
+#auth-form input { width: 100%; min-width: 0; padding: 8px; font-size: 16px; min-height: 44px; border: 1px solid #c6d2d8; border-radius: 8px; }
+#auth-form small { color: #50636e; }
+#auth-message, #profile-status { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+#auth-message:empty, #profile-status:empty { display: none; }

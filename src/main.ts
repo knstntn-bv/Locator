@@ -7,6 +7,7 @@ import { dateBounds, dateInputValue } from './dates';
 import { formatEventDates, formatEventTime } from './event-dates';
 import { loadCategories, loadEvents, type Category, type Event } from './events';
 import { popupFitBounds, popupPanOffset } from './popup-fit';
+import { setupProfile } from './profile';
 import { initialLocationView } from './initial-view';
 
 setWorkerUrl(workerUrl);
@@ -112,13 +113,16 @@ function keepPopupInView() {
 
 map.on('resize', keepPopupInView);
 
+const profilePanel = document.querySelector<HTMLElement>('#profile-panel')!;
 const panels = [
+  { button: document.querySelector<HTMLButtonElement>('#profile-toggle')!, panel: profilePanel },
   { button: datesToggle, panel: datesPanel },
   { button: categoriesToggle, panel: categoriesPanel },
 ];
 let openPanel: HTMLElement | undefined;
 
 function setOpenPanel(next?: HTMLElement) {
+  if (openPanel === profilePanel && next !== profilePanel) resetProfile();
   openPanel = next;
   for (const { button, panel } of panels) {
     panel.hidden = panel !== next;
@@ -129,6 +133,13 @@ function setOpenPanel(next?: HTMLElement) {
     next.focus({ preventScroll: true });
   }
 }
+
+const resetProfile = setupProfile(() => {
+  if (openPanel === profilePanel) {
+    setOpenPanel();
+    document.querySelector<HTMLButtonElement>('#profile-toggle')!.focus();
+  }
+});
 
 for (const { button, panel } of panels) {
   button.addEventListener('click', () => {
