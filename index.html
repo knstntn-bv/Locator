@@ -18,7 +18,7 @@
           <button id="categories-toggle" class="toolbar-button" type="button" aria-label="Фильтр по категориям" title="Фильтр по категориям" aria-controls="categories-panel" aria-expanded="false">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg>
           </button>
-          <button class="toolbar-button" type="button" aria-label="Профиль (пока недоступен)" title="Профиль" disabled>
+          <button class="toolbar-button" type="button" id="profile-toggle" aria-label="Профиль" title="Профиль" aria-expanded="false" aria-controls="profile-panel">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a7 7 0 0 1 7-7h2a7 7 0 0 1 7 7v2"/></svg>
           </button>
         </div>
@@ -37,6 +37,18 @@
         <p id="categories-status" role="status"></p>
         <label id="all-categories-row" class="category-option category-all" hidden><input id="all-categories" type="checkbox" checked /> Все категории</label>
         <div id="categories-list" class="categories-list"></div>
+      </section>
+      <section id="profile-panel" class="filter-panel" aria-label="Профиль" tabindex="-1" hidden>
+        <div id="account-access" hidden>
+          <nav aria-label="Вход и регистрация"><button id="login-tab" type="button" aria-pressed="true">Вход</button><button id="register-tab" type="button" aria-pressed="false">Регистрация</button></nav>
+          <form id="auth-form">
+            <label id="name-label" hidden>Имя<span class="username-input"><span aria-hidden="true">@</span><input name="name" autocomplete="username" aria-label="Имя пользователя без @" disabled></span><small>Латинские и русские буквы, цифры, точки, дефисы и подчёркивания. Регистр не различается.</small></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            <label>Пароль<input name="password" type="password" autocomplete="current-password" minlength="6" required></label>
+            <p id="auth-message" role="status"></p><button type="submit" id="login">Войти</button></form>
+        </div>
+        <button id="logout" type="button" hidden>Выход</button>
+        <p id="profile-status" role="status">Проверяем вход…</p>
       </section>
       <p id="status" role="status" aria-live="polite"></p>
     </main>
