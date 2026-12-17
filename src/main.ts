@@ -7,6 +7,7 @@ import { dateBounds, dateInputValue } from './dates';
 import { formatEventDates, formatEventTime } from './event-dates';
 import { loadCategories, loadEvents, type Category, type Event } from './events';
 import { popupFitBounds, popupPanOffset } from './popup-fit';
+import { initialLocationView } from './initial-view';
 
 setWorkerUrl(workerUrl);
 const status = document.querySelector<HTMLParagraphElement>('#status')!;
@@ -39,6 +40,35 @@ const map = new Map({
   center: [37.6173, 55.7558], zoom: 11,
 });
 map.addControl(new NavigationControl({ showCompass: false }), 'bottom-right');
+
+function locateOnOpen() {
+  if (!navigator.geolocation) return;
+  const container = map.getContainer();
+  // Don't unexpectedly reset the camera if permission/location arrives after
+  // the user has already started interacting with the map.
+  const inputEvents = ['pointerdown', 'wheel', 'keydown'];
+  let cancelled = false;
+  function cleanup() {
+    inputEvents.forEach(type => container.removeEventListener(type, cancel, true));
+  }
+  function cancel() {
+    cancelled = true;
+    cleanup();
+  }
+  inputEvents.forEach(type => container.addEventListener(type, cancel, { capture: true, passive: true }));
+  try {
+    navigator.geolocation.getCurrentPosition(({ coords }) => {
+      cleanup();
+      if (cancelled) return;
+      const view = initialLocationView(coords.longitude, coords.latitude, container.clientWidth, container.clientHeight);
+      map.jumpTo(view);
+    }, cleanup, { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 });
+  } catch {
+    // Geolocation may also be blocked by the browser or embedding policy.
+    cleanup();
+  }
+}
+
 map.on('error', () => {
   setStatus('Не удалось загрузить часть карты. Проверьте интернет; события и карта загружаются отдельно.');
 });
@@ -332,3 +362,4 @@ start.addEventListener('change', refresh);
 end.addEventListener('change', refresh);
 map.on('load', refresh);
 void refreshCategories();
+locateOnOpen();
