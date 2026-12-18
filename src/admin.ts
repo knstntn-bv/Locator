@@ -93,7 +93,7 @@ let currentImagePath: string | null = null;
 const fieldLabels: Record<string, string> = {
   id: 'ID', title: 'Название', description: 'Описание', start_date: 'Дата начала',
   end_date: 'Дата окончания', start_time: 'Время начала', end_time: 'Время окончания',
-  timezone: 'Часовой пояс события', starts_at: 'Начало (UTC)', ends_at: 'Окончание (UTC)', location_name: 'Название локации', address: 'Адрес', category_id: 'Категория', website_url: 'Сайт', registration_url: 'Регистрация', cost: 'Стоимость', creator_id: 'Создатель', organizer_id: 'Организатор', latitude: 'Широта', longitude: 'Долгота',
+  timezone: 'Часовой пояс события', starts_at: 'Начало (UTC)', ends_at: 'Окончание (UTC)', location_name: 'Название локации', address: 'Адрес', category_id: 'Категория', visibility: 'Видимость', website_url: 'Сайт', registration_url: 'Регистрация', cost: 'Стоимость', creator_id: 'Создатель', organizer_id: 'Организатор', latitude: 'Широта', longitude: 'Долгота',
 };
 const eventHeader = document.querySelector('#rows')!.closest('table')!.querySelector('thead tr')!;
 eventHeader.replaceChildren();
@@ -107,10 +107,11 @@ function openEditor(event?: Event) {
   editingId = event?.id ?? null; fields.replaceChildren(); editError.textContent = '';
   document.querySelector('#editor-title')!.textContent = event ? 'Редактировать событие' : 'Создать событие';
   const locationKeys = ['location_name', 'address', 'latitude', 'longitude'];
-  const dateKeys = ['start_date', 'end_date', 'start_time', 'end_time', 'timezone', 'starts_at', 'ends_at'];
-  const editorKeys = ['id', 'title', 'category_id', 'description', ...Object.keys(fieldLabels).filter(key => !['id', 'title', 'category_id', 'description', ...dateKeys, ...locationKeys].includes(key)), ...dateKeys, ...locationKeys];
+  const dateKeys = ['start_date', 'end_date', 'start_time', 'end_time', 'timezone'];
+  const linkKeys = ['cost', 'website_url', 'registration_url'];
+  const editorKeys = ['id', 'title', 'category_id', 'visibility', 'description', ...dateKeys, ...linkKeys, ...Object.keys(fieldLabels).filter(key => !['id', 'title', 'category_id', 'visibility', 'description', 'starts_at', 'ends_at', ...dateKeys, ...linkKeys, ...locationKeys].includes(key)), ...locationKeys];
   for (const key of editorKeys) {
-    if (key === 'start_date') attachEventImage(fields, currentImagePath ? client!.storage.from('event-images').getPublicUrl(currentImagePath).data.publicUrl : null, value => { editedImage = value; });
+    if (key === 'creator_id') attachEventImage(fields, currentImagePath ? client!.storage.from('event-images').getPublicUrl(currentImagePath).data.publicUrl : null, value => { editedImage = value; });
     if (key === 'start_date' || key === 'location_name') {
       const divider = document.createElement('hr'); divider.className = 'editor-divider';
       const heading = document.createElement('h3'); heading.className = 'editor-block-title'; heading.textContent = key === 'start_date' ? 'Даты и время' : 'Локация';
@@ -118,14 +119,14 @@ function openEditor(event?: Event) {
     }
     const caption = fieldLabels[key];
     const label = document.createElement('label'); label.textContent = caption;
-    if (['id', 'title', 'category_id', 'description', 'location_name', 'address'].includes(key)) label.className = 'editor-wide';
-    const input = ['category_id', 'organizer_id', 'timezone'].includes(key) ? document.createElement('select') : key === 'description' ? document.createElement('textarea') : document.createElement('input');
+    if (['id', 'title', 'description', 'timezone', 'cost', 'website_url', 'registration_url', 'location_name', 'address'].includes(key)) label.className = 'editor-wide';
+    const input = ['category_id', 'visibility', 'organizer_id', 'timezone'].includes(key) ? document.createElement('select') : key === 'description' ? document.createElement('textarea') : document.createElement('input');
     if (input instanceof HTMLSelectElement) {
       if (key === 'organizer_id') { const option = document.createElement('option'); option.value = ''; option.textContent = 'Не указан'; input.append(option); }
       const zones = key === 'timezone' ? [...new Set([...Intl.supportedValuesOf('timeZone'), 'UTC', 'Europe/Moscow', event?.timezone ?? 'Europe/Moscow'])].sort().map(zone => ({ id: zone, name: zone })) : [];
-      for (const category of key === 'timezone' ? zones : key === 'category_id' ? categories : profiles.map(profile => ({ id: profile.id, name: formatUserName(profile.name) }))) { const option = document.createElement('option'); option.value = category.id; option.textContent = category.name; input.append(option); }
+      for (const category of key === 'timezone' ? zones : key === 'visibility' ? [{ id: 'public', name: 'Всем' }, { id: 'creator', name: 'Создателю' }] : key === 'category_id' ? categories : profiles.map(profile => ({ id: profile.id, name: formatUserName(profile.name) }))) { const option = document.createElement('option'); option.value = category.id; option.textContent = category.name; input.append(option); }
     }
-    input.name = key; input.value = String(event?.[key as keyof Event] ?? (key === 'timezone' ? 'Europe/Moscow' : key === 'category_id' ? DEFAULT_CATEGORY_ID : key === 'creator_id' ? currentProfileId ?? '' : ''));
+    input.name = key; input.value = String(event?.[key as keyof Event] ?? (key === 'visibility' ? 'public' : key === 'timezone' ? 'Europe/Moscow' : key === 'category_id' ? DEFAULT_CATEGORY_ID : key === 'creator_id' ? currentProfileId ?? '' : ''));
     if (event && key === 'start_time') input.value = event.starts_at && event.timezone ? localClockTime(event.starts_at, event.timezone) : event.pending_times?.start_time ?? '';
     if (event && key === 'end_time') input.value = event.ends_at && event.timezone ? localClockTime(event.ends_at, event.timezone) : event.pending_times?.end_time ?? '';
     if (key === 'creator_id') input.value = profileName(event?.creator_id ?? currentProfileId);
@@ -136,7 +137,7 @@ function openEditor(event?: Event) {
       input.readOnly = ['id', 'creator_id', 'starts_at', 'ends_at'].includes(key);
       if (key === 'id' && !event) input.placeholder = 'Будет создан автоматически';
     }
-    input.required = false;
+    input.required = key === 'visibility';
     label.append(input); fields.append(label);
   }
   attachLocationPicker(editForm, fields, editor);

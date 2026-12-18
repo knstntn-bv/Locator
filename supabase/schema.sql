@@ -1,5 +1,5 @@
 -- Cumulative application schema for a NEW Supabase project only.
--- Structure current through: 021_event_favorites.sql (004 contains seed data only).
+-- Structure current through: 027_organizer_event_management.sql (004 contains seed data only).
 -- Requires Supabase Storage (storage.buckets, storage.objects) and service_role for cleanup.
 -- Requires Supabase-provided roles anon and authenticated auth.users, auth.uid() and gen_random_uuid().
 -- Alternative to applying structural migrations, not an additional migration.
@@ -19,6 +19,7 @@ create policy "Public category read" on public.categories for select to anon, au
 
 create table public.events (
   id uuid primary key default gen_random_uuid(),
+  visibility text not null default 'public' constraint events_visibility_check check (visibility in ('public', 'creator')),
   title text check (length(trim(title)) > 0),
   pending_times jsonb not null default '{}'::jsonb,
   is_draft boolean generated always as (title is null or start_date is null or end_date is null or latitude is null or longitude is null or timezone is null or category_id is null) stored,
@@ -48,7 +49,7 @@ create index events_dates_idx on public.events (start_date, end_date);
 alter table public.events enable row level security;
 revoke all on table public.events from anon, authenticated;
 grant select on table public.events to anon;
-create policy "Public read for POC events" on public.events for select to anon using (not is_draft);
+create policy "Public read for POC events" on public.events for select to anon using (not is_draft and visibility = 'public');
 
 create table public.users (
   id uuid primary key default gen_random_uuid(),
@@ -100,7 +101,7 @@ revoke all on function public.is_admin() from public, anon, authenticated;
 grant execute on function public.is_admin() to authenticated;
 grant select, insert on public.events to authenticated;
 grant update (title, description, start_date, end_date, starts_at, ends_at, timezone, location_name, latitude, longitude, address, category_id, website_url, registration_url, cost, organizer_id) on public.events to authenticated;
-create policy "Authenticated event read" on public.events for select to authenticated using (not is_draft or (select public.is_admin()));
+create policy "Authenticated event read" on public.events for select to authenticated using ((not is_draft and visibility = 'public') or creator_id = (select public.current_user_id()) or organizer_id = (select public.current_user_id()) or (select public.is_admin()));
 create policy "Admin event insert" on public.events for insert to authenticated with check ((select public.is_admin()) and creator_id = (select public.current_user_id()));
 create policy "Admin event update" on public.events for update to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
 
@@ -199,8 +200,8 @@ declare
   local_end timestamp;
   zone text;
 begin
-  if not public.is_admin() then
-    raise exception 'Administrator access required' using errcode = '42501';
+  if public.current_user_id() is null then
+    raise exception 'Authentication required' using errcode = '42501';
   end if;
   if jsonb_typeof(items) is distinct from 'array' or (event_id is not null and jsonb_array_length(items) <> 1) then
     raise exception 'Expected event array (one event for update)';
@@ -209,8 +210,12 @@ begin
     if jsonb_typeof(item) is distinct from 'object' or item ?| array['id','creator_id','starts_at','ends_at'] then
       raise exception 'Invalid event payload';
     end if;
-    if exists (select 1 from jsonb_object_keys(item) k where k not in ('title','description','start_date','end_date','timezone','location_name','address','category_id','website_url','registration_url','cost','organizer_id','latitude','longitude','start_time','end_time','image_path')) then
+    if exists (select 1 from jsonb_object_keys(item) k where k not in ('title','description','start_date','end_date','timezone','location_name','address','category_id','website_url','registration_url','cost','organizer_id','latitude','longitude','start_time','end_time','image_path','visibility')) then
       raise exception 'Unknown event field';
+    end if;
+    if not public.is_admin() then
+      if item ? 'image_path' then raise exception 'Image editing is administrator only'; end if;
+      item := item || jsonb_build_object('organizer_id', public.current_user_id());
     end if;
     zone := case when item ? 'timezone' then nullif(item->>'timezone','') else 'Europe/Moscow' end;
     if zone is not null and not exists (select 1 from pg_catalog.pg_timezone_names where name = zone) then
@@ -219,7 +224,7 @@ begin
     local_start := (item->>'start_date')::date + (item->>'start_time')::time;
     local_end := (item->>'end_date')::date + (item->>'end_time')::time;
     item := item || jsonb_build_object('title', nullif(btrim(item->>'title'),''), 'start_date',nullif(item->>'start_date',''), 'end_date',nullif(item->>'end_date',''));
-    payload := jsonb_build_object('description','','timezone',zone,'category_id','00000000-0000-4000-8000-000000000100')
+    payload := jsonb_build_object('visibility','public','description','','timezone',zone,'category_id','00000000-0000-4000-8000-000000000100')
       || (item - 'start_time' - 'end_time')
       || jsonb_build_object('starts_at',local_start at time zone zone,'ends_at',local_end at time zone zone, 'pending_times', jsonb_strip_nulls(jsonb_build_object('start_time', case when local_start is null or zone is null then item->>'start_time' end, 'end_time', case when local_end is null or zone is null then item->>'end_time' end)));
     if (local_start is not null and ((local_start at time zone zone) at time zone zone) <> local_start)
@@ -228,9 +233,9 @@ begin
     end if;
     row_data := jsonb_populate_record(null::public.events, payload);
     if event_id is null then
-      insert into public.events (title, description, start_date, end_date, starts_at, ends_at, timezone, location_name, address, category_id, website_url, registration_url, cost, organizer_id, latitude, longitude, image_path, pending_times) values (row_data.title, row_data.description, row_data.start_date, row_data.end_date, row_data.starts_at, row_data.ends_at, row_data.timezone, row_data.location_name, row_data.address, row_data.category_id, row_data.website_url, row_data.registration_url, row_data.cost, row_data.organizer_id, row_data.latitude, row_data.longitude, row_data.image_path, row_data.pending_times);
+      insert into public.events (visibility, title, description, start_date, end_date, starts_at, ends_at, timezone, location_name, address, category_id, website_url, registration_url, cost, organizer_id, latitude, longitude, image_path, pending_times) values (row_data.visibility, row_data.title, row_data.description, row_data.start_date, row_data.end_date, row_data.starts_at, row_data.ends_at, row_data.timezone, row_data.location_name, row_data.address, row_data.category_id, row_data.website_url, row_data.registration_url, row_data.cost, row_data.organizer_id, row_data.latitude, row_data.longitude, row_data.image_path, row_data.pending_times);
     else
-      update public.events set title = row_data.title, description = row_data.description, start_date = row_data.start_date, end_date = row_data.end_date, starts_at = row_data.starts_at, ends_at = row_data.ends_at, timezone = row_data.timezone, location_name = row_data.location_name, address = row_data.address, category_id = row_data.category_id, website_url = row_data.website_url, registration_url = row_data.registration_url, cost = row_data.cost, organizer_id = row_data.organizer_id, latitude = row_data.latitude, longitude = row_data.longitude, pending_times = row_data.pending_times, image_path = case when item ? 'image_path' then row_data.image_path else image_path end where id = event_id;
+      update public.events set visibility = case when item ? 'visibility' then row_data.visibility else visibility end, title = row_data.title, description = row_data.description, start_date = row_data.start_date, end_date = row_data.end_date, starts_at = row_data.starts_at, ends_at = row_data.ends_at, timezone = row_data.timezone, location_name = row_data.location_name, address = row_data.address, category_id = row_data.category_id, website_url = row_data.website_url, registration_url = row_data.registration_url, cost = row_data.cost, organizer_id = row_data.organizer_id, latitude = row_data.latitude, longitude = row_data.longitude, pending_times = row_data.pending_times, image_path = case when item ? 'image_path' then row_data.image_path else image_path end where id = event_id;
       if not found then raise exception 'Event not found'; end if;
     end if;
   end loop;
@@ -268,7 +273,7 @@ grant execute on function public.has_pending_image_cleanup() to authenticated;
 create function public.event_import_input(e public.events) returns jsonb
 language sql stable set search_path = '' as $$
   select jsonb_build_object(
-    'title', e.title, 'description', e.description, 'start_date', e.start_date, 'end_date', e.end_date,
+    'visibility', e.visibility, 'title', e.title, 'description', e.description, 'start_date', e.start_date, 'end_date', e.end_date,
     'timezone', e.timezone, 'location_name', e.location_name, 'address', e.address,
     'category_id', e.category_id, 'website_url', e.website_url, 'registration_url', e.registration_url,
     'cost', e.cost, 'organizer_id', e.organizer_id, 'latitude', e.latitude, 'longitude', e.longitude,
@@ -323,7 +328,7 @@ begin
     patch := operation->'patch';
     if jsonb_typeof(patch) is distinct from 'object' then raise exception 'Invalid import patch'; end if;
     if exists (select 1 from jsonb_object_keys(patch) k where k not in
-      ('title','description','start_date','end_date','start_time','end_time','timezone','location_name','address','category_id','website_url','registration_url','cost','latitude','longitude','organizer_id')) then
+      ('title','description','start_date','end_date','start_time','end_time','timezone','location_name','address','category_id','website_url','registration_url','cost','latitude','longitude','organizer_id','visibility')) then
       raise exception 'Unknown or protected import field';
     end if;
     patch := patch - 'organizer_id'; -- Never change the organizer through import, including inserts.
@@ -382,5 +387,44 @@ create policy "Insert own favorites" on public.event_favorites for insert to aut
   );
 create policy "Delete own favorites" on public.event_favorites for delete to authenticated
   using (user_id = (select public.current_user_id()));
+
+create policy "Own event insert" on public.events for insert to authenticated
+ with check (creator_id = (select public.current_user_id()) and organizer_id = (select public.current_user_id()) and image_path is null);
+create policy "Own event update" on public.events for update to authenticated
+ using (organizer_id = (select public.current_user_id())) with check (organizer_id = (select public.current_user_id()));
+create policy "Own event delete" on public.events for delete to authenticated using (organizer_id = (select public.current_user_id()));
+create function public.protect_user_event() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  if current_user = 'authenticated' and not public.is_admin() then
+    if new.organizer_id is distinct from public.current_user_id() or (TG_OP = 'INSERT' and new.creator_id is distinct from public.current_user_id()) then
+      raise exception 'Organizer must be the current profile; creator is assigned on insert' using errcode = '42501';
+    end if;
+    if TG_OP = 'INSERT' then
+      if new.image_path is not null then raise exception 'Image editing is administrator only'; end if;
+    elsif new.id is distinct from old.id or new.creator_id is distinct from old.creator_id or new.image_path is distinct from old.image_path then
+      raise exception 'Protected event field' using errcode = '42501';
+    end if;
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public.protect_user_event() from public, anon, authenticated;
+create trigger protect_user_event before insert or update on public.events for each row execute function public.protect_user_event();
+
+grant update (visibility) on public.events to authenticated;
+create function public.event_organizer_name(event_id uuid) returns text
+language sql stable security definer set search_path = '' as $$
+  select u.name from public.events e
+  join public.users u on u.id = e.organizer_id
+  where e.id = event_id and (
+    (not e.is_draft and e.visibility = 'public')
+    or e.creator_id = public.current_user_id()
+    or e.organizer_id = public.current_user_id()
+    or public.is_admin()
+  );
+$$;
+revoke all on function public.event_organizer_name(uuid) from public, anon, authenticated;
+grant execute on function public.event_organizer_name(uuid) to anon, authenticated;
 
 commit;
