@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "run_id": "2026-12-17-four-cities",
-  "checked_at": "2026-12-17T17:08:16.254575+00:00",
+  "run_id": "2026-12-18-winter-places",
+  "checked_at": "2026-12-18T19:22:10.651482+00:00",
   "events": [
     {
       "key": "legacy-export-109",
@@ -151,6 +151,69 @@
       }
     },
     {
+      "key": "run-20261218-vdnh-rink",
+      "event": {
+        "title": "Каток на ВДНХ: сезон 2026/27",
+        "description": "Большая открытая ледовая площадка с прокатом и фудкортом. Вт–пт: 11:00–15:00 и 17:00–23:00; выходные и праздники: 10:00–13:00, 14:30–17:30, 19:00–23:00. Понедельник — технический день. Для ночных катаний действует отдельное расписание.",
+        "start_date": "2026-11-24",
+        "end_date": "2027-02-28",
+        "start_time": "11:00",
+        "end_time": "23:00",
+        "timezone": "Europe/Moscow",
+        "location_name": "Каток на ВДНХ",
+        "address": "Москва, проспект Мира, 119, Главная аллея ВДНХ",
+        "latitude": 55.83115,
+        "longitude": 37.63025,
+        "category_id": "00000000-0000-4000-8000-000000000100",
+        "website_url": "https://vdnh.ru/katok/",
+        "registration_url": null,
+        "cost": "Взрослые от 500 ₽; дети от 300 ₽; прокат коньков 800 ₽. Тариф зависит от дня и сеанса.",
+        "organizer_id": null
+      }
+    },
+    {
+      "key": "run-20261218-zemun",
+      "event": {
+        "title": "Zemunska bajka — праздничный фестиваль в Земуне",
+        "description": "Праздничная площадь с музыкальными выступлениями, детскими спектаклями и творческими мастерскими. Работает каток; вход на фестиваль свободный, катание оплачивается отдельно.",
+        "start_date": "2026-11-30",
+        "end_date": "2027-01-03",
+        "start_time": null,
+        "end_time": null,
+        "timezone": "Europe/Belgrade",
+        "location_name": "Veliki trg, Zemun",
+        "address": "Белград, Земун, площадь Veliki trg",
+        "latitude": 44.8453559,
+        "longitude": 20.4134688,
+        "category_id": "618195e5-0d6f-427f-8f21-b870b190a5ac",
+        "website_url": "https://www.decijigrad.rs/dogadjaji/zemunska-bajka-veliki-praznicni-festival-u-zemunu/",
+        "registration_url": null,
+        "cost": "Вход на фестиваль бесплатный; каток оплачивается отдельно.",
+        "organizer_id": null
+      }
+    },
+    {
+      "key": "run-20261218-bajka",
+      "event": {
+        "title": "Zimska bajka — зимний фестиваль в Савском парке",
+        "description": "Украшенные аллеи для прогулок, музыкальная программа, гастрономические павильоны и зимние развлечения в Савском парке на набережной. Семейный фестиваль с праздничной иллюминацией.",
+        "start_date": "2026-12-04",
+        "end_date": "2027-01-04",
+        "start_time": "12:00",
+        "end_time": "22:00",
+        "timezone": "Europe/Belgrade",
+        "location_name": "Savski park, Beograd na vodi",
+        "address": "Белград, Savski park, Bulevar Vudroa Vilsona",
+        "latitude": 44.8049882,
+        "longitude": 20.4515213,
+        "category_id": "618195e5-0d6f-427f-8f21-b870b190a5ac",
+        "website_url": "https://zimskabajka.rs/",
+        "registration_url": null,
+        "cost": null,
+        "organizer_id": null
+      }
+    },
+    {
       "key": "run-20261214-repeat-008",
       "event": {
         "title": "Музыкальная эволюция: от камней до нейросети",
@@ -214,23 +277,23 @@
       }
     },
     {
-      "key": "run-20261214-repeat-002",
+      "key": "run-20261218-tomsk-zazerkalye",
       "event": {
-        "title": "Настольные игры в «Дружбе-Сити»",
-        "description": "Встреча за настольными играми в фудхолле. Можно прийти со своей компанией или присоединиться к другим участникам на месте; возраст участников — от 16 лет.",
+        "title": "Зазеркалье. В гостях у Звёздочки",
+        "description": "Фотозона-выставка в резиденции «Ёлка-дом»: ёлочные игрушки середины XX века, современные украшения, интерактивные калейдоскопы и сказочный аудиогид. Пн–пт: 16:00–22:00, по звонку администраторам; сб–вс: 12:00–21:00.",
         "start_date": "2026-12-17",
-        "end_date": "2026-12-17",
-        "start_time": "19:00",
-        "end_time": "22:00",
-        "timezone": "Europe/Moscow",
-        "location_name": "Фудхолл «Дружба-Сити», башня «На Набережной», блок С, этаж −1",
-        "address": "Москва, Пресненская набережная, 10, блок С",
-        "latitude": 55.747079,
-        "longitude": 37.536589,
-        "category_id": "dd3e3f2d-c620-41ed-ab5e-6dd667e6c13b",
-        "website_url": "https://spontanno.space/moscow/games/nastolnye-igry-v-druzhbe-siti-17-dekabrya--61ksmc9b",
-        "registration_url": "https://fudkholl-druzhba-city.timepad.ru/event/4340085/",
-        "cost": "Бесплатно",
+        "end_date": "2027-02-28",
+        "start_time": "16:00",
+        "end_time": "21:00",
+        "timezone": "Asia/Tomsk",
+        "location_name": "Городской сад",
+        "address": "Томск, улица Герцена, 6",
+        "latitude": 56.473741,
+        "longitude": 84.9544625,
+        "category_id": "2614534e-8966-4d56-ba59-d34f9161627c",
+        "website_url": "https://www.gorsad-tomsk.ru/",
+        "registration_url": null,
+        "cost": "130 ₽",
         "organizer_id": null
       }
     },
@@ -273,48 +336,6 @@
         "website_url": "https://avitotech.timepad.ru/event/4326902/",
         "registration_url": null,
         "cost": "Бесплатно",
-        "organizer_id": null
-      }
-    },
-    {
-      "key": "legacy-export-99",
-      "event": {
-        "title": "90-е, 2000-е",
-        "description": "Музыкальный квиз о девяностых и нулевых: команды вспоминают клипы, песни и приметы эпохи MTV. Игра рассчитана на любителей музыки этих десятилетий.",
-        "start_date": "2026-12-18",
-        "end_date": "2026-12-18",
-        "start_time": "19:00",
-        "end_time": null,
-        "timezone": "Europe/Moscow",
-        "location_name": "Coin Hall",
-        "address": null,
-        "latitude": 55.731445,
-        "longitude": 37.627544,
-        "category_id": "5a8fbaf3-87ff-4154-9286-c55dd26c1f36",
-        "website_url": "https://squiz.ru/game/msk-90-e-2000-e-27-2-261215",
-        "registration_url": null,
-        "cost": "1 400 ₽ с участника",
-        "organizer_id": null
-      }
-    },
-    {
-      "key": "run-20261217-bgf-2026-12-18",
-      "event": {
-        "title": "Гранди и Канг",
-        "description": "Элиас Гранди дирижирует Белградским филармоническим оркестром, солистка — скрипачка Клара-Джуми Канг. В программе Корнгольд, скрипичный концерт Барбера и Пятая симфония Бетховена.",
-        "start_date": "2026-12-18",
-        "end_date": "2026-12-18",
-        "start_time": "20:00",
-        "end_time": null,
-        "timezone": "Europe/Belgrade",
-        "location_name": "Большой зал Коларца",
-        "address": "Белград, Studentski trg 5, Сербия",
-        "latitude": 44.81927,
-        "longitude": 20.456632,
-        "category_id": "847a71e8-7fa1-417c-92af-46f941f15972",
-        "website_url": "https://www.bgf.rs/repertoar_cp/grandi-i-kang/",
-        "registration_url": null,
-        "cost": null,
         "organizer_id": null
       }
     },
@@ -1285,6 +1306,27 @@
       }
     },
     {
+      "key": "run-20261218-tomsk-zabavy",
+      "event": {
+        "title": "Зимние забавы — городской семейный фестиваль",
+        "description": "Ежедневные развлекательные и игровые программы для детей на городской площади. 6 и 8 января запланированы эстафеты, командные соревнования и активные игры на свежем воздухе.",
+        "start_date": "2027-01-01",
+        "end_date": "2027-01-08",
+        "start_time": "14:00",
+        "end_time": "17:00",
+        "timezone": "Asia/Tomsk",
+        "location_name": "Новособорная площадь",
+        "address": "Томск, Новособорная площадь",
+        "latitude": 56.4753535,
+        "longitude": 84.9522958,
+        "category_id": "618195e5-0d6f-427f-8f21-b870b190a5ac",
+        "website_url": "https://vtomske.ru/news/217754-ledovye-gorodki-festivali-i-zabeg-kak-tomsk-vstretit-novyi-god",
+        "registration_url": null,
+        "cost": null,
+        "organizer_id": null
+      }
+    },
+    {
       "key": "legacy-export-122",
       "event": {
         "title": "Roblox",
@@ -2056,7 +2098,7 @@
         "longitude": 20.456632,
         "category_id": "847a71e8-7fa1-417c-92af-46f941f15972",
         "website_url": "https://www.bgf.rs/repertoar_cp/smbatjan-i-sidorova/",
-        "registration_url": null,
+        "registration_url": "https://bilet.bgf.rs/scena.php?prostorterminid=655",
         "cost": null,
         "organizer_id": null
       }
@@ -2249,76 +2291,90 @@
         "cost": "2 000 ₽ до 15 декабря; 2 200 ₽ с 15 декабря; 2 400 ₽ с 4 января; 2 600 ₽ с 20 января, плюс 6% сбор. Детям до 7 лет бесплатно.",
         "organizer_id": null
       }
-    }
-  ],
-  "manual_corrections": [
-    {
-      "correction_id": "2026-12-17-sortavala-center-user-coordinates",
-      "checked_at": "2026-12-17T17:20:11.806888+00:00",
-      "event_keys": [
-        "run-20261217-sortavala-lukinsky",
-        "run-20261217-sortavala-odnazhdy"
-      ],
-      "fields": [
-        "address",
-        "latitude",
-        "longitude"
-      ]
     },
     {
-      "correction_id": "2026-12-17-remaining-29-coordinates",
-      "checked_at": "2026-12-17T17:25:06.145119+00:00",
-      "event_keys": [
-        "run-20261217-agro-belgrade",
-        "run-20261217-belgrade-rock-voices",
-        "run-20261217-bgf-2026-12-18",
-        "run-20261217-bgf-2026-12-24",
-        "run-20261217-bgf-2026-12-25",
-        "run-20261217-bgf-2027-01-15",
-        "run-20261217-bgf-2027-01-22",
-        "run-20261217-bgf-2027-01-29",
-        "run-20261217-msk-imperial-tree-12",
-        "run-20261217-msk-imperial-tree-16",
-        "run-20261217-msk-kremlin-cuisine",
-        "run-20261217-msk-krutitsy-tour-6-12",
-        "run-20261217-msk-krutitsy-tour-6-13",
-        "run-20261217-msk-krutitsy-tour-6-14",
-        "run-20261217-msk-krutitsy-tour-6-15",
-        "run-20261217-msk-krutitsy-tour-6-16",
-        "run-20261217-msk-krutitsy-tour-6-17",
-        "run-20261217-msk-krutitsy-tour-7-12",
-        "run-20261217-msk-krutitsy-tour-7-13",
-        "run-20261217-msk-krutitsy-tour-7-14",
-        "run-20261217-msk-krutitsy-tour-7-15",
-        "run-20261217-msk-krutitsy-tour-7-16",
-        "run-20261217-msk-krutitsy-tour-7-17",
-        "run-20261217-sortavala-bastion",
-        "run-20261217-tomsk-2027-01-03",
-        "run-20261217-tomsk-2027-01-04",
-        "run-20261217-tomsk-2027-01-05",
-        "run-20261217-tomsk-2027-01-06",
-        "run-20261217-tomsk-2027-01-07"
-      ],
-      "fields": [
-        "latitude",
-        "longitude"
-      ],
-      "venues": 9,
-      "database": "not_accessed"
+      "key": "run-20261218-gorsad",
+      "event": {
+        "title": "Городской сад: зимний отдых и каток",
+        "description": "В парке работают каток, зимние горки и прокат инвентаря. Есть аттракцион «Тюбинг Райд» и праздничные площадки. Ледовые активности зависят от состояния покрытия; расписание отдельных объектов различается.",
+        "start_date": null,
+        "end_date": null,
+        "start_time": null,
+        "end_time": null,
+        "timezone": "Asia/Tomsk",
+        "location_name": "Городской сад",
+        "address": "Томск, улица Герцена, 6",
+        "latitude": 56.473741,
+        "longitude": 84.9544625,
+        "category_id": "00000000-0000-4000-8000-000000000100",
+        "website_url": "https://www.gorsad-tomsk.ru/",
+        "registration_url": null,
+        "cost": "Каток со своими коньками и горки — бесплатно; «Тюбинг Райд» от 150 ₽, прокат оплачивается отдельно.",
+        "organizer_id": null
+      }
     },
     {
-      "correction_id": "2026-12-17-two-earlier-venues-user-coordinates",
-      "checked_at": "2026-12-17T17:28:23.630855+00:00",
-      "event_keys": [
-        "run-20261214-refresh-prostokvashino",
-        "run-20261214-refresh-rozhdestvenskiy-dar"
-      ],
-      "source": "user",
-      "fields": [
-        "latitude",
-        "longitude"
-      ],
-      "database": "not_accessed"
+      "key": "run-20261218-pionir",
+      "event": {
+        "title": "Массовое катание в ледовом дворце «Пионир»",
+        "description": "Крытая арена для самостоятельного катания. Ср–пт: 20:00–21:30; сб–вс: 11:00–12:30, 14:00–15:30 и 20:00–21:30. Расписание может меняться из-за соревнований; билеты продаются перед сеансом.",
+        "start_date": null,
+        "end_date": null,
+        "start_time": null,
+        "end_time": null,
+        "timezone": "Europe/Belgrade",
+        "location_name": "Ledena dvorana Pionir",
+        "address": "Белград, Čarlija Čaplina 39",
+        "latitude": 44.815757,
+        "longitude": 20.4838538,
+        "category_id": "00000000-0000-4000-8000-000000000100",
+        "website_url": "https://tasmajdan.rs/en/ice-hall-pionir/",
+        "registration_url": null,
+        "cost": "Разовый билет 500 RSD; семейный (родитель и ребёнок до 12 лет) 700 RSD; семейный для родителей и детей до 12 лет 900 RSD.",
+        "organizer_id": null
+      }
+    },
+    {
+      "key": "run-20261218-tube50",
+      "event": {
+        "title": "Тюбинговая горка в парке 50-летия Октября",
+        "description": "Всепогодная горка длиной 110 метров со специальным покрытием. Тюбинг можно принести с собой или взять напрокат; подъём по лестнице. Будни: 12:00–20:00; выходные и праздники: 10:00–21:00.",
+        "start_date": null,
+        "end_date": null,
+        "start_time": null,
+        "end_time": null,
+        "timezone": "Europe/Moscow",
+        "location_name": "Тюбинговая горка, парк 50-летия Октября",
+        "address": "Москва, парк 50-летия Октября, у главного входа со стороны метро «Проспект Вернадского»",
+        "latitude": 55.679424,
+        "longitude": 37.507469,
+        "category_id": "00000000-0000-4000-8000-000000000100",
+        "website_url": "https://www.parkfili.ru/50let",
+        "registration_url": null,
+        "cost": "По официальному сайту: час со своим тюбингом 200 ₽, с прокатом 350 ₽; пробный спуск 150 ₽. Текущую цену уточнять в кассе.",
+        "organizer_id": null
+      }
+    },
+    {
+      "key": "run-20261218-vakkosalmi",
+      "event": {
+        "title": "Парк Ваккосалми: прогулочные дорожки и виды на город",
+        "description": "Лесной городской парк с прогулочными дорожками, Певческим полем и подъёмом на Кухавуори. Со смотровых площадок открываются виды на Сортавалу и залив. Постоянное место для прогулок; специальных дат зимней программы нет.",
+        "start_date": null,
+        "end_date": null,
+        "start_time": null,
+        "end_time": null,
+        "timezone": "Europe/Moscow",
+        "location_name": "Парк Ваккосалми",
+        "address": "Сортавала, Парковая улица, 1",
+        "latitude": 61.7051039,
+        "longitude": 30.672358,
+        "category_id": "00000000-0000-4000-8000-000000000100",
+        "website_url": "https://ticrk.ru/regions/region/settlement/sights/sight/?CID=7521&ID=19159&PID=7741",
+        "registration_url": null,
+        "cost": null,
+        "organizer_id": null
+      }
     }
   ]
 }

@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Смбатян и Сидорова",
+    "description": "Концерт памяти Ангела Шурева: Сергей Смбатян и аккордеонистка Ксения Сидорова. Программа объединяет музыку Петара Стояновича, концерт Фазыла Сая и Пятую симфонию Шостаковича.",
+    "start_date": "2027-01-22",
+    "end_date": "2027-01-22",
+    "start_time": "20:00",
+    "end_time": null,
+    "timezone": "Europe/Belgrade",
+    "location_name": "Большой зал Коларца",
+    "address": "Белград, Studentski trg 5, Сербия",
+    "latitude": 44.81927,
+    "longitude": 20.456632,
+    "category_id": "847a71e8-7fa1-417c-92af-46f941f15972",
+    "website_url": "https://www.bgf.rs/repertoar_cp/smbatjan-i-sidorova/",
+    "registration_url": "https://bilet.bgf.rs/scena.php?prostorterminid=655",
+    "cost": null,
+    "organizer_id": null
+  }
+]
