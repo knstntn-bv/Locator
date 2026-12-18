@@ -1,3 +1,6 @@
+import { showToast } from './toast';
+import { setupOwnEvents } from './own-events';
+import { setupFavoriteList } from './favorite-list';
 import { setupFavorites } from './favorites';
 import { categoryAppearance, createCategoryMarker } from './category-markers';
 import { Map, Marker, Popup, NavigationControl, setWorkerUrl } from 'maplibre-gl';
@@ -6,7 +9,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
 import { dateBounds, dateInputValue } from './dates';
 import { formatEventDates, formatEventTime } from './event-dates';
-import { loadCategories, loadEvents, type Category, type Event } from './events';
+import { client, loadCategories, loadEvents, type Category, type Event } from './events';
 import { popupFitBounds, popupPanOffset } from './popup-fit';
 import { setupProfile } from './profile';
 import { initialLocationView } from './initial-view';
@@ -227,6 +230,8 @@ allCategories.addEventListener('change', () => {
 
 const details = document.createElement('dialog');
 details.className = 'event-details';
+setupFavoriteList(showDetails);
+setupOwnEvents(() => { void refresh(); });
 details.setAttribute('aria-labelledby', 'event-details-title');
 document.body.append(details);
 details.addEventListener('click', event => {
@@ -269,6 +274,21 @@ function showDetails(event: Event) {
   root.append(title, dates);
   if (time.textContent) root.append(time);
   root.append(place, description);
+  if (event.organizer_id && client) {
+    const organizer = document.createElement('p');
+    root.append(organizer);
+    void (async () => {
+      const { data: name, error } = await client.rpc('event_organizer_name', { event_id: event.id });
+      if (!root.isConnected || !details.open) return;
+      if (error) {
+        organizer.remove();
+        showToast('Не удалось загрузить имя организатора.', { type: 'error' });
+      } else if (name) organizer.textContent = `Организатор: @${name}`;
+      else organizer.remove();
+    })().catch(() => {
+      if (root.isConnected && details.open) showToast('Не удалось загрузить имя организатора.', { type: 'error' });
+    });
+  }
   if (event.cost?.trim()) {
     const cost = document.createElement('p');
     cost.textContent = `Стоимость: ${event.cost.trim()}`;
@@ -374,6 +394,20 @@ async function refresh() {
 
 start.addEventListener('change', refresh);
 end.addEventListener('change', refresh);
-map.on('load', refresh);
+let mapReady = false;
+let mapAccount: string | null | undefined;
+client?.auth.onAuthStateChange((_, session) => {
+  const next = session?.user.id ?? null;
+  if (next === mapAccount) return;
+  mapAccount = next;
+  // Invalidate in-flight reads and remove private markers before another account can see them.
+  ++version;
+  request?.abort();
+  loadedEvents = undefined;
+  clearMarkers();
+  resultCount.textContent = '';
+  if (mapReady) setTimeout(() => { void refresh(); }, 0);
+});
+map.on('load', () => { mapReady = true; void refresh(); });
 void refreshCategories();
 locateOnOpen();

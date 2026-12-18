@@ -57,3 +57,9 @@
 .import-preview select { max-width: 100%; }
 
 .import-error { color: #a12121; }
+
+/* Grid children must shrink to their column, especially date/select controls. */
+#edit-fields > label { display: grid; gap: 6px; min-width: 0; max-width: none; }
+#edit-fields input, #edit-fields select, #edit-fields textarea { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
+#edit-fields input { padding: 8px; font: inherit; }
+.admin dialog { box-sizing: border-box; }

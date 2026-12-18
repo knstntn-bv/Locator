@@ -122,3 +122,30 @@ button:focus-visible { outline: 2px solid #247c83; outline-offset: 3px; }
 .toast-warning { background: #765400; }
 .toast-success { background: #216247; }
 .toast button { flex: none; width: 36px; height: 36px; border: 0; border-radius: 6px; background: transparent; color: inherit; font-size: 24px; cursor: pointer; }
+
+#profile-panel #favorite-events { width: 100%; text-align: left; }
+#profile-panel #favorite-events:hover { background: #eef4f4; }
+.favorites-list { width: min(960px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 24px; border: 0; border-radius: 18px; color: inherit; }
+.favorites-list::backdrop { background: #172b3a70; }
+.favorites-table-scroll { overflow-x: auto; }
+.favorites-list table { width: 100%; border-collapse: collapse; }
+.favorites-list th, .favorites-list td { padding: 12px; text-align: left; border-bottom: 1px solid #dce5e8; vertical-align: top; }
+.favorites-list tbody tr { cursor: pointer; }
+.favorites-list tbody tr:hover { background: #eef4f4; }
+.favorite-event-title { border: 0; padding: 0; background: transparent; color: #176b73; font: inherit; text-align: left; cursor: pointer; text-decoration: underline; }
+
+#profile-panel #my-events { width: 100%; text-align: left; }
+#profile-panel #my-events:hover { background: #eef4f4; }
+.user-event-editor { width: min(720px, calc(100vw - 24px)); max-height: 90dvh; padding: 24px; border: 0; border-radius: 12px; overflow: auto; }
+.user-event-editor::backdrop { background: #172b3a99; }
+.user-event-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.user-event-fields label { display: grid; gap: 6px; min-width: 0; }
+.user-event-fields .editor-wide, .user-event-fields .geocoding-panel, .user-event-fields .location-picker-button { grid-column: 1 / -1; }
+.user-event-fields input, .user-event-fields select, .user-event-fields textarea { width: 100%; min-width: 0; padding: 8px; font: inherit; border: 1px solid #c6d2d8; border-radius: 6px; }
+.user-event-fields textarea { min-height: 100px; resize: vertical; }
+.user-event-editor button { min-height: 40px; padding: 8px 12px; cursor: pointer; }
+.edit-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; }
+.editor-error { color: #a12121; }
+.location-picker { width: min(720px, calc(100vw - 24px)); border: 0; border-radius: 12px; }
+.location-picker-map { height: min(50dvh, 440px); min-height: 240px; width: 100%; }
+@media (max-width: 600px) { .user-event-fields { grid-template-columns: 1fr; } }
