@@ -1,4 +1,4 @@
-"""Publish incremental and complete exports only after the enrichment audit passes."""
+"""Publish full, new and updated exports only after the enrichment audit passes."""
 import argparse
 import hashlib
 import json
@@ -98,15 +98,18 @@ def finalize(run_id):
     # Preserve stable identity when an existing canonical key was supplied via an alias.
     previous = [dict(r, key=identities[r['key']]['key']) if r['key'] in identities else r for r in previous]
     delta = changes(previous, full)
+    batches = {'full': full,
+               'new': [r for r in delta if r['change'] == 'new'],
+               'updated': [r for r in delta if r['change'] == 'updated']}
     locations = merge_locations(read(SEARCH / 'locations.json', {'version': 1, 'locations': [], 'query_cache': {}}),
                                 enriched, memory, read(folder / 'geocoding.json', []), run_id)
     outputs = ROOT / 'events-import'
-    files = {kind: outputs / f'{run_id}-{kind}.json' for kind in ('incremental', 'full')}
+    files = {kind: outputs / f'{run_id}-{kind}.json' for kind in batches}
     report_path = outputs / f'{run_id}.md'
     if any(p.exists() for p in [*files.values(), report_path]):
         raise ValueError('Output already exists; keeping temporary research')
     manifest = dict(run_id=run_id, report_file=report_path.relative_to(ROOT).as_posix(), exports={})
-    for kind, entries in [('incremental', delta), ('full', full)]:
+    for kind, entries in batches.items():
         staged = folder / f'{kind}.json'
         write(staged, [r['event'] for r in entries])
         counts = validate_import(staged)
@@ -118,13 +121,13 @@ def finalize(run_id):
     manifest['rechecked'] = [t['key'] for t in plan if active(identities[t['key']]['event'], finished)]
     report = (folder / 'report.md').read_text(encoding='utf-8')
     report += '\n\n## Автоматическая проверка выпуска\n\n'
-    for kind in ('incremental', 'full'):
+    for kind in batches:
         item = manifest['exports'][kind]
         report += f'- [{kind}]({files[kind].name}): {item["validation"]["total"]} событий, {item["validation"]["drafts"]} черновиков.\n'
-    report += '\nИнкремент содержит целые новые/изменённые карточки, а не патчи. При загрузке проверить план добавлений и обновлений импортёра. Полный и инкрементальный наборы — альтернативные выгрузки; не загружать их совместно.\n\n'
+    report += '\nfull — накопительный набор всех незавершившихся событий; new — только новые; updated — только изменённые известные карточки. new и updated не пересекаются и содержат целые карточки, а не патчи. При загрузке проверить план добавлений и обновлений импортёра. Использовать либо full, либо new и updated; совместная загрузка full с ними повторит карточки.\n\n'
     report += '| Набор | № | Ключ | Изменение |\n| --- | --- | --- | --- |\n'
     delta_keys = {r['key']: r['change'] for r in delta}
-    for kind, entries in [('incremental', delta), ('full', full)]:
+    for kind, entries in batches.items():
         for pos, entry in enumerate(entries, 1):
             report += f'| {kind} | {pos} | {entry["key"]} | {delta_keys.get(entry["key"], "unchanged")} |\n'
     unknown = [r['key'] for r in full if not r['event']['start_date'] or

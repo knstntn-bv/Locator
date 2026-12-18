@@ -333,10 +333,19 @@
           "event_url": "https://gamesday.ru/index.html",
           "event_key": "legacy-export-82",
           "result": "useful"
+        },
+        {
+          "run_id": "2026-12-18-winter-places",
+          "event_url": "https://gamesday.ru/index.html",
+          "result": "read",
+          "checked_at": "2026-12-18T19:22:10.651482+00:00"
         }
       ],
       "last_checked_at": "2026-12-14T19:36:31.166263+03:00",
-      "notes": "Официальный анонс в events.json#legacy_metadata.discovery. Историческая находка; актуальность в рамках создания навыка не проверялась."
+      "notes": "Официальный анонс в events.json#legacy_metadata.discovery. Историческая находка; актуальность в рамках создания навыка не проверялась.",
+      "cities": [
+        "Москва"
+      ]
     },
     {
       "id": "zapovedny",
@@ -1978,6 +1987,244 @@
         "Сортавала"
       ],
       "notes": "Афиша прочитана, конкретные январские сеансы в текущей попытке не найдены."
+    },
+    {
+      "id": "vdnh",
+      "name": "ВДНХ: каток",
+      "url": "https://vdnh.ru/katok/",
+      "status": "candidate",
+      "kind": "venue",
+      "categories": [
+        "Событие"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-18-winter-places",
+          "event_url": "https://vdnh.ru/katok/",
+          "result": "read",
+          "checked_at": "2026-12-18T19:22:10.651482+00:00"
+        }
+      ],
+      "cities": [
+        "Москва"
+      ]
+    },
+    {
+      "id": "parkfili",
+      "name": "Парки Фили и 50-летия Октября",
+      "url": "https://www.parkfili.ru/50let",
+      "status": "candidate",
+      "kind": "venue",
+      "categories": [
+        "Событие"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-18-winter-places",
+          "event_url": "https://www.parkfili.ru/50let",
+          "result": "read",
+          "checked_at": "2026-12-18T19:22:10.651482+00:00"
+        }
+      ],
+      "cities": [
+        "Москва"
+      ]
+    },
+    {
+      "id": "zimska-bajka",
+      "name": "Zimska bajka",
+      "url": "https://zimskabajka.rs/",
+      "status": "candidate",
+      "kind": "organizer",
+      "categories": [
+        "Фестиваль"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-18-winter-places",
+          "event_url": "https://zimskabajka.rs/",
+          "result": "read",
+          "checked_at": "2026-12-18T19:22:10.651482+00:00"
+        },
+        {
+          "run_id": "2026-12-18-winter-places",
+          "event_url": "https://zimskabajka.rs/lokacija/",
+          "result": "read",
+          "checked_at": "2026-12-18T19:22:10.651482+00:00"
+        }
+      ],
+      "cities": [
+        "Белград"
+      ]
+    },
+    {
+      "id": "decijigrad",
+      "name": "Dečiji Grad",
+      "url": "https://www.decijigrad.rs/",
+      "status": "candidate",
+      "kind": "aggregator",
+      "categories": [
+        "Событие",
+        "Фестиваль"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-18-winter-places",
+          "event_url": "https://www.decijigrad.rs/dogadjaji/zemunska-bajka-veliki-praznicni-festival-u-zemunu/",
+          "result": "read",
+          "checked_at": "2026-12-18T19:22:10.651482+00:00"
+        },
+        {
+          "run_id": "2026-12-18-winter-places",
+          "event_url": "https://www.decijigrad.rs/objave/klizanje-u-ledenoj-dvorani-pionir/",
+          "result": "read",
+          "checked_at": "2026-12-18T19:22:10.651482+00:00"
+        }
+      ],
+      "cities": [
+        "Белград"
+      ]
+    },
+    {
+      "id": "tasmajdan",
+      "name": "Спортцентр Ташмайдан / Пионир",
+      "url": "https://tasmajdan.rs/en/ice-hall-pionir/",
+      "status": "candidate",
+      "kind": "venue",
+      "categories": [
+        "Событие"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-18-winter-places",
+          "event_url": "https://tasmajdan.rs/en/portfolio/additional-recreational-ice-skating-session-2026/",
+          "result": "read",
+          "checked_at": "2026-12-18T19:22:10.651482+00:00"
+        },
+        {
+          "run_id": "2026-12-18-winter-places",
+          "event_url": "https://tasmajdan.rs/en/ice-hall-pionir/",
+          "result": "read",
+          "checked_at": "2026-12-18T19:22:10.651482+00:00"
+        }
+      ],
+      "cities": [
+        "Белград"
+      ]
+    },
+    {
+      "id": "gorsad-tomsk",
+      "name": "Городской сад Томска",
+      "url": "https://www.gorsad-tomsk.ru/",
+      "status": "candidate",
+      "kind": "venue",
+      "categories": [
+        "Событие",
+        "Выставка"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-18-winter-places",
+          "event_url": "https://www.gorsad-tomsk.ru/",
+          "result": "read",
+          "checked_at": "2026-12-18T19:22:10.651482+00:00"
+        },
+        {
+          "run_id": "2026-12-18-winter-places",
+          "event_url": "https://www.gorsad-tomsk.ru/contact/",
+          "result": "read",
+          "checked_at": "2026-12-18T19:22:10.651482+00:00"
+        }
+      ],
+      "cities": [
+        "Томск"
+      ]
+    },
+    {
+      "id": "vtomske",
+      "name": "Новости vtomske.ru",
+      "url": "https://vtomske.ru/",
+      "status": "candidate",
+      "kind": "aggregator",
+      "categories": [
+        "Событие",
+        "Фестиваль"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-18-winter-places",
+          "event_url": "https://vtomske.ru/news/217754-ledovye-gorodki-festivali-i-zabeg-kak-tomsk-vstretit-novyi-god",
+          "result": "read",
+          "checked_at": "2026-12-18T19:22:10.651482+00:00"
+        }
+      ],
+      "cities": [
+        "Томск"
+      ]
+    },
+    {
+      "id": "ticrk",
+      "name": "Туристский центр Карелии",
+      "url": "https://ticrk.ru/",
+      "status": "candidate",
+      "kind": "aggregator",
+      "categories": [
+        "Событие"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-18-winter-places",
+          "event_url": "https://ticrk.ru/regions/region/settlement/sights/sight/?CID=7521&ID=19159&PID=7741",
+          "result": "read",
+          "checked_at": "2026-12-18T19:22:10.651482+00:00"
+        }
+      ],
+      "cities": [
+        "Сортавала"
+      ]
+    },
+    {
+      "id": "tomskadm70-max",
+      "name": "Администрация Томска / MAX",
+      "url": "https://max.ru/tomskadm70",
+      "status": "candidate",
+      "kind": "organizer",
+      "categories": [
+        "Событие"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-18-winter-places",
+          "event_url": "https://max.ru/tomskadm70/AaKDq3DDc9s",
+          "result": "read",
+          "checked_at": "2026-12-18T19:22:10.651482+00:00"
+        }
+      ],
+      "cities": [
+        "Томск"
+      ]
+    },
+    {
+      "id": "tomsk-afisha-max",
+      "name": "Афиша Томска / MAX",
+      "url": "https://max.ru/tomsk_segodnya",
+      "status": "candidate",
+      "kind": "community",
+      "categories": [
+        "Выставка",
+        "Событие"
+      ],
+      "evidence": [
+        {
+          "run_id": "2026-12-18-winter-places",
+          "event_url": "https://max.ru/tomsk_segodnya/AaKCWYv9R4Y",
+          "result": "read",
+          "checked_at": "2026-12-18T19:22:10.651482+00:00"
+        }
+      ],
+      "cities": [
+        "Томск"
+      ]
     }
   ]
 }

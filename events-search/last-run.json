@@ -1,9 +1,9 @@
 {
   "protocol_version": 2,
-  "run_id": "2026-12-17-four-cities",
+  "run_id": "2026-12-18-winter-places",
   "status": "complete",
   "timezone": "Europe/Moscow",
-  "started_at": "2026-12-17T16:56:05.144928+00:00",
+  "started_at": "2026-12-18T19:10:58.337845+00:00",
   "cities": [
     "Москва",
     "Белград",
@@ -11,50 +11,71 @@
     "Сортавала"
   ],
   "discovery_end_date": "2027-01-31",
-  "final_time_filter_at": "2026-12-17T17:08:16.254575+00:00",
+  "final_time_filter_at": "2026-12-18T19:22:10.651482+00:00",
   "new_by_city": {
-    "Москва": 15,
-    "Белград": 8,
-    "Томск": 5,
-    "Сортавала": 5
+    "Москва": 2,
+    "Белград": 3,
+    "Томск": 3,
+    "Сортавала": 1
   },
+  "coverage": [
+    "обычные мероприятия по категориям",
+    "катки",
+    "тюбинг",
+    "прогулочные пространства",
+    "повторное обогащение 87 известных карточек"
+  ],
   "deferred_findings": [
     {
-      "title": "Выставка «Златые лики»",
-      "url": "https://castle.moscow/event/vystavka-zlatye-liki-7-i-8-janvarja/",
-      "reason": "Текст 7–8 января, структурированное окончание 8 февраля. До уточнения не экспортируется."
-    }
-  ],
-  "source_access_notes": [
+      "title": "ГУМ-Каток и ГУМ-Ярмарка",
+      "urls": [
+        "https://gum-katok.ru/",
+        "https://gum-katok.ru/yarmarka-new/"
+      ],
+      "reason": "Официальный сайт отдаёт только JS-заглушку. Индексируемые даты противоречат вторичному анонсу; в этой попытке не добавлено."
+    },
     {
-      "url": "https://t.me/s/moscowtopafisha",
-      "result": "unavailable"
+      "title": "Катки Сортавалы по списку 2023/24",
+      "url": "https://gov10.ru/upload/iblock/79c/mjx8v7h5sl07dfhadi4y1ht7rn4iq622/Ledovye-katki-2023.pdf",
+      "reason": "Старый сезон не подтверждает зиму 2026/27."
+    },
+    {
+      "title": "Тюбинговые горки Воронцово, Царицыно, Северный речной вокзал",
+      "reason": "Открытие части площадок ещё ожидается, сезон не подтверждён первичными анонсами в этой попытке."
     }
   ],
   "outputs": {
-    "run_id": "2026-12-17-four-cities",
-    "report_file": "events-import/2026-12-17-four-cities.md",
+    "run_id": "2026-12-18-winter-places",
+    "report_file": "events-import/2026-12-18-winter-places.md",
     "exports": {
-      "incremental": {
-        "file": "events-import/2026-12-17-four-cities-incremental.json",
-        "validation": {
-          "total": 36,
-          "drafts": 0
-        },
-        "sha256": "9365e4ce95d5dc90e6a568e92dc1492c78832211aba7f4c0d163572c9d262056"
-      },
       "full": {
-        "file": "events-import/2026-12-17-four-cities-full.json",
+        "file": "events-import/2026-12-18-winter-places-full.json",
         "validation": {
-          "total": 107,
+          "total": 113,
+          "drafts": 4
+        },
+        "sha256": "17c2a1f03a88a1e3f36db8f585f332ed5e3511e17b3977f77f44c95dcf7a814b"
+      },
+      "new": {
+        "file": "events-import/2026-12-18-winter-places-new.json",
+        "validation": {
+          "total": 9,
+          "drafts": 4
+        },
+        "sha256": "84e2e65289e4d1ec4b27c18bc8bd061c6c1f52f2a8ef67543a33606058b2648b"
+      },
+      "updated": {
+        "file": "events-import/2026-12-18-winter-places-updated.json",
+        "validation": {
+          "total": 1,
           "drafts": 0
         },
-        "sha256": "86512327369ff15ba1c4d884cc1eee5ceb34ef1eda9c99c805dc651d4e43fafb"
+        "sha256": "573e2ccc3da2fc9d10a3654b360c6234cb947293b335392533d78f39ab17ef16"
       }
     },
     "changes": [
       {
-        "key": "run-20261217-bgf-2026-12-18",
+        "key": "run-20261218-vdnh-rink",
         "change": "new",
         "changed_fields": [
           "title",
@@ -76,7 +97,7 @@
         ]
       },
       {
-        "key": "run-20261217-bgf-2026-12-24",
+        "key": "run-20261218-zemun",
         "change": "new",
         "changed_fields": [
           "title",
@@ -98,7 +119,7 @@
         ]
       },
       {
-        "key": "run-20261217-bgf-2026-12-25",
+        "key": "run-20261218-bajka",
         "change": "new",
         "changed_fields": [
           "title",
@@ -120,7 +141,7 @@
         ]
       },
       {
-        "key": "run-20261217-sortavala-newyear-buffet",
+        "key": "run-20261218-tomsk-zazerkalye",
         "change": "new",
         "changed_fields": [
           "title",
@@ -142,543 +163,7 @@
         ]
       },
       {
-        "key": "run-20261217-sortavala-newyear-leningrad",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-sortavala-bastion",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "legacy-export-104",
-        "change": "updated",
-        "changed_fields": [
-          "end_time",
-          "registration_url"
-        ]
-      },
-      {
-        "key": "run-20261217-msk-imperial-tree-12",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-msk-imperial-tree-16",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-tomsk-2027-01-03",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-sortavala-lukinsky",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-tomsk-2027-01-04",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-msk-kremlin-cuisine",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-tomsk-2027-01-05",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-msk-krutitsy-tour-6-12",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-msk-krutitsy-tour-6-13",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-msk-krutitsy-tour-6-14",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-msk-krutitsy-tour-6-15",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-msk-krutitsy-tour-6-16",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-msk-krutitsy-tour-6-17",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-tomsk-2027-01-06",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-msk-krutitsy-tour-7-12",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-msk-krutitsy-tour-7-13",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-msk-krutitsy-tour-7-14",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-msk-krutitsy-tour-7-15",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-msk-krutitsy-tour-7-16",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-msk-krutitsy-tour-7-17",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-tomsk-2027-01-07",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-bgf-2027-01-15",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-belgrade-rock-voices",
+        "key": "run-20261218-tomsk-zabavy",
         "change": "new",
         "changed_fields": [
           "title",
@@ -701,106 +186,97 @@
       },
       {
         "key": "run-20261217-bgf-2027-01-22",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-agro-belgrade",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-sortavala-odnazhdy",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261217-bgf-2027-01-29",
-        "change": "new",
-        "changed_fields": [
-          "title",
-          "description",
-          "start_date",
-          "end_date",
-          "start_time",
-          "end_time",
-          "timezone",
-          "location_name",
-          "address",
-          "latitude",
-          "longitude",
-          "category_id",
-          "website_url",
-          "registration_url",
-          "cost",
-          "organizer_id"
-        ]
-      },
-      {
-        "key": "run-20261214-refresh-prostokvashino",
         "change": "updated",
         "changed_fields": [
-          "latitude",
-          "longitude"
+          "registration_url"
         ]
       },
       {
-        "key": "run-20261214-refresh-rozhdestvenskiy-dar",
-        "change": "updated",
+        "key": "run-20261218-gorsad",
+        "change": "new",
         "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
           "latitude",
-          "longitude"
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261218-pionir",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261218-tube50",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
+        ]
+      },
+      {
+        "key": "run-20261218-vakkosalmi",
+        "change": "new",
+        "changed_fields": [
+          "title",
+          "description",
+          "start_date",
+          "end_date",
+          "start_time",
+          "end_time",
+          "timezone",
+          "location_name",
+          "address",
+          "latitude",
+          "longitude",
+          "category_id",
+          "website_url",
+          "registration_url",
+          "cost",
+          "organizer_id"
         ]
       }
     ],
@@ -819,7 +295,6 @@
       "legacy-export-89",
       "legacy-export-90",
       "legacy-export-91",
-      "legacy-export-99",
       "legacy-export-102",
       "legacy-export-103",
       "legacy-export-104",
@@ -860,301 +335,132 @@
       "run-20261214-refresh-cashflow-2026-12-22",
       "run-20261214-refresh-cashflow-2026-12-29",
       "run-20261214-refresh-prostokvashino",
-      "run-20261214-refresh-rozhdestvenskiy-dar"
+      "run-20261214-refresh-rozhdestvenskiy-dar",
+      "run-20261217-msk-kremlin-cuisine",
+      "run-20261217-msk-imperial-tree-12",
+      "run-20261217-msk-imperial-tree-16",
+      "run-20261217-msk-krutitsy-tour-6-12",
+      "run-20261217-msk-krutitsy-tour-6-13",
+      "run-20261217-msk-krutitsy-tour-6-14",
+      "run-20261217-msk-krutitsy-tour-6-15",
+      "run-20261217-msk-krutitsy-tour-6-16",
+      "run-20261217-msk-krutitsy-tour-6-17",
+      "run-20261217-msk-krutitsy-tour-7-12",
+      "run-20261217-msk-krutitsy-tour-7-13",
+      "run-20261217-msk-krutitsy-tour-7-14",
+      "run-20261217-msk-krutitsy-tour-7-15",
+      "run-20261217-msk-krutitsy-tour-7-16",
+      "run-20261217-msk-krutitsy-tour-7-17",
+      "run-20261217-bgf-2026-12-24",
+      "run-20261217-bgf-2026-12-25",
+      "run-20261217-bgf-2027-01-15",
+      "run-20261217-bgf-2027-01-22",
+      "run-20261217-bgf-2027-01-29",
+      "run-20261217-belgrade-rock-voices",
+      "run-20261217-agro-belgrade",
+      "run-20261217-tomsk-2027-01-03",
+      "run-20261217-tomsk-2027-01-04",
+      "run-20261217-tomsk-2027-01-05",
+      "run-20261217-tomsk-2027-01-06",
+      "run-20261217-tomsk-2027-01-07",
+      "run-20261217-sortavala-newyear-buffet",
+      "run-20261217-sortavala-newyear-leningrad",
+      "run-20261217-sortavala-bastion",
+      "run-20261217-sortavala-lukinsky",
+      "run-20261217-sortavala-odnazhdy"
     ]
   },
   "candidates": [
     {
-      "key": "run-20261217-msk-kremlin-cuisine",
+      "key": "run-20261218-vdnh-rink",
       "city": "Москва",
-      "title": "Легенды кремлёвской кухни",
-      "url": "https://castle.moscow/event/gastronomicheskaja-jekskursija-legendy-kremljovskoj-kuhni-5-janvarja-v-18-00/"
+      "title": "Каток на ВДНХ: сезон 2026/27",
+      "category_name": "Событие",
+      "url": "https://vdnh.ru/katok/"
     },
     {
-      "key": "run-20261217-msk-imperial-tree-12",
+      "key": "run-20261218-tube50",
       "city": "Москва",
-      "title": "Ёлка «Путешествие в Российскую Империю»",
-      "url": "https://castle.moscow/event/rozhdestvenskaja-jolka-puteshestvie-v-rossijskuju-imperiju-3-janvarja/"
+      "title": "Тюбинговая горка в парке 50-летия Октября",
+      "category_name": "Событие",
+      "url": "https://www.parkfili.ru/50let"
     },
     {
-      "key": "run-20261217-msk-imperial-tree-16",
+      "key": "legacy-export-82",
       "city": "Москва",
-      "title": "Ёлка «Путешествие в Российскую Империю»",
-      "url": "https://castle.moscow/event/rozhdestvenskaja-jolka-puteshestvie-v-rossijskuju-imperiju-3-janvarja/"
+      "title": "День Игр — фестиваль настольных игр",
+      "category_name": "Фестиваль",
+      "url": "https://gamesday.ru/index.html",
+      "disposition": "known_unchanged"
     },
     {
-      "key": "run-20261217-msk-krutitsy-tour-6-12",
-      "city": "Москва",
-      "title": "Рождественская обзорная экскурсия по Крутицкому подворью",
-      "url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
-    },
-    {
-      "key": "run-20261217-msk-krutitsy-tour-6-13",
-      "city": "Москва",
-      "title": "Рождественская обзорная экскурсия по Крутицкому подворью",
-      "url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
-    },
-    {
-      "key": "run-20261217-msk-krutitsy-tour-6-14",
-      "city": "Москва",
-      "title": "Рождественская обзорная экскурсия по Крутицкому подворью",
-      "url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
-    },
-    {
-      "key": "run-20261217-msk-krutitsy-tour-6-15",
-      "city": "Москва",
-      "title": "Рождественская обзорная экскурсия по Крутицкому подворью",
-      "url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
-    },
-    {
-      "key": "run-20261217-msk-krutitsy-tour-6-16",
-      "city": "Москва",
-      "title": "Рождественская обзорная экскурсия по Крутицкому подворью",
-      "url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
-    },
-    {
-      "key": "run-20261217-msk-krutitsy-tour-6-17",
-      "city": "Москва",
-      "title": "Рождественская обзорная экскурсия по Крутицкому подворью",
-      "url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
-    },
-    {
-      "key": "run-20261217-msk-krutitsy-tour-7-12",
-      "city": "Москва",
-      "title": "Рождественская обзорная экскурсия по Крутицкому подворью",
-      "url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
-    },
-    {
-      "key": "run-20261217-msk-krutitsy-tour-7-13",
-      "city": "Москва",
-      "title": "Рождественская обзорная экскурсия по Крутицкому подворью",
-      "url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
-    },
-    {
-      "key": "run-20261217-msk-krutitsy-tour-7-14",
-      "city": "Москва",
-      "title": "Рождественская обзорная экскурсия по Крутицкому подворью",
-      "url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
-    },
-    {
-      "key": "run-20261217-msk-krutitsy-tour-7-15",
-      "city": "Москва",
-      "title": "Рождественская обзорная экскурсия по Крутицкому подворью",
-      "url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
-    },
-    {
-      "key": "run-20261217-msk-krutitsy-tour-7-16",
-      "city": "Москва",
-      "title": "Рождественская обзорная экскурсия по Крутицкому подворью",
-      "url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
-    },
-    {
-      "key": "run-20261217-msk-krutitsy-tour-7-17",
-      "city": "Москва",
-      "title": "Рождественская обзорная экскурсия по Крутицкому подворью",
-      "url": "https://castle.moscow/event/rozhdestvenskaja-jekskursija-s-master-klassom-izgotovlenie-shhelkunchika-6-i-7-janvarja/"
-    },
-    {
-      "key": "run-20261217-bgf-2026-12-18",
+      "key": "run-20261218-bajka",
       "city": "Белград",
-      "title": "Гранди и Канг",
-      "url": "https://www.bgf.rs/repertoar_cp/grandi-i-kang/"
+      "title": "Zimska bajka — зимний фестиваль в Савском парке",
+      "category_name": "Фестиваль",
+      "url": "https://zimskabajka.rs/"
     },
     {
-      "key": "run-20261217-bgf-2026-12-24",
+      "key": "run-20261218-zemun",
       "city": "Белград",
-      "title": "Новогодний концерт Белградской филармонии",
-      "url": "https://www.bgf.rs/repertoar_cp/novogodisnji-koncert-beogradske-filharmonije/"
+      "title": "Zemunska bajka — праздничный фестиваль в Земуне",
+      "category_name": "Фестиваль",
+      "url": "https://www.decijigrad.rs/dogadjaji/zemunska-bajka-veliki-praznicni-festival-u-zemunu/"
     },
     {
-      "key": "run-20261217-bgf-2026-12-25",
+      "key": "run-20261218-pionir",
       "city": "Белград",
-      "title": "Новогодний концерт Белградской филармонии",
-      "url": "https://www.bgf.rs/repertoar_cp/novogodishni-kontsert-beogradske-filharmonije/"
+      "title": "Массовое катание в ледовом дворце «Пионир»",
+      "category_name": "Событие",
+      "url": "https://tasmajdan.rs/en/ice-hall-pionir/"
     },
     {
-      "key": "run-20261217-bgf-2027-01-15",
-      "city": "Белград",
-      "title": "Скальоне и Князев",
-      "url": "https://www.bgf.rs/repertoar_cp/skalone-i-knazev/"
-    },
-    {
-      "key": "run-20261217-bgf-2027-01-22",
-      "city": "Белград",
-      "title": "Смбатян и Сидорова",
-      "url": "https://www.bgf.rs/repertoar_cp/smbatjan-i-sidorova/"
-    },
-    {
-      "key": "run-20261217-bgf-2027-01-29",
-      "city": "Белград",
-      "title": "Хасан и Дебарг",
-      "url": "https://www.bgf.rs/repertoar_cp/kerem-hasan-i-luka-debarg/"
-    },
-    {
-      "key": "run-20261217-belgrade-rock-voices",
-      "city": "Белград",
-      "title": "Legendary Rock Voices",
-      "url": "https://legendaryrockvoices.com/serbia/"
-    },
-    {
-      "key": "run-20261217-agro-belgrade",
-      "city": "Белград",
-      "title": "Agro Belgrade 2027",
-      "url": "https://agrobelgrade.com/posetite-sajam/"
-    },
-    {
-      "key": "run-20261217-tomsk-2027-01-03",
+      "key": "run-20261218-gorsad",
       "city": "Томск",
-      "title": "Чайковский на органе",
-      "url": "https://tomskfil.ru/afisha/chajkovskij-na-organe-2027/"
+      "title": "Городской сад: зимний отдых и каток",
+      "category_name": "Событие",
+      "url": "https://www.gorsad-tomsk.ru/"
     },
     {
-      "key": "run-20261217-tomsk-2027-01-04",
+      "key": "run-20261218-tomsk-zabavy",
       "city": "Томск",
-      "title": "Новогоднее Ба-РОК-Ко",
-      "url": "https://tomskfil.ru/afisha/novogodnee-ba-rok-ko/"
+      "title": "Зимние забавы — городской семейный фестиваль",
+      "category_name": "Фестиваль",
+      "url": "https://vtomske.ru/news/217754-ledovye-gorodki-festivali-i-zabeg-kak-tomsk-vstretit-novyi-god"
     },
     {
-      "key": "run-20261217-tomsk-2027-01-05",
+      "key": "run-20261218-tomsk-zazerkalye",
       "city": "Томск",
-      "title": "Белорусские легенды: новогодний концерт",
-      "url": "https://tomskfil.ru/afisha/%C2%ABbelorusskie-legendy%C2%BB-v-novogodnem-konczerte/"
+      "title": "Зазеркалье. В гостях у Звёздочки",
+      "category_name": "Выставка",
+      "url": "https://www.gorsad-tomsk.ru/"
     },
     {
-      "key": "run-20261217-tomsk-2027-01-06",
-      "city": "Томск",
-      "title": "Рождественский вертеп на песке",
-      "url": "https://tomskfil.ru/afisha/rozhdestvenskij-vertep-na-peske-2027/"
-    },
-    {
-      "key": "run-20261217-tomsk-2027-01-07",
-      "city": "Томск",
-      "title": "Рождественский концерт",
-      "url": "https://tomskfil.ru/afisha/rozhdestvenskij-konczert-2027/"
-    },
-    {
-      "key": "run-20261217-sortavala-newyear-buffet",
+      "key": "run-20261218-vakkosalmi",
       "city": "Сортавала",
-      "title": "Новый год 2027 в кафе «Буфетъ»",
-      "url": "https://hotelmayak.com/new-year"
-    },
-    {
-      "key": "run-20261217-sortavala-newyear-leningrad",
-      "city": "Сортавала",
-      "title": "Новый год 2027 в ресторане «Ленинград»",
-      "url": "https://hotelmayak.com/new-year"
-    },
-    {
-      "key": "run-20261217-sortavala-bastion",
-      "city": "Сортавала",
-      "title": "Новогодние празднества в парке «Бастiонъ»",
-      "url": "https://bastionpark.ru/"
-    },
-    {
-      "key": "run-20261217-sortavala-lukinsky",
-      "city": "Сортавала",
-      "title": "Николай Лукинский",
-      "url": "https://www.orbilet.ru/city/sortavala"
-    },
-    {
-      "key": "run-20261217-sortavala-odnazhdy",
-      "city": "Сортавала",
-      "title": "Однажды вечером",
-      "url": "https://www.orbilet.ru/city/sortavala"
+      "title": "Парк Ваккосалми: прогулочные дорожки и виды на город",
+      "category_name": "Событие",
+      "url": "https://ticrk.ru/regions/region/settlement/sights/sight/?CID=7521&ID=19159&PID=7741"
     }
   ],
   "finalized": true,
   "sources_added": [
-    "belgrade-philharmonic",
-    "agro-belgrade",
-    "belgrade-fair",
-    "legendary-rock-voices",
-    "mticket-serbia",
-    "kolarac",
-    "tomsk-philharmonic",
-    "sortavala-mayak",
-    "sortavala-ladoga",
-    "sortavala-bastion",
-    "orbilet-sortavala",
-    "organ-sortavala"
+    "vdnh",
+    "parkfili",
+    "zimska-bajka",
+    "decijigrad",
+    "tasmajdan",
+    "gorsad-tomsk",
+    "vtomske",
+    "ticrk",
+    "tomskadm70-max",
+    "tomsk-afisha-max"
   ],
-  "discovery_query_labels": [
-    "Москва события декабрь 2026 январь 2027 выставки квизы концерты митапы",
-    "Belgrade events December 2026 January 2027 exhibitions concerts festivals",
-    "Томск события декабрь 2026 январь 2027 выставки спектакли концерты квизы",
-    "Сортавала события декабрь 2026 январь 2027 афиша"
-  ],
-  "coverage_note": "Групповые формулировки в discovery_query_labels обозначают направления охвата; точные выполненные запросы по каждой включённой карточке сохранены в events.json/research.",
-  "manual_corrections": [
+  "deduplicated_findings": [
     {
-      "correction_id": "2026-12-17-sortavala-center-user-coordinates",
-      "checked_at": "2026-12-17T17:20:11.806888+00:00",
-      "event_keys": [
-        "run-20261217-sortavala-lukinsky",
-        "run-20261217-sortavala-odnazhdy"
-      ],
-      "source": "user",
-      "fields": [
-        "address",
-        "latitude",
-        "longitude"
-      ],
-      "database": "not_accessed_after_user_cancelled_database_work"
-    },
-    {
-      "correction_id": "2026-12-17-remaining-29-coordinates",
-      "checked_at": "2026-12-17T17:25:06.145119+00:00",
-      "event_keys": [
-        "run-20261217-agro-belgrade",
-        "run-20261217-belgrade-rock-voices",
-        "run-20261217-bgf-2026-12-18",
-        "run-20261217-bgf-2026-12-24",
-        "run-20261217-bgf-2026-12-25",
-        "run-20261217-bgf-2027-01-15",
-        "run-20261217-bgf-2027-01-22",
-        "run-20261217-bgf-2027-01-29",
-        "run-20261217-msk-imperial-tree-12",
-        "run-20261217-msk-imperial-tree-16",
-        "run-20261217-msk-kremlin-cuisine",
-        "run-20261217-msk-krutitsy-tour-6-12",
-        "run-20261217-msk-krutitsy-tour-6-13",
-        "run-20261217-msk-krutitsy-tour-6-14",
-        "run-20261217-msk-krutitsy-tour-6-15",
-        "run-20261217-msk-krutitsy-tour-6-16",
-        "run-20261217-msk-krutitsy-tour-6-17",
-        "run-20261217-msk-krutitsy-tour-7-12",
-        "run-20261217-msk-krutitsy-tour-7-13",
-        "run-20261217-msk-krutitsy-tour-7-14",
-        "run-20261217-msk-krutitsy-tour-7-15",
-        "run-20261217-msk-krutitsy-tour-7-16",
-        "run-20261217-msk-krutitsy-tour-7-17",
-        "run-20261217-sortavala-bastion",
-        "run-20261217-tomsk-2027-01-03",
-        "run-20261217-tomsk-2027-01-04",
-        "run-20261217-tomsk-2027-01-05",
-        "run-20261217-tomsk-2027-01-06",
-        "run-20261217-tomsk-2027-01-07"
-      ],
-      "fields": [
-        "latitude",
-        "longitude"
-      ],
-      "venues": 9,
-      "database": "not_accessed"
-    },
-    {
-      "correction_id": "2026-12-17-two-earlier-venues-user-coordinates",
-      "checked_at": "2026-12-17T17:28:23.630855+00:00",
-      "event_keys": [
-        "run-20261214-refresh-prostokvashino",
-        "run-20261214-refresh-rozhdestvenskiy-dar"
-      ],
-      "source": "user",
-      "fields": [
-        "latitude",
-        "longitude"
-      ],
-      "database": "not_accessed"
+      "alias": "run-20261218-gamesday",
+      "key": "legacy-export-82",
+      "reason": "same official URL, dates, venue and coordinates; existing canonical event unchanged"
     }
   ]
 }

@@ -85,14 +85,14 @@ class ExportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             require_review(r, ['cost'], AT, AT)
 
-    def test_finalize_produces_two_exports_and_cleans_only_after_checks(self):
+    def test_finalize_splits_new_updated_unchanged_and_ended_into_three_exports(self):
         project = Path(__file__).resolve().parents[2]
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             (root / 'src').mkdir()
             shutil.copyfile(project / 'src/events-import.ts', root / 'src/events-import.ts')
             search = root / 'events-search'
-            write(search / 'events.json', dict(version=1, events=[record(cost=None), record('ended', end_date='2026-12-13')]))
+            write(search / 'events.json', dict(version=1, events=[record(cost=None), record('ended', end_date='2026-12-13'), record('unchanged')]))
             shutil.copyfile(project / 'events-search/categories.json', search / 'categories.json')
             write(search / 'locations.json', dict(locations=[], query_cache={}))
             (root / 'events-import').mkdir()
@@ -101,27 +101,32 @@ class ExportTests(unittest.TestCase):
                 run = json.loads((folder / 'run.json').read_text(encoding='utf-8'))
                 run.update(status='complete', final_time_filter_at=AT.isoformat())
                 write(folder / 'run.json', run)
-                enriched = [record(cost='500 ₽')]
+                enriched = [record(cost='500 ₽'), record('new')]
                 write(folder / 'enriched.json', enriched)
-                write(folder / 'candidates.json', [])
-                write(folder / 'index.json', [dict(key='existing', position=1)])
-                write(folder / 'events-import.json', [enriched[0]['event']])
+                write(folder / 'candidates.json', [dict(key='new')])
+                write(folder / 'index.json', [dict(key='existing', position=1), dict(key='new', position=2)])
+                write(folder / 'events-import.json', [r['event'] for r in enriched])
                 (folder / 'report.md').write_text('Тестовый отчёт', encoding='utf-8')
                 with self.assertRaisesRegex(ValueError, 'information_review'):
                     finalize_search.finalize('2026-12-14-test')
                 self.assertTrue(folder.exists())
                 self.assertEqual(list((root / 'events-import').iterdir()), [])
                 enriched[0]['information_review'] = review(['cost'])
+                enriched[1]['information_review'] = review(finalize_search.REVIEW_FIELDS)
                 write(folder / 'enriched.json', enriched)
                 manifest = finalize_search.finalize('2026-12-14-test')
                 self.assertFalse(folder.exists())
-                for kind in ('full', 'incremental'):
+                self.assertEqual(set(manifest['exports']), {'full', 'new', 'updated'})
+                for kind, titles in [('full', {'existing', 'new', 'unchanged'}), ('new', {'new'}), ('updated', {'existing'})]:
                     rows = json.loads((root / manifest['exports'][kind]['file']).read_text(encoding='utf-8'))
-                    self.assertEqual(len(rows), 1)
-                    self.assertEqual(rows[0]['cost'], '500 ₽')
+                    self.assertEqual({r['title'] for r in rows}, titles)
+                    self.assertEqual(len(rows), len(titles))
+                    if kind == 'updated':
+                        self.assertEqual(rows[0]['cost'], '500 ₽')
+                self.assertEqual(len(list((root / 'events-import').glob('*.json'))), 3)
                 self.assertEqual(manifest['changes'][0]['change'], 'updated')
                 self.assertTrue((search / 'export-state.json').exists())
-                self.assertEqual(len(json.loads((search / 'events.json').read_text(encoding='utf-8'))['events']), 2)
+                self.assertEqual(len(json.loads((search / 'events.json').read_text(encoding='utf-8'))['events']), 4)
                 # Another search with no new facts still exports the complete catalogue.
                 second = prepare_search.prepare('2026-12-14-unchanged', AT)
                 metadata = json.loads((second / 'run.json').read_text(encoding='utf-8'))
@@ -131,8 +136,10 @@ class ExportTests(unittest.TestCase):
                     write(second / name, [])
                 (second / 'report.md').write_text('Без изменений', encoding='utf-8')
                 next_output = finalize_search.finalize('2026-12-14-unchanged')
-                self.assertEqual(next_output['exports']['incremental']['validation']['total'], 0)
-                self.assertEqual(next_output['exports']['full']['validation']['total'], 1)
+                for kind in ('new', 'updated'):
+                    self.assertEqual(next_output['exports'][kind]['validation']['total'], 0)
+                    self.assertEqual(json.loads((root / next_output['exports'][kind]['file']).read_text(encoding='utf-8')), [])
+                self.assertEqual(next_output['exports']['full']['validation']['total'], 3)
 
 
 if __name__ == '__main__':
