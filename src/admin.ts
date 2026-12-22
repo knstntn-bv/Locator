@@ -75,6 +75,7 @@ let count = 0;
 let loaded = false;
 let busy = false;
 let authorized = false;
+let adminRole = false;
 let fileVersion = 0;
 const editor = document.querySelector<HTMLDialogElement>('#editor')!;
 const editForm = document.querySelector<HTMLFormElement>('#edit-form')!;
@@ -111,7 +112,7 @@ function openEditor(event?: Event) {
   const linkKeys = ['cost', 'website_url', 'registration_url'];
   const editorKeys = ['id', 'title', 'category_id', 'visibility', 'description', ...dateKeys, ...linkKeys, ...Object.keys(fieldLabels).filter(key => !['id', 'title', 'category_id', 'visibility', 'description', 'starts_at', 'ends_at', ...dateKeys, ...linkKeys, ...locationKeys].includes(key)), ...locationKeys];
   for (const key of editorKeys) {
-    if (key === 'creator_id') attachEventImage(fields, currentImagePath ? client!.storage.from('event-images').getPublicUrl(currentImagePath).data.publicUrl : null, value => { editedImage = value; });
+    if (adminRole && key === 'creator_id') attachEventImage(fields, currentImagePath ? client!.storage.from('event-images').getPublicUrl(currentImagePath).data.publicUrl : null, value => { editedImage = value; });
     if (key === 'start_date' || key === 'location_name') {
       const divider = document.createElement('hr'); divider.className = 'editor-divider';
       const heading = document.createElement('h3'); heading.className = 'editor-block-title'; heading.textContent = key === 'start_date' ? 'Даты и время' : 'Локация';
@@ -200,10 +201,10 @@ editForm.addEventListener('submit', async event => {
       const upload = await client.storage.from('event-images').upload(imagePath, editedImage, { upsert: false, contentType: editedImage.type });
       if (upload.error) throw new Error(upload.error.message);
     } else if (editedImage === null) imagePath = null;
-    const { error } = await client.rpc('save_local_events', { items: [{ ...values, image_path: imagePath }], event_id: editingId });
+    const { error } = await client.rpc('save_local_events', { items: [{ ...values, ...(adminRole ? { image_path: imagePath } : {}) }], event_id: editingId });
     if (error) throw new Error(error.message);
     editor.close(); message.textContent = editingId ? 'Событие сохранено.' : 'Событие создано.';
-    await cleanupImages();
+    if (adminRole) await cleanupImages();
     try { await refresh(); } catch (error) { message.textContent += ` Таблица не обновлена: ${(error as Error).message}`; }
   } catch (error) { editError.textContent = `Не удалось сохранить: ${(error as Error).message}`; }
   finally {
@@ -232,14 +233,14 @@ async function refresh() {
   const { data: categoryData, error: categoryError } = await client.from('categories').select('id,name').order('name');
   if (categoryError) throw new Error(categoryError.message);
   categories = categoryData;
-  const { data: profileData, error: profileError } = await client.rpc('admin_list_users');
+  const { data: profileData, error: profileError } = adminRole ? await client.rpc('admin_list_users') : await client.from('users').select('id,name').eq('id', currentProfileId!);
   if (profileError) throw new Error(profileError.message);
   profiles = profileData;
   const events: Event[] = [];
   for (let offset = 0; ; offset += 500) {
     const { data, error } = await client.from('events').select('*').order('start_date').order('id').range(offset, offset + 499);
     if (error) throw new Error(error.message);
-    events.push(...data as Event[]);
+    events.push(...(data as Event[]).filter(event => adminRole || event.creator_id === currentProfileId));
     if (data.length < 500) break;
   }
   const rows = document.querySelector('#rows')!;
@@ -261,7 +262,7 @@ async function refresh() {
         if (error) throw new Error(`Не удалось удалить событие: ${error.message}`);
         if (!data?.length) throw new Error('Событие не найдено или нет права удаления.');
         message.textContent = `Событие «${event.title ?? "Без названия"}» удалено.`;
-        await cleanupImages();
+        if (adminRole) await cleanupImages();
         try { await refresh(); } catch (error) { message.textContent += ` Таблица не обновлена: ${(error as Error).message}`; }
       });
     });
@@ -326,7 +327,7 @@ clear.addEventListener('click', () => {
     const { error } = await client!.rpc('clear_all_events');
     if (error) throw new Error(`Очистка не выполнена: ${error.message}`);
     message.textContent = 'Все события удалены.';
-    await cleanupImages();
+    if (adminRole) await cleanupImages();
     try { await refresh(); } catch (error) { loaded = false; message.textContent += ` Таблица не обновлена: ${(error as Error).message}`; }
   });
 });
@@ -338,6 +339,12 @@ const authForm = document.querySelector<HTMLFormElement>('#auth-form')!;
 const authMessage = document.querySelector<HTMLElement>('#auth-message')!;
 const logout = document.querySelector<HTMLButtonElement>('#logout')!;
 const content = document.querySelector<HTMLElement>('#admin-content')!;
+const retryAccess = document.createElement('button');
+retryAccess.type = 'button';
+retryAccess.textContent = 'Проверить доступ';
+retryAccess.hidden = true;
+authForm.after(retryAccess);
+retryAccess.addEventListener('click', () => { void checkAccess(); });
 let authVersion = 0;
 let authBusy = false;
 let registering = false;
@@ -357,6 +364,7 @@ async function checkAccess() {
   const version = ++authVersion;
   ++fileVersion; resetImport(); file.value = '';
   authorized = false; currentProfileId = null; content.hidden = true; editor.close(); controls();
+  retryAccess.disabled = true;
   if (!authDialog.open) authDialog.showModal();
   if (!client) { authMessage.textContent = 'Подключите Supabase по инструкции README.'; return; }
   try {
@@ -364,22 +372,29 @@ async function checkAccess() {
     if (error) throw error;
     if (version !== authVersion) return;
     logout.hidden = !session;
+    retryAccess.hidden = !session;
     document.querySelector('#account')!.textContent = session?.user.email ?? '';
     if (!session) { authMessage.textContent = 'Войдите или зарегистрируйтесь.'; return; }
     const { data, error: roleError } = await client.from('users').select('id,role').eq('auth_user_id', session.user.id).single();
     if (version !== authVersion) return;
     if (roleError) throw roleError;
-    if (data.role !== 'admin') {
-      authMessage.textContent = 'Вы вошли как пользователь. Доступ появится после назначения роли admin. Для смены аккаунта выйдите.';
+    if (!['admin', 'curator'].includes(data.role)) {
+      authMessage.textContent = `Ваша роль: ${data.role}. Админка доступна администраторам и кураторам. Если роль уже изменена, нажмите «Проверить доступ».`;
       // Allow signing out from inside the modal.
       authForm.append(logout);
       return;
     }
     document.querySelector('#account')!.after(logout);
     currentProfileId = data.id;
+    adminRole = data.role === 'admin';
+    document.querySelectorAll<HTMLElement>('#users-tab, #categories-tab').forEach(el => { el.hidden = !adminRole; });
+    clear.closest('section')!.hidden = !adminRole;
+    file.closest('section')!.hidden = !adminRole;
     authorized = true; content.hidden = false; authDialog.close(); controls();
+    if (!adminRole) { for (const name of ['events','users','categories']) document.querySelector<HTMLElement>('#' + name + '-panel')!.hidden = name !== 'events'; }
     void run(async () => { await refresh(); message.textContent = 'События загружены.'; });
   } catch (error) { if (version === authVersion) authMessage.textContent = `Не удалось проверить доступ: ${(error as Error).message}`; }
+  finally { if (version === authVersion) retryAccess.disabled = false; }
 }
 async function authenticate(register: boolean) {
   if (!client || authBusy || !authForm.reportValidity()) return;
@@ -393,7 +408,7 @@ async function authenticate(register: boolean) {
   const values = new FormData(authForm);
   const credentials = { email: String(values.get('email')).trim(), password: String(values.get('password')) };
   try {
-    const { data, error } = register ? await client.auth.signUp({ ...credentials, options: { data: { name: nameInput.value } } }) : await client.auth.signInWithPassword(credentials);
+    const { data, error } = register ? await client.auth.signUp({ ...credentials, options: { emailRedirectTo: window.location.origin + window.location.pathname + window.location.search, data: { name: nameInput.value } } }) : await client.auth.signInWithPassword(credentials);
     if (error) throw error;
     (authForm.elements.namedItem('password') as HTMLInputElement).value = '';
     if (register && !data.session) authMessage.textContent = 'Проверьте почту для подтверждения регистрации, затем войдите. Новый аккаунт получает роль user.';
@@ -436,7 +451,7 @@ async function loadUsers() {
       }
       const roleCell = document.createElement('td');
       const select = document.createElement('select'); select.setAttribute('aria-label', `Роль: ${user.email ?? user.id}`);
-      for (const role of ['user', 'admin']) { const option = document.createElement('option'); option.value = option.textContent = role; select.append(option); }
+      for (const role of ['user', 'admin', 'curator', 'read-only']) { const option = document.createElement('option'); option.value = option.textContent = role; select.append(option); }
       select.value = user.role; roleCell.append(select); row.append(roleCell);
       const action = document.createElement('td');
       const save = document.createElement('button'); save.textContent = 'Сохранить'; save.disabled = true;

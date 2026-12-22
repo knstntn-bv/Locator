@@ -78,7 +78,7 @@ export function setupFavorites() {
     form.querySelectorAll('button').forEach(button => button.disabled = true);
     try {
       const credentials = { email: String(values.get('email')), password: String(values.get('password')) };
-      const { data, error } = register ? await client.auth.signUp({ ...credentials, options: { data: { name: name.value } } }) : await client.auth.signInWithPassword(credentials);
+      const { data, error } = register ? await client.auth.signUp({ ...credentials, options: { emailRedirectTo: window.location.origin + window.location.pathname + window.location.search, data: { name: name.value } } }) : await client.auth.signInWithPassword(credentials);
       if (error) throw error;
       (form.elements.namedItem('password') as HTMLInputElement).value = '';
       if (!data.session) authMessage.textContent = 'Подтвердите email по письму, затем войдите.';

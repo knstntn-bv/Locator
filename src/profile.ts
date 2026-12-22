@@ -73,7 +73,7 @@ export function setupProfile(close: () => void) {
     message.textContent = 'Подождите…';
     try {
       const { data, error } = register
-        ? await auth.signUp({ ...credentials, options: { data: { name: name.value } } })
+        ? await auth.signUp({ ...credentials, options: { emailRedirectTo: window.location.origin + window.location.pathname + window.location.search, data: { name: name.value } } })
         : await auth.signInWithPassword(credentials);
       if (error) {
         message.textContent = error.code === 'invalid_credentials' ? 'Неверный email или пароль.' : error.message;
