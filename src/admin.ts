@@ -393,7 +393,7 @@ async function authenticate(register: boolean) {
   const values = new FormData(authForm);
   const credentials = { email: String(values.get('email')).trim(), password: String(values.get('password')) };
   try {
-    const { data, error } = register ? await client.auth.signUp({ ...credentials, options: { data: { name: nameInput.value } } }) : await client.auth.signInWithPassword(credentials);
+    const { data, error } = register ? await client.auth.signUp({ ...credentials, options: { emailRedirectTo: window.location.origin + window.location.pathname + window.location.search, data: { name: nameInput.value } } }) : await client.auth.signInWithPassword(credentials);
     if (error) throw error;
     (authForm.elements.namedItem('password') as HTMLInputElement).value = '';
     if (register && !data.session) authMessage.textContent = 'Проверьте почту для подтверждения регистрации, затем войдите. Новый аккаунт получает роль user.';
