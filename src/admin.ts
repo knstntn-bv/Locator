@@ -1,3 +1,4 @@
+import { mountAuth } from './auth';
 import { buildImportPlan, parseImportPatches, type Patch, type Choice, type ImportSnapshot, type PlanRow } from './incremental-import';
 import { cleanupImageQueue } from './image-cleanup';
 import { attachEventImage } from './event-image';
@@ -335,6 +336,8 @@ refreshButton.addEventListener('click', () => void run(async () => { await refre
 
 
 const authDialog = document.querySelector<HTMLDialogElement>('#auth-dialog')!;
+mountAuth(authDialog, () => checkAccess());
+const backToMap = document.createElement('a'); backToMap.href = './'; backToMap.textContent = 'На карту'; authDialog.append(backToMap);
 const authForm = document.querySelector<HTMLFormElement>('#auth-form')!;
 const authMessage = document.querySelector<HTMLElement>('#auth-message')!;
 const logout = document.querySelector<HTMLButtonElement>('#logout')!;
@@ -346,19 +349,6 @@ retryAccess.hidden = true;
 authForm.after(retryAccess);
 retryAccess.addEventListener('click', () => { void checkAccess(); });
 let authVersion = 0;
-let authBusy = false;
-let registering = false;
-const nameInput = authForm.elements.namedItem('name') as HTMLInputElement;
-for (const mode of ['login', 'register']) document.querySelector(`#${mode}-tab`)!.addEventListener('click', () => {
-  if (authBusy) return;
-  registering = mode === 'register';
-  nameInput.disabled = !registering; nameInput.required = registering;
-  document.querySelector<HTMLElement>('#name-label')!.hidden = !registering;
-  document.querySelector('#login')!.textContent = registering ? 'Зарегистрироваться' : 'Войти';
-  document.querySelector('#auth-title')!.textContent = registering ? 'Регистрация' : 'Вход в админку';
-  for (const tab of ['login', 'register']) document.querySelector(`#${tab}-tab`)!.setAttribute('aria-pressed', String((tab === 'register') === registering));
-  authMessage.textContent = '';
-});
 authDialog.addEventListener('cancel', event => event.preventDefault());
 async function checkAccess() {
   const version = ++authVersion;
@@ -396,28 +386,6 @@ async function checkAccess() {
   } catch (error) { if (version === authVersion) authMessage.textContent = `Не удалось проверить доступ: ${(error as Error).message}`; }
   finally { if (version === authVersion) retryAccess.disabled = false; }
 }
-async function authenticate(register: boolean) {
-  if (!client || authBusy || !authForm.reportValidity()) return;
-  if (register && !/^[A-Za-zА-Яа-яЁё0-9._-]+$/.test(nameInput.value)) {
-    authMessage.textContent = 'Имя обязательно: только латинские и русские буквы, цифры, точки, дефисы и подчёркивания.'; return;
-  }
-  authBusy = true;
-  const buttons = authForm.querySelectorAll<HTMLButtonElement>('button');
-  buttons.forEach(button => { button.disabled = true; });
-  authMessage.textContent = 'Подождите…';
-  const values = new FormData(authForm);
-  const credentials = { email: String(values.get('email')).trim(), password: String(values.get('password')) };
-  try {
-    const { data, error } = register ? await client.auth.signUp({ ...credentials, options: { emailRedirectTo: window.location.origin + window.location.pathname + window.location.search, data: { name: nameInput.value } } }) : await client.auth.signInWithPassword(credentials);
-    if (error) throw error;
-    (authForm.elements.namedItem('password') as HTMLInputElement).value = '';
-    if (register && !data.session) authMessage.textContent = 'Проверьте почту для подтверждения регистрации, затем войдите. Новый аккаунт получает роль user.';
-    else await checkAccess();
-  } catch (error) { authMessage.textContent = (error as Error).message; }
-  finally { authBusy = false; buttons.forEach(button => { button.disabled = false; }); }
-}
-authForm.addEventListener('submit', event => { event.preventDefault(); void authenticate(registering); });
-
 logout.addEventListener('click', async () => {
   if (!client) return;
   const { error } = await client.auth.signOut();

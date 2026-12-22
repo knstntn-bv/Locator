@@ -1,3 +1,4 @@
+import { confirmAction, icon, labelTable, listHeader } from './ui';
 import { client, loadCategories, type AdminEvent } from './events';
 import { localClockTime, formatEventTime } from './event-dates';
 import { attachLocationPicker } from './location-picker';
@@ -8,8 +9,8 @@ const labels: Record<string, string> = {
   title: 'Название', category_id: 'Категория', visibility: 'Видимость', description: 'Описание',
   start_date: 'Дата начала', end_date: 'Дата окончания',
   start_time: 'Время начала', end_time: 'Время окончания', timezone: 'Часовой пояс события',
-  cost: 'Стоимость', website_url: 'Сайт', registration_url: 'Регистрация',
   location_name: 'Название локации', address: 'Адрес', latitude: 'Широта', longitude: 'Долгота',
+  cost: 'Стоимость', website_url: 'Сайт', registration_url: 'Регистрация',
 };
 
 export function setupOwnEvents(changed: () => void) {
@@ -42,6 +43,8 @@ export function setupOwnEvents(changed: () => void) {
       const fields = document.createElement('div'); fields.className = 'user-event-fields';
       const error = document.createElement('p'); error.className = 'editor-error'; error.setAttribute('role', 'alert');
       for (const [key, caption] of Object.entries(labels)) {
+        const section = ({ title: 'Основное', start_date: 'Когда', location_name: 'Где', cost: 'Стоимость и ссылки' } as Record<string, string>)[key];
+        if (section) { const heading = document.createElement('h3'); heading.className = 'editor-section'; heading.textContent = section; fields.append(heading); }
         const label = document.createElement('label'); label.textContent = caption;
         if (['title','description','timezone','cost','website_url','registration_url','location_name','address'].includes(key)) label.className = 'editor-wide';
         const input = ['category_id','visibility','timezone'].includes(key) ? document.createElement('select') : key === 'description' ? document.createElement('textarea') : document.createElement('input');
@@ -64,10 +67,16 @@ export function setupOwnEvents(changed: () => void) {
         label.append(input); fields.append(label);
       }
       const actions = document.createElement('div'); actions.className = 'edit-actions';
-      const cancel = document.createElement('button'); cancel.type = 'button'; cancel.textContent = 'Отмена'; cancel.onclick = () => editor.close();
+      const cancel = document.createElement('button'); cancel.type = 'button'; cancel.textContent = 'Отмена'; cancel.onclick = () => { void requestClose(); };
       const save = document.createElement('button'); save.textContent = 'Сохранить'; actions.append(cancel, save);
-      form.append(heading, hint, fields, error, actions); editor.replaceChildren(form);
+      const header = document.createElement('header'); header.className = 'editor-header';
+      header.append(heading);
+      form.append(header, hint, fields, error, actions); editor.replaceChildren(form);
       attachLocationPicker(form, fields, editor); attachGeocoding(form, fields, editor);
+      const linksSection = Array.from(fields.querySelectorAll('.editor-section')).at(-1)!;
+      for (const selector of ['.location-picker-button', '.geocoding-panel']) {
+        const control = fields.querySelector(selector); if (control) fields.insertBefore(control, linksSection);
+      }
       const updateStatus = () => {
         const required = ['title','category_id','start_date','end_date','timezone','latitude','longitude'];
         const missing = required.filter(key => !(form.elements.namedItem(key) as HTMLInputElement).value.trim());
@@ -93,6 +102,25 @@ export function setupOwnEvents(changed: () => void) {
         } catch (failure) { if (current === version) error.textContent = `Не удалось сохранить: ${(failure as Error).message}`; }
         finally { saving = false; form.querySelectorAll('input,select,textarea,button').forEach(el => (el as HTMLInputElement).disabled = false); }
       };
+      const snapshot = () => JSON.stringify([...new FormData(form).entries()]);
+      const initialValues = snapshot();
+      let confirming = false;
+      async function requestClose() {
+        if (saving || confirming) return;
+        if (snapshot() !== initialValues) {
+          confirming = true;
+          const leave = await confirmAction('Выйти без сохранения?', 'Внесённые изменения будут потеряны.', 'Выйти');
+          confirming = false; if (!leave) return;
+        }
+        editor.close();
+      }
+      const onCancel = (event: Event) => { event.preventDefault(); void requestClose(); };
+      const onUnload = (event: BeforeUnloadEvent) => {
+        if (editor.open && snapshot() !== initialValues) { event.preventDefault(); event.returnValue = ''; }
+      };
+      editor.addEventListener('cancel', onCancel);
+      window.addEventListener('beforeunload', onUnload);
+      editor.addEventListener('close', () => { editor.removeEventListener('cancel', onCancel); window.removeEventListener('beforeunload', onUnload); }, { once: true });
       editor.showModal();
     } catch { showToast('Не удалось открыть редактор.', { type: 'error' }); }
   }
@@ -104,7 +132,7 @@ export function setupOwnEvents(changed: () => void) {
     const add = document.createElement('button'); add.textContent = 'Добавить событие'; add.disabled = true; add.onclick = () => void edit();
     const status = document.createElement('p'); status.setAttribute('role', 'status'); status.textContent = 'Загружаем…';
     const close = document.createElement('button'); close.textContent = 'Закрыть'; close.className = 'details-close'; close.onclick = () => list.close();
-    list.replaceChildren(title, add, status, close); if (!list.open) list.showModal();
+    list.replaceChildren(listHeader(title), add, status, close); if (!list.open) list.showModal();
     try {
       const { data: id, error: profileError } = await client.rpc('current_user_id');
       if (profileError || !id) throw profileError ?? new Error('Войдите в аккаунт');
@@ -131,16 +159,19 @@ export function setupOwnEvents(changed: () => void) {
         row.insertCell().append(open); row.onclick = () => void edit(event);
         const date = (value: string | null) => value ? value.split('-').reverse().join('.') : 'Не указана';
         for (const value of [[event.location_name,event.address].filter(Boolean).join(', ') || 'Не указана', `${date(event.start_date)} — ${date(event.end_date)}`, formatEventTime(event) || 'Не указано', event.is_draft ? 'Черновик' : 'Опубликовано']) row.insertCell().textContent = value;
-        const remove = document.createElement('button'); remove.textContent = 'Удалить';
+        const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'icon-button delete-event';
+        remove.append(icon('trash')); remove.title = 'Удалить событие';
+        remove.setAttribute('aria-label', `Удалить событие «${event.title ?? 'Без названия'}»`);
         remove.onclick = async e => {
-          e.stopPropagation(); if (!confirm(`Удалить событие «${event.title ?? 'Без названия'}»?`)) return;
+          e.stopPropagation(); if (!await confirmAction('Удалить событие?', `«${event.title ?? 'Без названия'}» будет удалено. Отменить удаление нельзя.`)) return;
+          if (current !== version || !list.open) return;
           remove.disabled = true;
           try { const { data, error } = await client!.from('events').delete().eq('id',event.id).eq('organizer_id',id).select('id'); if (error || !data?.length) throw error ?? new Error('Нет доступа'); if (current !== version) return; changed(); await load(); }
           catch { showToast('Не удалось удалить событие.', { type: 'error' }); remove.disabled = false; }
         };
         row.insertCell().append(remove);
       }
-      if (events.length) { scroll.append(table); list.insertBefore(scroll, close); }
+      if (events.length) { labelTable(table); scroll.append(table); list.insertBefore(scroll, close); }
     } catch { if (current === version) { status.textContent = 'Не удалось загрузить события. Попробуйте открыть список ещё раз.'; showToast(status.textContent, { type:'error' }); } }
   }
   document.querySelector('#my-events')!.addEventListener('click', () => void load());

@@ -1,3 +1,5 @@
+import { listHeader } from './ui';
+import { openAuth } from './auth';
 import { client } from './events';
 import { showToast } from './toast';
 
@@ -78,11 +80,7 @@ export function setupSubscriptions(changed: () => void) {
     }
   }
 
-  function openLogin() {
-    document.querySelectorAll<HTMLDialogElement>('dialog[open]').forEach(open => open.close());
-    if (document.querySelector('#profile-panel')?.hasAttribute('hidden')) document.querySelector<HTMLButtonElement>('#profile-toggle')?.click();
-    showToast('Войдите в аккаунт, чтобы подписаться.', { type: 'info' });
-  }
+  function openLogin() { openAuth('Войдите в аккаунт, чтобы подписаться.'); }
 
   async function openList() {
     if (!client || !profileId || !ready) return;
@@ -91,7 +89,7 @@ export function setupSubscriptions(changed: () => void) {
     const heading = document.createElement('h2'); heading.textContent = 'Мои подписки';
     const status = document.createElement('p'); status.setAttribute('role', 'status'); status.textContent = 'Загружаем…';
     const close = document.createElement('button'); close.textContent = 'Закрыть'; close.className = 'details-close'; close.onclick = () => dialog.close();
-    dialog.replaceChildren(heading, status, close); dialog.showModal();
+    dialog.replaceChildren(listHeader(heading), status, close); dialog.showModal();
     try {
       const subscriptions: Subscription[] = [];
       for (let offset = 0; ; offset += 500) {
@@ -104,7 +102,7 @@ export function setupSubscriptions(changed: () => void) {
       // Reconcile with the server snapshot when another tab changed subscriptions.
       ids.clear(); subscriptions.forEach(user => ids.add(user.id)); render();
       if (filter.checked) changed();
-      status.textContent = subscriptions.length ? 'Отписку можно отменить до закрытия этого окна.' : 'Вы пока ни на кого не подписаны.';
+      status.textContent = subscriptions.length ? '' : 'Вы пока ни на кого не подписаны.';
       const list = document.createElement('ul'); list.className = 'subscription-rows';
       for (const user of subscriptions) {
         const row = document.createElement('li');

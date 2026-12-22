@@ -1,3 +1,5 @@
+import { openAuth, setupAuth } from './auth';
+import { icon, closeButton } from './ui';
 import { setupSubscriptions } from './subscriptions';
 import { subscriptionPublisher } from './subscription-events';
 import { showToast } from './toast';
@@ -5,7 +7,7 @@ import { setupOwnEvents } from './own-events';
 import { setupFavoriteList } from './favorite-list';
 import { setupFavorites } from './favorites';
 import { categoryAppearance, createCategoryMarker } from './category-markers';
-import { Map, Marker, Popup, NavigationControl, setWorkerUrl } from 'maplibre-gl';
+import { Map, Marker, Popup, NavigationControl, GeolocateControl, setWorkerUrl } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
@@ -17,13 +19,14 @@ import { setupProfile } from './profile';
 import { initialLocationView } from './initial-view';
 
 setWorkerUrl(workerUrl);
+setupAuth();
 const status = document.querySelector<HTMLParagraphElement>('#status')!;
 const resultCount = document.querySelector<HTMLParagraphElement>('#result-count')!;
 const toolbar = document.querySelector<HTMLElement>('.map-toolbar')!;
 const datesToggle = document.querySelector<HTMLButtonElement>('#dates-toggle')!;
 const categoriesToggle = document.querySelector<HTMLButtonElement>('#categories-toggle')!;
-const datesPanel = document.querySelector<HTMLElement>('#dates-panel')!;
-const categoriesPanel = document.querySelector<HTMLElement>('#categories-panel')!;
+const datesPanel = document.querySelector<HTMLDialogElement>('#dates-panel')!;
+const categoriesPanel = document.querySelector<HTMLDialogElement>('#categories-panel')!;
 const categoryList = document.querySelector<HTMLElement>('#categories-list')!;
 const categoriesStatus = document.querySelector<HTMLParagraphElement>('#categories-status')!;
 const allCategoriesRow = document.querySelector<HTMLLabelElement>('#all-categories-row')!;
@@ -47,6 +50,7 @@ const map = new Map({
   center: [37.6173, 55.7558], zoom: 11,
 });
 map.addControl(new NavigationControl({ showCompass: false }), 'bottom-right');
+map.addControl(new GeolocateControl({ positionOptions: { enableHighAccuracy: true }, fitBoundsOptions: { maxZoom: 15 }, trackUserLocation: false }), 'bottom-right');
 
 function locateOnOpen() {
   if (!navigator.geolocation) return;
@@ -86,12 +90,28 @@ let markers: Marker[] = [];
 let request: AbortController | undefined;
 let version = 0;
 let activePopup: Popup | undefined;
+const previewSize = new ResizeObserver(entries => {
+  const height = entries[0]?.target.getBoundingClientRect().height ?? 0;
+  document.documentElement.style.setProperty('--preview-height', `${height}px`);
+});
 
+const mobileLayout = window.matchMedia('(max-width: 600px)');
 let popupFitVersion = 0;
+function fitViewport() {
+  document.documentElement.style.setProperty('--viewport-height', `${window.visualViewport?.height ?? window.innerHeight}px`);
+  document.documentElement.style.setProperty('--viewport-top', `${window.visualViewport?.offsetTop ?? 0}px`);
+  const active = document.activeElement;
+  if (active instanceof HTMLElement && active.matches('.user-event-editor input, .user-event-editor textarea, .account-dialog input') && (window.visualViewport?.height ?? innerHeight) < innerHeight * .85) {
+    requestAnimationFrame(() => active.scrollIntoView({ block: 'nearest' }));
+  }
+}
+window.visualViewport?.addEventListener('resize', fitViewport);
+window.visualViewport?.addEventListener('scroll', fitViewport);
+window.addEventListener('resize', fitViewport); fitViewport();
 
 function keepPopupInView() {
   const popup = activePopup;
-  if (!popup?.isOpen()) return;
+  if (!popup?.isOpen() || mobileLayout.matches) return;
   const version = ++popupFitVersion;
   // MapLibre chooses the anchor automatically. Pass it the same usable area
   // as our final position check (including space taken by the toolbar).
@@ -121,24 +141,39 @@ function keepPopupInView() {
 
 map.on('resize', keepPopupInView);
 
-const profilePanel = document.querySelector<HTMLElement>('#profile-panel')!;
+const profilePanel = document.querySelector<HTMLDialogElement>('#profile-panel')!;
 const panels = [
   { button: document.querySelector<HTMLButtonElement>('#profile-toggle')!, panel: profilePanel },
   { button: datesToggle, panel: datesPanel },
   { button: categoriesToggle, panel: categoriesPanel },
 ];
-let openPanel: HTMLElement | undefined;
+let openPanel: HTMLDialogElement | undefined;
 
-function setOpenPanel(next?: HTMLElement) {
+function setOpenPanel(next?: HTMLDialogElement) {
   if (openPanel === profilePanel && next !== profilePanel) resetProfile();
+  const previous = openPanel;
   openPanel = next;
   for (const { button, panel } of panels) {
+    if (panel.open) panel.close();
     panel.hidden = panel !== next;
     button.setAttribute('aria-expanded', String(panel === next));
   }
   if (next) {
     activePopup?.remove();
+    next.hidden = false;
+    if (mobileLayout.matches) next.showModal(); else next.show();
     next.focus({ preventScroll: true });
+  } else if (previous) panels.find(({ panel }) => panel === previous)?.button.focus({ preventScroll: true });
+}
+mobileLayout.addEventListener('change', () => { if (openPanel) setOpenPanel(openPanel); keepPopupInView(); });
+for (const { panel } of panels) {
+  if (panel === profilePanel) panel.prepend(closeButton(() => setOpenPanel()));
+  panel.addEventListener('cancel', event => { event.preventDefault(); setOpenPanel(); });
+  if (panel !== profilePanel) {
+    const footer = document.createElement('footer'); footer.className = 'panel-footer';
+    const done = document.createElement('button'); done.type = 'button'; done.className = 'primary-button'; done.textContent = 'Готово'; done.onclick = () => setOpenPanel();
+    const hint = document.createElement('small'); hint.textContent = 'Изменения применяются сразу';
+    footer.append(done, hint); panel.append(footer);
   }
 }
 
@@ -151,16 +186,22 @@ const resetProfile = setupProfile(() => {
 
 for (const { button, panel } of panels) {
   button.addEventListener('click', () => {
+    if (panel === profilePanel && button.dataset.signedIn !== 'true') { setOpenPanel(); openAuth(); return; }
     const next = openPanel === panel ? undefined : panel;
     setOpenPanel(next);
     if (!next) button.focus();
     if (next === categoriesPanel) void refreshCategories();
   });
 }
+profilePanel.addEventListener('click', event => {
+  if ((event.target as Element).closest('#my-events, #favorite-events, #my-subscriptions')) setOpenPanel();
+}, true);
 
 document.addEventListener('pointerdown', event => {
   if (!openPanel || !(event.target instanceof Node)) return;
-  if (!openPanel.contains(event.target) && !toolbar.contains(event.target)) setOpenPanel();
+  const r = openPanel.getBoundingClientRect();
+  const outside = event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom;
+  if (outside && !toolbar.contains(event.target)) setOpenPanel();
 });
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape' || !openPanel) return;
@@ -174,7 +215,7 @@ let categoriesLoading = false;
 let categoriesLoaded = false;
 const excludedCategories = new Set<string>();
 let loadedEvents: Event[] | undefined;
-const subscriptions = setupSubscriptions(() => renderMarkers());
+const subscriptions = setupSubscriptions(() => { syncCategoryControls(); renderMarkers(); });
 
 function syncCategoryControls() {
   const selected = categories.filter(category => !excludedCategories.has(category.id)).length;
@@ -183,7 +224,7 @@ function syncCategoryControls() {
   categoryList.querySelectorAll<HTMLInputElement>('input').forEach(input => {
     input.checked = !excludedCategories.has(input.value);
   });
-  categoriesToggle.classList.toggle('is-filtered', selected < categories.length);
+  categoriesToggle.classList.toggle('is-filtered', selected < categories.length || document.querySelector<HTMLInputElement>('#subscriptions-only')!.checked);
 }
 
 async function refreshCategories() {
@@ -201,9 +242,9 @@ async function refreshCategories() {
       const input = document.createElement('input');
       input.type = 'checkbox';
       input.value = category.id;
-      const { color, icon } = categoryAppearance(category.name);
+      const { icon } = categoryAppearance(category.name);
       const symbol = document.createElement('span');
-      symbol.style.color = color;
+      symbol.style.color = 'var(--accent)';
       symbol.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icon}</svg>`;
       row.append(input, symbol, category.name);
       input.addEventListener('change', () => {
@@ -248,8 +289,8 @@ function appendOrganizer(root: HTMLElement, event: Event, showSubscription = tru
   if (!event.organizer_id || !client) return;
   const row = document.createElement('div'); row.className = 'event-organizer';
   if (!showSubscription) row.classList.add('event-organizer-preview');
-  const name = document.createElement('span'); name.textContent = 'Загрузка имени…';
-  row.append(name);
+  const name = document.createElement('span'); name.className = 'organizer-name'; name.textContent = 'Загрузка имени…';
+  row.append(icon('person'), name);
   if (showSubscription) row.append(subscriptions.button(event.organizer_id));
   root.append(row);
   void client.rpc('event_organizer_name', { event_id: event.id }).then(({ data, error }) => {
@@ -260,87 +301,60 @@ function appendOrganizer(root: HTMLElement, event: Event, showSubscription = tru
     if (row.isConnected) keepPopupInView();
   });
 }
-function showDetails(event: Event) {
-  const root = document.createElement('article');
-  const close = document.createElement('button');
-  close.className = 'details-close';
-  close.textContent = 'Закрыть';
-  close.addEventListener('click', () => details.close());
-  const title = document.createElement('h2');
-  title.id = 'event-details-title';
-  title.textContent = event.title;
-  const dates = document.createElement('p');
-  dates.className = 'details-dates';
-  dates.textContent = formatEventDates({ ...event, starts_at: null, ends_at: null });
-  const time = document.createElement('p');
-  time.className = 'details-time';
-  time.textContent = formatEventTime(event).replace(/ \([^)]+\)$/, '');
-  const place = document.createElement('p');
-  if (event.location_name?.trim()) {
-    const location = document.createElement('strong');
-    location.textContent = event.location_name.trim();
-    place.append(location);
-  }
-  if (event.address?.trim()) {
-    const address = document.createElement('span');
-    address.textContent = event.address.trim();
-    if (place.textContent) place.append(', ');
-    place.append(address);
-  }
-  if (!place.textContent) place.textContent = 'Место определяется';
-  const description = document.createElement('p');
-  description.textContent = event.description;
-  root.append(title);
-  if (event.organizer_id) appendOrganizer(root, event, event.event_kind === 'personal');
-  root.append(dates);
-  if (time.textContent) root.append(time);
-  root.append(place, description);
-  if (event.cost?.trim()) {
-    const cost = document.createElement('p');
-    cost.textContent = `Стоимость: ${event.cost.trim()}`;
-    root.append(cost);
-  }
-  for (const [url, icon] of [
-    [event.website_url, '🌐'],
-    [event.registration_url, '🎟️'],
-  ]) {
-    if (!url?.trim()) continue;
-    let target: URL;
-    try { target = new URL(url); } catch { continue; }
-    if (!['https:', 'http:'].includes(target.protocol)) continue;
-    const row = document.createElement('p');
-    const link = document.createElement('a');
-    link.href = target.href;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    const symbol = document.createElement('span');
-    symbol.textContent = icon!;
-    symbol.setAttribute('aria-hidden', 'true');
-    link.textContent = url;
-    row.append(symbol, ' ', link);
-    root.append(row);
-  }
-  details.replaceChildren(favorites.button(event.id), root, close);
-  details.showModal();
+function infoRow(symbol: 'calendar' | 'location', primary: string, secondary = '') {
+  const row = document.createElement('div'); row.className = 'event-info';
+  const text = document.createElement('div');
+  const strong = document.createElement('strong'); strong.textContent = primary; text.append(strong);
+  if (secondary) { const small = document.createElement('span'); small.textContent = secondary; text.append(small); }
+  row.append(icon(symbol), text); return row;
 }
-
+function showDetails(event: Event) {
+  setOpenPanel();
+  const header = document.createElement('header'); header.className = 'dialog-header';
+  const title = document.createElement('h2'); title.id = 'event-details-title'; title.textContent = event.title;
+  const actions = document.createElement('div'); actions.className = 'header-actions';
+  actions.append(favorites.button(event.id)); header.append(title, actions);
+  const body = document.createElement('article'); body.className = 'dialog-body';
+  if (event.category?.name) { const badge = document.createElement('span'); badge.className = 'category-badge'; badge.textContent = event.category.name; body.append(badge); }
+  if (event.organizer_id) appendOrganizer(body, event, event.event_kind === 'personal');
+  const facts = document.createElement('section'); facts.className = 'event-facts';
+  facts.append(infoRow('calendar', formatEventDates({ ...event, starts_at: null, ends_at: null }), formatEventTime(event).replace(/ \([^)]+\)$/, '')),
+    infoRow('location', event.location_name?.trim() || (event.address?.trim() ? 'Место проведения' : 'Место определяется'), event.address?.trim() || ''));
+  body.append(facts);
+  if (event.description?.trim()) {
+    const heading = document.createElement('h3'); heading.textContent = 'О событии';
+    const description = document.createElement('p'); description.className = 'event-description'; description.textContent = event.description;
+    body.append(heading, description);
+  }
+  if (event.cost?.trim()) {
+    const row = document.createElement('div'); row.className = 'cost-row';
+    const label = document.createElement('strong'); label.textContent = 'Стоимость';
+    const value = document.createElement('span'); value.className = 'category-badge'; value.textContent = event.cost.trim(); row.append(label, value); body.append(row);
+  }
+  const links = document.createElement('div'); links.className = 'event-links';
+  for (const [url, caption] of [[event.website_url, 'Сайт события'], [event.registration_url, 'Регистрация у организатора']]) {
+    if (!url?.trim()) continue;
+    let target: URL; try { target = new URL(url); } catch { continue; }
+    if (!['https:', 'http:'].includes(target.protocol)) continue;
+    const link = document.createElement('a'); link.href = target.href; link.target = '_blank'; link.rel = 'noopener noreferrer';
+    const text = document.createElement('span'); text.textContent = caption; link.append(icon('external'), text); links.append(link);
+  }
+  if (links.childElementCount) {
+    const hint = document.createElement('small'); hint.textContent = 'Ссылки откроются на внешних сайтах'; links.append(hint); body.append(links);
+  }
+  const footer = document.createElement('footer'); footer.className = 'dialog-footer';
+  const close = document.createElement('button'); close.textContent = 'Закрыть'; close.onclick = () => details.close(); footer.append(close);
+  details.replaceChildren(header, body, footer); details.showModal();
+}
 function popupContent(event: Event) {
   const root = document.createElement('article');
-  const title = document.createElement('button');
-  title.className = 'popup-title';
-  title.textContent = event.title;
+  const title = document.createElement('button'); title.className = 'popup-title'; title.textContent = event.title;
   title.addEventListener('click', () => showDetails(event));
-  const dates = document.createElement('p');
-  dates.textContent = formatEventDates({ ...event, starts_at: null, ends_at: null });
-  const time = document.createElement('p');
-  time.textContent = formatEventTime(event).replace(/ \([^)]+\)$/, '');
   root.append(favorites.button(event.id), title);
-  if (event.organizer_id) appendOrganizer(root, event, false);
-  root.append(dates);
-  if (time.textContent) root.append(time);
-  const place = document.createElement('p');
-  place.textContent = [event.location_name?.trim(), event.address?.trim()].filter(Boolean).join(', ') || 'Место определяется';
-  if (place.textContent) root.append(place);
+  const dates = formatEventDates({ ...event, starts_at: null, ends_at: null });
+  const time = formatEventTime(event).replace(/ \([^)]+\)$/, '');
+  root.append(infoRow('calendar', [dates, time].filter(Boolean).join(' · ')),
+    infoRow('location', event.location_name?.trim() || 'Место определяется', event.address?.trim() || ''));
   return root;
 }
 
@@ -356,15 +370,19 @@ function renderMarkers() {
   clearMarkers();
   const events = loadedEvents.filter(event => !excludedCategories.has(event.category_id) && (!subscriptions.onlySubscriptions() || subscriptions.ids.has(subscriptionPublisher(event) ?? '')));
   markers = events.map(event => {
-    const popup = new Popup({ closeButton: false, focusAfterOpen: false, offset: { center: [0, -28], bottom: [0, -56], 'bottom-left': [0, -52], 'bottom-right': [0, -52], top: [0, 4], 'top-left': [0, 4], 'top-right': [0, 4], left: [23, -28], right: [-23, -28] }, maxWidth: 'min(300px, calc(100vw - 32px))' })
+    const popup = new Popup({ closeButton: false, focusAfterOpen: false, offset: { center: [0, -28], bottom: [0, -56], 'bottom-left': [0, -52], 'bottom-right': [0, -52], top: [0, 4], 'top-left': [0, 4], 'top-right': [0, 4], left: [23, -28], right: [-23, -28] }, maxWidth: 'min(360px, calc(100vw - 32px))' })
       .setDOMContent(popupContent(event));
     popup.on('open', () => {
       setOpenPanel();
       activePopup = popup;
+      previewSize.disconnect(); previewSize.observe(popup.getElement());
+      document.body.classList.add('has-preview');
+      marker.getElement().classList.add('is-selected');
       keepPopupInView();
     });
     popup.on('close', () => {
-      if (activePopup === popup) activePopup = undefined;
+      marker.getElement().classList.remove('is-selected');
+      if (activePopup === popup) { activePopup = undefined; previewSize.disconnect(); document.body.classList.remove('has-preview'); }
     });
     const marker = new Marker({ element: createCategoryMarker(event.title, event.category?.name), anchor: 'bottom' })
       .setLngLat([event.longitude, event.latitude])
@@ -400,8 +418,9 @@ async function refresh() {
   }
 }
 
-start.addEventListener('change', refresh);
-end.addEventListener('change', refresh);
+function datesChanged() { datesToggle.classList.toggle('is-filtered', start.value !== dateInputValue(today) || end.value !== dateInputValue(weekEnd)); void refresh(); }
+start.addEventListener('change', datesChanged);
+end.addEventListener('change', datesChanged);
 let mapReady = false;
 let mapAccount: string | null | undefined;
 client?.auth.onAuthStateChange((_, session) => {
