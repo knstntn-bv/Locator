@@ -1,3 +1,5 @@
+import { setupSubscriptions } from './subscriptions';
+import { subscriptionPublisher } from './subscription-events';
 import { showToast } from './toast';
 import { setupOwnEvents } from './own-events';
 import { setupFavoriteList } from './favorite-list';
@@ -172,6 +174,7 @@ let categoriesLoading = false;
 let categoriesLoaded = false;
 const excludedCategories = new Set<string>();
 let loadedEvents: Event[] | undefined;
+const subscriptions = setupSubscriptions(() => renderMarkers());
 
 function syncCategoryControls() {
   const selected = categories.filter(category => !excludedCategories.has(category.id)).length;
@@ -241,6 +244,22 @@ details.addEventListener('click', event => {
   }
 });
 
+function appendOrganizer(root: HTMLElement, event: Event, showSubscription = true) {
+  if (!event.organizer_id || !client) return;
+  const row = document.createElement('div'); row.className = 'event-organizer';
+  if (!showSubscription) row.classList.add('event-organizer-preview');
+  const name = document.createElement('span'); name.textContent = 'Загрузка имени…';
+  row.append(name);
+  if (showSubscription) row.append(subscriptions.button(event.organizer_id));
+  root.append(row);
+  void client.rpc('event_organizer_name', { event_id: event.id }).then(({ data, error }) => {
+    // MapLibre keeps popup DOM detached until its marker is opened. Fill it even
+    // while detached, otherwise the loading placeholder remains after opening.
+    name.textContent = error ? 'Не удалось загрузить имя' : data ? `@${data}` : 'Имя не указано';
+    if (data && !error) name.title = `@${data}`;
+    if (row.isConnected) keepPopupInView();
+  });
+}
 function showDetails(event: Event) {
   const root = document.createElement('article');
   const close = document.createElement('button');
@@ -271,24 +290,11 @@ function showDetails(event: Event) {
   if (!place.textContent) place.textContent = 'Место определяется';
   const description = document.createElement('p');
   description.textContent = event.description;
-  root.append(title, dates);
+  root.append(title);
+  if (event.organizer_id) appendOrganizer(root, event, event.event_kind === 'personal');
+  root.append(dates);
   if (time.textContent) root.append(time);
   root.append(place, description);
-  if (event.organizer_id && client) {
-    const organizer = document.createElement('p');
-    root.append(organizer);
-    void (async () => {
-      const { data: name, error } = await client.rpc('event_organizer_name', { event_id: event.id });
-      if (!root.isConnected || !details.open) return;
-      if (error) {
-        organizer.remove();
-        showToast('Не удалось загрузить имя организатора.', { type: 'error' });
-      } else if (name) organizer.textContent = `Организатор: @${name}`;
-      else organizer.remove();
-    })().catch(() => {
-      if (root.isConnected && details.open) showToast('Не удалось загрузить имя организатора.', { type: 'error' });
-    });
-  }
   if (event.cost?.trim()) {
     const cost = document.createElement('p');
     cost.textContent = `Стоимость: ${event.cost.trim()}`;
@@ -328,7 +334,9 @@ function popupContent(event: Event) {
   dates.textContent = formatEventDates({ ...event, starts_at: null, ends_at: null });
   const time = document.createElement('p');
   time.textContent = formatEventTime(event).replace(/ \([^)]+\)$/, '');
-  root.append(favorites.button(event.id), title, dates);
+  root.append(favorites.button(event.id), title);
+  if (event.organizer_id) appendOrganizer(root, event, false);
+  root.append(dates);
   if (time.textContent) root.append(time);
   const place = document.createElement('p');
   place.textContent = [event.location_name?.trim(), event.address?.trim()].filter(Boolean).join(', ') || 'Место определяется';
@@ -346,7 +354,7 @@ function clearMarkers() {
 function renderMarkers() {
   if (!loadedEvents) return;
   clearMarkers();
-  const events = loadedEvents.filter(event => !excludedCategories.has(event.category_id));
+  const events = loadedEvents.filter(event => !excludedCategories.has(event.category_id) && (!subscriptions.onlySubscriptions() || subscriptions.ids.has(subscriptionPublisher(event) ?? '')));
   markers = events.map(event => {
     const popup = new Popup({ closeButton: false, focusAfterOpen: false, offset: { center: [0, -28], bottom: [0, -56], 'bottom-left': [0, -52], 'bottom-right': [0, -52], top: [0, 4], 'top-left': [0, 4], 'top-right': [0, 4], left: [23, -28], right: [-23, -28] }, maxWidth: 'min(300px, calc(100vw - 32px))' })
       .setDOMContent(popupContent(event));
@@ -366,7 +374,7 @@ function renderMarkers() {
   });
   const message = events.length
     ? `Событий: ${events.length}.`
-    : loadedEvents.length ? 'Нет событий выбранных категорий.' : 'В этом интервале событий нет.';
+    : loadedEvents.length ? 'Нет событий, соответствующих выбранным фильтрам.' : 'В этом интервале событий нет.';
   resultCount.textContent = message;
   setStatus(message, events.length > 0);
 }

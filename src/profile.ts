@@ -47,6 +47,7 @@ export function setupProfile(close: () => void) {
     logout.hidden = !next;
     panel.querySelector<HTMLButtonElement>('#my-events')!.hidden = !next;
     panel.querySelector<HTMLButtonElement>('#favorite-events')!.hidden = !next;
+    panel.querySelector<HTMLButtonElement>('#my-subscriptions')!.hidden = !next;
     reset();
     if (!initial) close();
   });

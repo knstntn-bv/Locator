@@ -86,7 +86,7 @@ export function setupOwnEvents(changed: () => void) {
         saving = true; error.textContent = '';
         form.querySelectorAll('input,select,textarea,button').forEach(el => (el as HTMLInputElement).disabled = true);
         try {
-          const { error: failure } = await client!.rpc('save_local_events', { items: [values], event_id: event?.id ?? null });
+          const { error: failure } = await client!.rpc('save_local_events', { items: [{ ...values, ...(!event ? { event_kind: 'personal' } : {}) }], event_id: event?.id ?? null });
           if (failure) throw failure;
           if (current !== version) return;
           editor.close(); showToast('Событие сохранено.', { type: 'success' }); changed(); await load();
@@ -115,7 +115,7 @@ export function setupOwnEvents(changed: () => void) {
       if (role.data === 'read-only') { status.textContent = 'Для вашей роли доступен только просмотр событий.'; return; }
       const events: AdminEvent[] = [];
       for (let offset = 0; ; offset += 500) {
-        const { data, error } = await client.from('events').select('*').eq('organizer_id', id).order('start_date', { nullsFirst: true }).order('id').range(offset, offset + 499).returns<AdminEvent[]>();
+        const { data, error } = await client.from('events').select('*').eq('organizer_id', id).eq('event_kind', 'personal').order('start_date', { nullsFirst: true }).order('id').range(offset, offset + 499).returns<AdminEvent[]>();
         if (error) throw error;
         if (current !== version || !list.open) return;
         events.push(...data); if (data.length < 500) break;
