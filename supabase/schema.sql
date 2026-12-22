@@ -1,5 +1,5 @@
 -- Cumulative application schema for a NEW Supabase project only.
--- Structure current through: 029_role_permissions.sql (004 contains seed data only).
+-- Structure current through: 030_user_subscriptions.sql (004 contains seed data only).
 -- Requires Supabase Storage (storage.buckets, storage.objects) and service_role for cleanup.
 -- Requires Supabase-provided roles anon and authenticated auth.users, auth.uid() and gen_random_uuid().
 -- Alternative to applying structural migrations, not an additional migration.
@@ -18,6 +18,7 @@ grant select on public.categories to anon, authenticated;
 create policy "Public category read" on public.categories for select to anon, authenticated using (true);
 
 create table public.events (
+  event_kind text not null default 'general' check (event_kind in ('general', 'personal')),
   id uuid primary key default gen_random_uuid(),
   visibility text not null default 'public' constraint events_visibility_check check (visibility in ('public', 'creator')),
   title text check (length(trim(title)) > 0),
@@ -210,11 +211,16 @@ begin
     if jsonb_typeof(item) is distinct from 'object' or item ?| array['id','creator_id','starts_at','ends_at'] then
       raise exception 'Invalid event payload';
     end if;
-    if exists (select 1 from jsonb_object_keys(item) k where k not in ('title','description','start_date','end_date','timezone','location_name','address','category_id','website_url','registration_url','cost','organizer_id','latitude','longitude','start_time','end_time','image_path','visibility')) then
+    if exists (select 1 from jsonb_object_keys(item) k where k not in ('title','description','start_date','end_date','timezone','location_name','address','category_id','website_url','registration_url','cost','organizer_id','latitude','longitude','start_time','end_time','image_path','visibility','event_kind')) then
       raise exception 'Unknown event field';
     end if;
     if not public.is_admin() then
       if item ? 'image_path' then raise exception 'Image editing is administrator only'; end if;
+      if public.current_user_role() <> 'curator' then
+        item := item || jsonb_build_object('organizer_id', public.current_user_id());
+      end if;
+    end if;
+    if event_id is null and item->>'event_kind' = 'personal' then
       item := item || jsonb_build_object('organizer_id', public.current_user_id());
     end if;
     zone := case when item ? 'timezone' then nullif(item->>'timezone','') else 'Europe/Moscow' end;
@@ -233,7 +239,7 @@ begin
     end if;
     row_data := jsonb_populate_record(null::public.events, payload);
     if event_id is null then
-      insert into public.events (visibility, title, description, start_date, end_date, starts_at, ends_at, timezone, location_name, address, category_id, website_url, registration_url, cost, organizer_id, latitude, longitude, image_path, pending_times) values (row_data.visibility, row_data.title, row_data.description, row_data.start_date, row_data.end_date, row_data.starts_at, row_data.ends_at, row_data.timezone, row_data.location_name, row_data.address, row_data.category_id, row_data.website_url, row_data.registration_url, row_data.cost, row_data.organizer_id, row_data.latitude, row_data.longitude, row_data.image_path, row_data.pending_times);
+      insert into public.events (event_kind, visibility, title, description, start_date, end_date, starts_at, ends_at, timezone, location_name, address, category_id, website_url, registration_url, cost, organizer_id, latitude, longitude, image_path, pending_times) values (coalesce(row_data.event_kind, 'general'), row_data.visibility, row_data.title, row_data.description, row_data.start_date, row_data.end_date, row_data.starts_at, row_data.ends_at, row_data.timezone, row_data.location_name, row_data.address, row_data.category_id, row_data.website_url, row_data.registration_url, row_data.cost, row_data.organizer_id, row_data.latitude, row_data.longitude, row_data.image_path, row_data.pending_times);
     else
       update public.events set visibility = case when item ? 'visibility' then row_data.visibility else visibility end, title = row_data.title, description = row_data.description, start_date = row_data.start_date, end_date = row_data.end_date, starts_at = row_data.starts_at, ends_at = row_data.ends_at, timezone = row_data.timezone, location_name = row_data.location_name, address = row_data.address, category_id = row_data.category_id, website_url = row_data.website_url, registration_url = row_data.registration_url, cost = row_data.cost, organizer_id = row_data.organizer_id, latitude = row_data.latitude, longitude = row_data.longitude, pending_times = row_data.pending_times, image_path = case when item ? 'image_path' then row_data.image_path else image_path end where id = event_id;
       if not found then raise exception 'Event not found'; end if;
@@ -447,4 +453,44 @@ create policy "Curator event update" on public.events for update to authenticate
  with check ((select public.current_user_role()) = 'curator' and creator_id = (select public.current_user_id()));
 create policy "Curator event delete" on public.events for delete to authenticated
  using ((select public.current_user_role()) = 'curator' and creator_id = (select public.current_user_id()));
+create table public.user_subscriptions (
+  subscriber_id uuid not null default public.current_user_id() references public.users(id) on delete cascade,
+  publisher_id uuid not null references public.users(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (subscriber_id, publisher_id),
+  check (subscriber_id <> publisher_id)
+);
+create index user_subscriptions_publisher_idx on public.user_subscriptions(publisher_id);
+alter table public.user_subscriptions enable row level security;
+revoke all on public.user_subscriptions from public, anon, authenticated;
+grant select, delete on public.user_subscriptions to authenticated;
+grant insert (subscriber_id, publisher_id) on public.user_subscriptions to authenticated;
+create policy "Read own subscriptions" on public.user_subscriptions for select to authenticated
+  using (subscriber_id = (select public.current_user_id()));
+create policy "Insert own subscriptions" on public.user_subscriptions for insert to authenticated
+  with check (subscriber_id = (select public.current_user_id()));
+create policy "Delete own subscriptions" on public.user_subscriptions for delete to authenticated
+  using (subscriber_id = (select public.current_user_id()));
+
+-- Reveal names and the incoming-follow flag only for the caller's own subscriptions.
+create function public.list_my_subscriptions(page_offset integer default 0, page_size integer default 500)
+returns table (id uuid, name text, follows_you boolean)
+language plpgsql stable security definer set search_path = '' as $$
+declare caller uuid := public.current_user_id();
+begin
+  if caller is null then raise exception 'Authentication required' using errcode = '42501'; end if;
+  if page_offset < 0 or page_size < 1 or page_size > 500 then raise exception 'Invalid page'; end if;
+  return query
+    select u.id, u.name, exists (
+      select 1 from public.user_subscriptions incoming
+      where incoming.subscriber_id = u.id and incoming.publisher_id = caller
+    )
+    from public.user_subscriptions s join public.users u on u.id = s.publisher_id
+    where s.subscriber_id = caller
+    order by s.created_at, s.publisher_id offset page_offset limit page_size;
+end;
+$$;
+revoke all on function public.list_my_subscriptions(integer, integer) from public, anon, authenticated;
+grant execute on function public.list_my_subscriptions(integer, integer) to authenticated;
+
 commit;

@@ -149,3 +149,25 @@ button:focus-visible { outline: 2px solid #247c83; outline-offset: 3px; }
 .location-picker { width: min(720px, calc(100vw - 24px)); border: 0; border-radius: 12px; }
 .location-picker-map { height: min(50dvh, 440px); min-height: 240px; width: 100%; }
 @media (max-width: 600px) { .user-event-fields { grid-template-columns: 1fr; } }
+
+.event-organizer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; font-size: 13px; }
+.event-organizer-preview { display: block; width: 100%; }
+.event-organizer-preview > span { display: block; white-space: normal; overflow-wrap: anywhere; }
+.subscribe-button, .subscription-rows button { font: inherit; border: 1px solid #c6d2d8; border-radius: 6px; background: white; padding: 6px 10px; cursor: pointer; }
+.subscribe-button:disabled { opacity: .6; cursor: default; }
+.subscription-rows { list-style: none; padding: 0; }
+.subscription-rows li { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; border-bottom: 1px solid #c6d2d8; padding: 12px 0; }
+.subscription-rows li > span { overflow-wrap: anywhere; }
+.subscription-rows button { margin-left: auto; }
+.subscription-rows .unsubscribed > span { color: #62747f; }
+.follows-you { background: #e7ece8; border-radius: 4px; padding: 4px 6px; }
+
+.subscription-switch { display: flex; flex-direction: row; align-items: center; gap: 10px; position: relative; cursor: pointer; min-height: 44px; }
+.subscription-switch input { position: absolute; width: 1px; min-height: 0; height: 1px; opacity: 0; }
+.switch-track { flex: 0 0 42px; width: 42px; height: 24px; background: #89979e; border-radius: 12px; position: relative; transition: background .15s; }
+.switch-track::after { content: ''; position: absolute; width: 18px; height: 18px; top: 3px; left: 3px; border-radius: 50%; background: white; transition: transform .15s; }
+.subscription-switch input:checked + .switch-track { background: #247c83; }
+.subscription-switch input:checked + .switch-track::after { transform: translateX(18px); }
+.subscription-switch input:focus-visible + .switch-track { outline: 2px solid #247c83; outline-offset: 3px; }
+.subscription-switch:has(input:disabled) { opacity: .5; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .switch-track, .switch-track::after { transition: none; } }
