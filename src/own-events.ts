@@ -110,6 +110,9 @@ export function setupOwnEvents(changed: () => void) {
       if (profileError || !id) throw profileError ?? new Error('Войдите в аккаунт');
       if (current !== version || !list.open) return;
       profileId = id;
+      const role = await client.rpc('current_user_role');
+      if (role.error) throw role.error;
+      if (role.data === 'read-only') { status.textContent = 'Для вашей роли доступен только просмотр событий.'; return; }
       const events: AdminEvent[] = [];
       for (let offset = 0; ; offset += 500) {
         const { data, error } = await client.from('events').select('*').eq('organizer_id', id).order('start_date', { nullsFirst: true }).order('id').range(offset, offset + 499).returns<AdminEvent[]>();
