@@ -70,6 +70,8 @@ Workflow проверяет тесты, собирает и публикует �
 
 Документация проекта: [оглавление](docs/README.md).
 
+Отложенные наработки генератора юзерпиков: [прототип](prototypes/userpics/README.md), [решения и план подключения](docs/userpics.md).
+
 ## Поиск и подготовка событий
 
 Все материалы поиска, источники, находки и JSON для загрузки собраны в [events-search/](events-search/README.md). Правила работы — [events-search/RULES.md](events-search/RULES.md).
