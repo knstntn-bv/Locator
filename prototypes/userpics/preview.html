@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Eventr · Пиксельные юзерпики</title>
+<style>
+:root{font:15px/1.5 system-ui,sans-serif;color:#302e34;background:#f7f3eb}*{box-sizing:border-box}body{max-width:1120px;margin:auto;padding:40px 24px}header{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}h1{font-size:clamp(28px,4vw,46px);line-height:1.1;letter-spacing:-1.5px;margin:6px 0 12px}h2{font-size:23px;margin:40px 0 10px}.eyebrow{letter-spacing:2px;text-transform:uppercase;font-size:12px;color:#77716a}p{color:#77716a;max-width:650px}button{font:inherit;cursor:pointer;border:1px solid #302e34;border-radius:8px;padding:12px 18px;background:#302e34;color:white}button:focus-visible,select:focus-visible{outline:3px solid #b47939;outline-offset:3px}.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}.tile{background:#fffcf6;border:1px solid #e3dcd0;border-radius:12px;padding:12px;text-align:center;min-width:0}.tile>svg{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;border-radius:5px}.tile small{display:block;color:#857b70;font-size:11px;margin-top:8px}.workbench{display:grid;grid-template-columns:240px 1fr;gap:28px;background:#eee7db;border:1px solid #e0d7c8;padding:24px;border-radius:16px;margin:32px 0}.large svg{width:100%;display:block;border-radius:8px;image-rendering:pixelated}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}.controls label{display:grid;gap:4px;font-size:12px;color:#6b625a}select{font:inherit;width:100%;padding:8px;background:#fffcf6;border:1px solid #cfc5b5;border-radius:5px;color:#302e34}.controls button{grid-column:1/-1}.parts{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}.parts .tile{padding:7px}.parts small{font-size:10px}.note{font-size:12px}footer{margin:40px 0 0;padding-top:20px;border-top:1px solid #ded5c7;color:#857b70;font-size:12px}@media(max-width:700px){body{padding:24px 16px}.gallery{grid-template-columns:repeat(3,1fr);gap:10px}.parts{grid-template-columns:repeat(4,1fr)}.workbench{grid-template-columns:1fr;padding:16px}.large{width:192px;margin:auto}}@media(prefers-reduced-motion:no-preference){button:hover{background:#514851}}
+</style></head>
+<body><header><div><div class="eyebrow">Eventr · Набор 01 / 32 × 32</div><h1>Лица из пикселей</h1><p>Пять силуэтов, восемь причёсок, восемь вариантов взгляда и восемь ртов. Общая сетка, простые формы и тёплая палитра.</p></div><button id="shuffle">Перемешать набор</button></header>
+<div class="gallery" id="gallery"></div>
+<h2>Попробовать конструктор</h2><p>Детали меняются независимо. Цвет волос применяется и к бровям, усам и бороде.</p><section class="workbench"><div class="large" id="large" aria-live="polite"></div><div class="controls" id="controls"></div></section>
+<div id="part-sheets"></div>
+<footer>SVG с целочисленной сеткой и прозрачными слоями. Набор v1 — эскиз для выбора стиля; к регистрации и профилям не подключён.</footer>
+<script type="module">
+import {parts,palettes,randomConfig,avatarSvg} from './v1/avatar.js';
+let state={version:1,head:'soft',hairstyle:'side',upper:'glasses',lower:'smile',skin:0,hairColor:0,background:0,shirt:0};
+const titles={head:'Силуэт',hair:'Причёска',upper:'Глаза и аксессуары',lower:'Рот и растительность'};
+const controls=document.querySelector('#controls');
+function draw(){document.querySelector('#large').innerHTML=avatarSvg(state)}
+for(const [group,variants] of Object.entries(parts)){
+ const field=group==='hair'?'hairstyle':group; const label=document.createElement('label');label.textContent=titles[group];const select=document.createElement('select');
+ for(const variant of variants){const option=document.createElement('option');option.value=variant.id;option.textContent=variant.name;select.append(option)}select.value=state[field];select.onchange=()=>{state[field]=select.value;draw()};select.dataset.field=field;label.append(select);controls.append(label)
+}
+for(const [field,title] of [['skin','Тон кожи'],['hairColor','Цвет волос'],['background','Фон'],['shirt','Одежда']]){const source=field==='hairColor'?'hair':field;const label=document.createElement('label');label.textContent=title;const select=document.createElement('select');palettes[source].forEach((_,i)=>{const option=document.createElement('option');option.value=i;option.textContent=`Вариант ${i+1}`;select.append(option)});select.value=state[field];select.dataset.field=field;select.onchange=()=>{state[field]=Number(select.value);draw()};label.append(select);controls.append(label)}
+const regenerate=document.createElement('button');regenerate.textContent='Сгенерировать заново';regenerate.onclick=()=>{state=randomConfig();controls.querySelectorAll('select').forEach(select=>select.value=state[select.dataset.field]);draw()};controls.append(regenerate);
+let seed=71;function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+function gallery(){document.querySelector('#gallery').innerHTML=Array.from({length:18},(_,i)=>`<div class="tile">${avatarSvg(randomConfig(random))}<small>${String(i+1).padStart(2,'0')}</small></div>`).join('')}
+document.querySelector('#shuffle').onclick=gallery;
+for(const [group,variants] of Object.entries(parts)){const heading=document.createElement('h2');heading.textContent=titles[group];const grid=document.createElement('div');grid.className='parts';for(const variant of variants){const config={...state,[group==='hair'?'hairstyle':group]:variant.id};const tile=document.createElement('div');tile.className='tile';tile.innerHTML=avatarSvg(config);const caption=document.createElement('small');caption.textContent=variant.name;tile.append(caption);grid.append(tile)}document.querySelector('#part-sheets').append(heading,grid)}
+gallery();draw();
+</script></body></html>

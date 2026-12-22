@@ -1,0 +1,242 @@
+{
+  "version": 1,
+  "grid": 32,
+  "layerOrder": [
+    "body",
+    "head",
+    "hair",
+    "upper",
+    "lower"
+  ],
+  "parts": {
+    "head": [
+      {
+        "id": "soft",
+        "name": "Мягкий силуэт",
+        "file": "layers/head/soft.svg"
+      },
+      {
+        "id": "square",
+        "name": "Квадратный",
+        "file": "layers/head/square.svg"
+      },
+      {
+        "id": "round",
+        "name": "Круглый",
+        "file": "layers/head/round.svg"
+      },
+      {
+        "id": "long",
+        "name": "Вытянутый",
+        "file": "layers/head/long.svg"
+      },
+      {
+        "id": "angular",
+        "name": "Угловатый",
+        "file": "layers/head/angular.svg"
+      }
+    ],
+    "hair": [
+      {
+        "id": "crop",
+        "name": "Короткая",
+        "file": "layers/hair/crop.svg"
+      },
+      {
+        "id": "side",
+        "name": "Набок",
+        "file": "layers/hair/side.svg"
+      },
+      {
+        "id": "bob",
+        "name": "Каре",
+        "file": "layers/hair/bob.svg"
+      },
+      {
+        "id": "curls",
+        "name": "Кудри",
+        "file": "layers/hair/curls.svg"
+      },
+      {
+        "id": "spikes",
+        "name": "Ёжик",
+        "file": "layers/hair/spikes.svg"
+      },
+      {
+        "id": "bun",
+        "name": "Пучок",
+        "file": "layers/hair/bun.svg"
+      },
+      {
+        "id": "middle",
+        "name": "Пробор",
+        "file": "layers/hair/middle.svg"
+      },
+      {
+        "id": "bald",
+        "name": "Без волос",
+        "file": "layers/hair/bald.svg"
+      }
+    ],
+    "upper": [
+      {
+        "id": "calm",
+        "name": "Спокойный взгляд",
+        "file": "layers/upper/calm.svg"
+      },
+      {
+        "id": "bright",
+        "name": "Открытый взгляд",
+        "file": "layers/upper/bright.svg"
+      },
+      {
+        "id": "smile",
+        "name": "Улыбка глазами",
+        "file": "layers/upper/smile.svg"
+      },
+      {
+        "id": "brows",
+        "name": "Густые брови",
+        "file": "layers/upper/brows.svg"
+      },
+      {
+        "id": "wink",
+        "name": "Подмигивание",
+        "file": "layers/upper/wink.svg"
+      },
+      {
+        "id": "glasses",
+        "name": "Прямые очки",
+        "file": "layers/upper/glasses.svg"
+      },
+      {
+        "id": "round-glasses",
+        "name": "Круглые очки",
+        "file": "layers/upper/round-glasses.svg"
+      },
+      {
+        "id": "patch",
+        "name": "Повязка на глаз",
+        "file": "layers/upper/patch.svg"
+      }
+    ],
+    "lower": [
+      {
+        "id": "smile",
+        "name": "Улыбка",
+        "file": "layers/lower/smile.svg"
+      },
+      {
+        "id": "quiet",
+        "name": "Спокойный рот",
+        "file": "layers/lower/quiet.svg"
+      },
+      {
+        "id": "grin",
+        "name": "Широкая улыбка",
+        "file": "layers/lower/grin.svg"
+      },
+      {
+        "id": "oh",
+        "name": "Удивление",
+        "file": "layers/lower/oh.svg"
+      },
+      {
+        "id": "mustache",
+        "name": "Усы",
+        "file": "layers/lower/mustache.svg"
+      },
+      {
+        "id": "beard",
+        "name": "Борода",
+        "file": "layers/lower/beard.svg"
+      },
+      {
+        "id": "goatee",
+        "name": "Эспаньолка",
+        "file": "layers/lower/goatee.svg"
+      },
+      {
+        "id": "stubble",
+        "name": "Щетина",
+        "file": "layers/lower/stubble.svg"
+      }
+    ]
+  },
+  "palettes": {
+    "skin": [
+      {
+        "skin": "#f4d0ad",
+        "shade": "#dca07c",
+        "light": "#ffe5c7"
+      },
+      {
+        "skin": "#dfad82",
+        "shade": "#bd805e",
+        "light": "#f3c9a0"
+      },
+      {
+        "skin": "#ba805d",
+        "shade": "#92543f",
+        "light": "#d69a72"
+      },
+      {
+        "skin": "#925d48",
+        "shade": "#704033",
+        "light": "#b27a57"
+      },
+      {
+        "skin": "#714936",
+        "shade": "#52312b",
+        "light": "#936248"
+      },
+      {
+        "skin": "#e8bbab",
+        "shade": "#c58a81",
+        "light": "#fbd6c4"
+      }
+    ],
+    "hair": [
+      {
+        "hair": "#43333a",
+        "hairLight": "#6a4850"
+      },
+      {
+        "hair": "#704536",
+        "hairLight": "#9f6747"
+      },
+      {
+        "hair": "#bd713b",
+        "hairLight": "#e99f52"
+      },
+      {
+        "hair": "#dfbc70",
+        "hairLight": "#f7dc9e"
+      },
+      {
+        "hair": "#8a8791",
+        "hairLight": "#c7c3c4"
+      },
+      {
+        "hair": "#5b537c",
+        "hairLight": "#8f83ae"
+      }
+    ],
+    "background": [
+      "#c5dcd5",
+      "#e7c9a9",
+      "#c9cde4",
+      "#e8c1be",
+      "#d5d9ad",
+      "#b9d5e5"
+    ],
+    "shirt": [
+      "#397f79",
+      "#b65951",
+      "#526f9d",
+      "#a17d45",
+      "#76618b",
+      "#ece1c7"
+    ]
+  }
+}
