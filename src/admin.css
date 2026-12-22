@@ -63,3 +63,13 @@
 #edit-fields input, #edit-fields select, #edit-fields textarea { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
 #edit-fields input { padding: 8px; font: inherit; }
 .admin dialog { box-sizing: border-box; }
+.admin section { border-color: var(--border); border-radius: 16px; }
+.admin button { min-height: 44px; border-radius: 12px; border-color: var(--border); background: white; }
+.admin input, .admin select, .admin textarea { min-height: 44px; border-radius: 12px; border-color: #c5d2d6; }
+.admin dialog { border: 1px solid var(--border); border-radius: 20px; }
+.admin dialog.account-dialog { width: 400px; }
+.admin .auth-tabs button[aria-pressed=true] { background: var(--selected); color: var(--accent-dark); }
+.admin button[type=submit], .admin .primary-button { background: var(--accent); color: white; border-color: var(--accent); }
+.admin .account-dialog > a { display: inline-block; padding-block: 12px; }
+.admin .account-dialog h2 { font-size: 24px; }
+.admin .auth-tabs button { border: 0; background: transparent; }

@@ -1,3 +1,4 @@
+import { listHeader, labelTable } from './ui';
 import { client, type Event } from './events';
 import { formatEventDates, formatEventTime } from './event-dates';
 import { showToast } from './toast';
@@ -22,7 +23,7 @@ export function setupFavoriteList(openEvent: (event: Event) => void) {
     title.id = 'favorites-title'; title.textContent = 'Избранные события';
     const status = document.createElement('p'); status.setAttribute('role', 'status'); status.textContent = 'Загружаем избранное…';
     const close = document.createElement('button'); close.textContent = 'Закрыть'; close.className = 'details-close'; close.onclick = () => dialog.close();
-    dialog.replaceChildren(title, status, close); dialog.showModal();
+    dialog.replaceChildren(listHeader(title), status, close); dialog.showModal();
     try {
       const events: Event[] = [];
       for (let offset = 0; ; offset += 500) {
@@ -57,7 +58,7 @@ export function setupFavoriteList(openEvent: (event: Event) => void) {
           formatEventTime(event) || 'Время не указано',
         ]) row.insertCell().textContent = value;
       }
-      scroll.append(table); dialog.insertBefore(scroll, close);
+      labelTable(table); scroll.append(table); dialog.insertBefore(scroll, close);
     } catch {
       if (current !== version || !dialog.open) return;
       status.textContent = 'Не удалось загрузить список. Закройте его и попробуйте ещё раз.';

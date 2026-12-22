@@ -26,7 +26,7 @@ export function attachLocationPicker(form: HTMLFormElement, container: HTMLEleme
     const choose = (point: [number, number]) => {
       selected = [((point[0] + 180) % 360 + 360) % 360 - 180, point[1]];
       if (!marker) {
-        marker = new Marker({ draggable: true }).setLngLat(selected).addTo(map);
+        marker = new Marker({ draggable: true, color: '#176b73' }).setLngLat(selected).addTo(map);
         marker.on('dragend', () => { const position = marker!.getLngLat(); choose([position.lng, position.lat]); });
       } else marker.setLngLat(selected);
       status.textContent = `Широта: ${selected[1].toFixed(6)}, долгота: ${selected[0].toFixed(6)}`; apply.disabled = false;
@@ -37,7 +37,8 @@ export function attachLocationPicker(form: HTMLFormElement, container: HTMLEleme
     cancel.addEventListener('click', () => dialog.close());
     apply.addEventListener('click', () => {
       if (!selected || !editor.open) return;
-      latitude.value = selected[1].toFixed(6); longitude.value = selected[0].toFixed(6); dialog.close();
+      latitude.value = selected[1].toFixed(6); longitude.value = selected[0].toFixed(6);
+      latitude.dispatchEvent(new Event('input', { bubbles: true })); dialog.close();
     });
     const closePicker = () => dialog.close(); editor.addEventListener('close', closePicker, { once: true });
     dialog.addEventListener('close', () => { editor.removeEventListener('close', closePicker); map.remove(); dialog.remove(); button.focus(); }, { once: true });
