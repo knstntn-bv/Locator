@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Eventr — проверка уведомлений</title></head>
+<body><main style="padding:24px"><h1>Проверка уведомлений</h1><p>Стенд использует настоящий компонент тоастов, без сетевых запросов и записи данных.</p><button id="open">Открыть карточку</button></main>
+<dialog class="event-details" aria-labelledby="toast-test-title"><header class="dialog-header"><h2 id="toast-test-title">Уведомления в карточке</h2></header><div class="dialog-body" style="display:grid;gap:12px"><button data-type="info">Информация</button><button data-type="success">Успех</button><button data-type="warning">Предупреждение</button><button data-type="error">Ошибка</button></div><footer class="dialog-footer"><button id="close">Закрыть</button></footer></dialog>
+<script type="module">
+import '/src/style.css';
+import { showToast } from '/src/toast.ts';
+const dialog = document.querySelector('dialog');
+document.querySelector('#open').onclick = () => dialog.showModal();
+document.querySelector('#close').onclick = () => dialog.close();
+const messages = { info: 'Скопируйте ссылку из поля.', success: 'Ссылка скопирована.', warning: 'Изменения ещё не сохранены.', error: 'Не удалось изменить подписку. Попробуйте ещё раз.' };
+document.querySelectorAll('[data-type]').forEach(button => button.onclick = () => showToast(messages[button.dataset.type], { type: button.dataset.type }));
+</script></body></html>

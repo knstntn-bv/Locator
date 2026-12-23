@@ -1,5 +1,5 @@
 import { listHeader, labelTable } from './ui';
-import { client, type Event } from './events';
+import { client, audienceFilter, type Event } from './events';
 import { formatEventDates, formatEventTime } from './event-dates';
 import { showToast } from './toast';
 
@@ -25,10 +25,11 @@ export function setupFavoriteList(openEvent: (event: Event) => void) {
     const close = document.createElement('button'); close.textContent = 'Закрыть'; close.className = 'details-close'; close.onclick = () => dialog.close();
     dialog.replaceChildren(listHeader(title), status, close); dialog.showModal();
     try {
+      const filter = await audienceFilter();
       const events: Event[] = [];
       for (let offset = 0; ; offset += 500) {
         const { data, error } = await client.from('event_favorites')
-          .select('event_id,event:events!inner(*)').eq('event.is_draft', false)
+          .select('event_id,event:events!inner(*)').eq('event.is_draft', false).or(filter, { referencedTable: 'event' })
           .order('created_at', { ascending: false }).order('event_id').range(offset, offset + 499)
           .returns<{ event_id: string; event: Event }[]>();
         if (error) throw error;

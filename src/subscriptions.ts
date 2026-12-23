@@ -53,14 +53,14 @@ export function setupSubscriptions(changed: () => void) {
 
   async function sync() {
     const current = ++version;
-    ready = false; profileId = null; ids.clear(); busy.clear(); render(); changed();
+    ready = false; profileId = null; ids.clear(); busy.clear(); render(); if (filter.checked) changed();
     if (!client) return;
     try {
       const { data: { session }, error } = await client.auth.getSession();
       if (error) throw error;
       if (!session) {
         if (current !== version) return;
-        ready = true; filter.checked = false; render(); changed(); return;
+        ready = true; filter.checked = false; render(); if (filter.checked) changed(); return;
       }
       const profile = await client.rpc('current_user_id');
       if (profile.error || !profile.data) throw profile.error ?? new Error('Профиль не найден');
@@ -74,7 +74,7 @@ export function setupSubscriptions(changed: () => void) {
       }
       if (current !== version) return;
       profileId = profile.data;
-      following.forEach(id => ids.add(id)); ready = true; render(); changed();
+      following.forEach(id => ids.add(id)); ready = true; render(); if (filter.checked) changed();
     } catch {
       if (current === version) showToast('Не удалось загрузить подписки. Обновите страницу.', { type: 'error' });
     }

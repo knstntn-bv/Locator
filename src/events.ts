@@ -35,18 +35,7 @@ export const client = url && key ? createClient(url, key, {
 
 export async function loadEvents(from: string, until: string, signal: AbortSignal): Promise<Event[]> {
   if (!client) throw new Error('Подключите Supabase: заполните .env.local по инструкции в README.');
-  const { data: { session }, error: sessionError } = await client.auth.getSession();
-  if (sessionError) throw new Error('Не удалось проверить вход. Попробуйте ещё раз.');
-  let profileId: string | null = null;
-  if (session) {
-    const { data, error } = await client.rpc('current_user_id').abortSignal(signal);
-    if (error) throw new Error('Не удалось проверить профиль пользователя.');
-    profileId = data;
-  }
-  // Admin RLS allows moderation, but the map shows private events only to their creator.
-  const visibilityFilter = profileId
-    ? `visibility.eq.public,and(visibility.eq.creator,creator_id.eq.${profileId})`
-    : 'visibility.eq.public';
+  const visibilityFilter = await audienceFilter(signal);
   // Return every overlapping event, including long-running ones. Page past the API row cap.
   const events: Event[] = [];
   const pageSize = 500;
@@ -74,4 +63,15 @@ export async function loadCategories(): Promise<Category[]> {
     categories.push(...data);
     if (data.length < pageSize) return categories;
   }
+}
+
+export async function audienceFilter(signal?: AbortSignal): Promise<string> {
+  if (!client) throw new Error('Подключите Supabase.');
+  const { data: { session }, error } = await client.auth.getSession();
+  if (error) throw error;
+  if (!session) return 'visibility.eq.public';
+  const query = client.rpc('current_user_id');
+  const profile = await (signal ? query.abortSignal(signal) : query);
+  if (profile.error) throw profile.error;
+  return profile.data ? `visibility.eq.public,and(visibility.eq.creator,organizer_id.eq.${profile.data})` : 'visibility.eq.public';
 }

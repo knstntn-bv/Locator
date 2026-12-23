@@ -1,5 +1,5 @@
 -- Cumulative application schema for a NEW Supabase project only.
--- Structure current through: 030_user_subscriptions.sql (004 contains seed data only).
+-- Structure current through: 031_event_sharing.sql (004 contains seed data only).
 -- Requires Supabase Storage (storage.buckets, storage.objects) and service_role for cleanup.
 -- Requires Supabase-provided roles anon and authenticated auth.users, auth.uid() and gen_random_uuid().
 -- Alternative to applying structural migrations, not an additional migration.
@@ -102,7 +102,13 @@ revoke all on function public.is_admin() from public, anon, authenticated;
 grant execute on function public.is_admin() to authenticated;
 grant select, insert on public.events to authenticated;
 grant update (title, description, start_date, end_date, starts_at, ends_at, timezone, location_name, latitude, longitude, address, category_id, website_url, registration_url, cost, organizer_id) on public.events to authenticated;
-create policy "Authenticated event read" on public.events for select to authenticated using ((not is_draft and visibility = 'public') or creator_id = (select public.current_user_id()) or organizer_id = (select public.current_user_id()) or (select public.is_admin()));
+create function public.current_user_role() returns text
+language sql stable security definer set search_path = '' as $$
+ select role from public.users where auth_user_id = (select auth.uid());
+$$;
+revoke all on function public.current_user_role() from public, anon, authenticated;
+grant execute on function public.current_user_role() to authenticated;
+create policy "Authenticated event read" on public.events for select to authenticated using ((not is_draft and visibility = 'public') or organizer_id = (select public.current_user_id()) or (select public.is_admin()) or ((select public.current_user_role()) = 'curator' and creator_id = (select public.current_user_id())));
 create policy "Admin event insert" on public.events for insert to authenticated with check ((select public.is_admin()) and creator_id = (select public.current_user_id()));
 create policy "Admin event update" on public.events for update to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
 
@@ -386,10 +392,16 @@ grant select, delete on public.event_favorites to authenticated;
 grant insert (user_id, event_id) on public.event_favorites to authenticated;
 create policy "Read own favorites" on public.event_favorites for select to authenticated
   using (user_id = (select public.current_user_id()));
+create function public.event_audience_visible(event_visibility text, event_organizer uuid) returns boolean
+language sql stable security definer set search_path = '' as $$
+ select event_visibility = 'public' or event_organizer = public.current_user_id();
+$$;
+revoke all on function public.event_audience_visible(text,uuid) from public;
+grant execute on function public.event_audience_visible(text,uuid) to anon, authenticated;
 create policy "Insert own favorites" on public.event_favorites for insert to authenticated
   with check (
     user_id = (select public.current_user_id())
-    and exists (select 1 from public.events e where e.id = event_id and not e.is_draft)
+    and exists (select 1 from public.events e where e.id = event_id and not e.is_draft and public.event_audience_visible(e.visibility,e.organizer_id))
   );
 create policy "Delete own favorites" on public.event_favorites for delete to authenticated
   using (user_id = (select public.current_user_id()));
@@ -399,12 +411,6 @@ create policy "Own event insert" on public.events for insert to authenticated
 create policy "Own event update" on public.events for update to authenticated
  using (organizer_id = (select public.current_user_id())) with check (organizer_id = (select public.current_user_id()));
 create policy "Own event delete" on public.events for delete to authenticated using (organizer_id = (select public.current_user_id()));
-create function public.current_user_role() returns text
-language sql stable security definer set search_path = '' as $$
- select role from public.users where auth_user_id = (select auth.uid());
-$$;
-revoke all on function public.current_user_role() from public, anon, authenticated;
-grant execute on function public.current_user_role() to authenticated;
 create function public.protect_user_event() returns trigger
 language plpgsql set search_path = '' as $$
 begin
@@ -493,4 +499,19 @@ $$;
 revoke all on function public.list_my_subscriptions(integer, integer) from public, anon, authenticated;
 grant execute on function public.list_my_subscriptions(integer, integer) to authenticated;
 
+create function public.shared_event(event_id uuid) returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+declare e public.events; category_name text;
+begin
+ select * into e from public.events where id = event_id;
+ if not found or e.is_draft then return jsonb_build_object('status','unavailable'); end if;
+ if not coalesce(public.event_audience_visible(e.visibility,e.organizer_id),false) then
+   return jsonb_build_object('status','private');
+ end if;
+ select name into category_name from public.categories where id = e.category_id;
+ return jsonb_build_object('status','available','event', (to_jsonb(e) - 'pending_times') || jsonb_build_object('category',jsonb_build_object('name',category_name)));
+end;
+$$;
+revoke all on function public.shared_event(uuid) from public, anon, authenticated;
+grant execute on function public.shared_event(uuid) to anon, authenticated;
 commit;
