@@ -15,7 +15,7 @@ button { min-height: 44px; padding: 9px 16px; border: 1px solid var(--border); b
 button:hover { background: #f1f6f6; border-color: #b6cace; }
 button:active { background: var(--selected); }
 button:disabled { opacity: .5; cursor: default; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 3px solid #247c83; outline-offset: 3px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
 a { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
 input, select, textarea { min-height: 44px; width: 100%; min-width: 0; border: 1px solid #c5d2d6; border-radius: 12px; padding: 10px 12px; color: var(--text); background: white; }
 textarea { min-height: 112px; resize: vertical; }
@@ -63,7 +63,7 @@ body:has(dialog:modal) { overflow: hidden; }
 .switch-track::after { content: ''; position: absolute; width: 18px; height: 18px; top: 3px; left: 3px; border-radius: 50%; background: white; transition: transform .15s; }
 .subscription-switch input:checked + .switch-track { background: var(--accent); }
 .subscription-switch input:checked + .switch-track::after { transform: translateX(18px); }
-.subscription-switch input:focus-visible + .switch-track { outline: 3px solid #247c83; outline-offset: 3px; }
+.subscription-switch input:focus-visible + .switch-track { outline: 1px solid var(--accent); outline-offset: -1px; }
 .subscription-switch:has(input:disabled) { opacity: .5; cursor: default; }
 #categories-status:empty, #profile-status:empty, #auth-message:empty, .auth-context:empty { display: none; }
 #profile-panel { width: 280px; padding: 12px 8px 8px; }
@@ -95,7 +95,7 @@ body:has(dialog:modal) { overflow: hidden; }
 .event-marker > svg { display: block; overflow: visible; filter: drop-shadow(0 2px 3px #17203333); transform-origin: 50% 100%; transition: transform 140ms ease; }
 .event-marker:hover > svg, .event-marker:focus-visible > svg, .event-marker.is-selected > svg { transform: scale(1.1); }
 .event-marker.is-selected { filter: drop-shadow(0 0 7px #176b7377); }
-.event-marker:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 22px 22px 8px 8px; }
+.event-marker:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; border-radius: 22px 22px 8px 8px; }
 .maplibregl-ctrl-group { border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
 .maplibregl-ctrl-group button { width: 44px; height: 44px; }
 .maplibregl-ctrl-bottom-right { right: 14px; }
@@ -182,7 +182,7 @@ body:has(dialog:modal) { overflow: hidden; }
 .editor-header { display: flex; align-items: flex-start; flex-shrink: 0; }
 .toast-region { position: fixed; inset: auto 16px 20px auto; margin: 0; padding: 0; width: min(380px, calc(100vw - 32px)); border: 0; background: transparent; overflow: visible; pointer-events: none; z-index: 10000; }
 .toast-region::backdrop { display: none; }
-.toast { --toast-accent: var(--accent); display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 12px 16px; border: 1px solid var(--border); border-left: 4px solid var(--toast-accent); border-radius: 12px; background: white; color: var(--text); font-size: 14px; line-height: 20px; box-shadow: var(--shadow); pointer-events: auto; overflow-wrap: anywhere; }
+.toast { --toast-accent: var(--accent); display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 12px; background: white; color: var(--text); font-size: 14px; line-height: 20px; box-shadow: var(--shadow); pointer-events: auto; overflow-wrap: anywhere; }
 .toast-text { flex: 1; min-width: 0; }
 .toast > .ui-icon { flex: 0 0 24px; color: var(--toast-accent); }
 .toast-error { --toast-accent: #b73942; background: #fff2f3; }
@@ -251,4 +251,5 @@ body:has(dialog:modal) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
 .share-event svg { width: 24px; height: 24px; }
+.event-details #event-details-title:focus { outline: none; }
 .share-link { width: 100%; margin-bottom: 12px; }
