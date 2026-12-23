@@ -320,6 +320,7 @@ function showDetails(event: Event) {
   setOpenPanel();
   const header = document.createElement('header'); header.className = 'dialog-header';
   const title = document.createElement('h2'); title.id = 'event-details-title'; title.textContent = event.title;
+  title.tabIndex = -1;
   const actions = document.createElement('div'); actions.className = 'header-actions';
   const share = document.createElement('button'); share.type = 'button'; share.className = 'icon-button share-event';
   share.setAttribute('aria-label', 'Поделиться событием'); share.title = 'Поделиться';
@@ -368,6 +369,7 @@ function showDetails(event: Event) {
   const footer = document.createElement('footer'); footer.className = 'dialog-footer';
   const close = document.createElement('button'); close.textContent = 'Закрыть'; close.onclick = () => details.close(); footer.append(close);
   details.replaceChildren(header, body, footer); details.showModal();
+  title.focus({ preventScroll: true });
 }
 function popupContent(event: Event) {
   const root = document.createElement('article');
