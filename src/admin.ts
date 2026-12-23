@@ -126,7 +126,7 @@ function openEditor(event?: Event) {
     if (input instanceof HTMLSelectElement) {
       if (key === 'organizer_id') { const option = document.createElement('option'); option.value = ''; option.textContent = 'Не указан'; input.append(option); }
       const zones = key === 'timezone' ? [...new Set([...Intl.supportedValuesOf('timeZone'), 'UTC', 'Europe/Moscow', event?.timezone ?? 'Europe/Moscow'])].sort().map(zone => ({ id: zone, name: zone })) : [];
-      for (const category of key === 'timezone' ? zones : key === 'visibility' ? [{ id: 'public', name: 'Всем' }, { id: 'creator', name: 'Создателю' }] : key === 'category_id' ? categories : profiles.map(profile => ({ id: profile.id, name: formatUserName(profile.name) }))) { const option = document.createElement('option'); option.value = category.id; option.textContent = category.name; input.append(option); }
+      for (const category of key === 'timezone' ? zones : key === 'visibility' ? [{ id: 'public', name: 'Всем' }, { id: 'creator', name: 'Организатору' }] : key === 'category_id' ? categories : profiles.map(profile => ({ id: profile.id, name: formatUserName(profile.name) }))) { const option = document.createElement('option'); option.value = category.id; option.textContent = category.name; input.append(option); }
     }
     input.name = key; input.value = String(event?.[key as keyof Event] ?? (key === 'visibility' ? 'public' : key === 'timezone' ? 'Europe/Moscow' : key === 'category_id' ? DEFAULT_CATEGORY_ID : key === 'creator_id' ? currentProfileId ?? '' : ''));
     if (event && key === 'start_time') input.value = event.starts_at && event.timezone ? localClockTime(event.starts_at, event.timezone) : event.pending_times?.start_time ?? '';

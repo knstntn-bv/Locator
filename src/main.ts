@@ -1,3 +1,4 @@
+import { eventLink, validEventId } from './event-sharing';
 import { openAuth, setupAuth } from './auth';
 import { icon, closeButton } from './ui';
 import { setupSubscriptions } from './subscriptions';
@@ -53,7 +54,7 @@ map.addControl(new NavigationControl({ showCompass: false }), 'bottom-right');
 map.addControl(new GeolocateControl({ positionOptions: { enableHighAccuracy: true }, fitBoundsOptions: { maxZoom: 15 }, trackUserLocation: false }), 'bottom-right');
 
 function locateOnOpen() {
-  if (!navigator.geolocation) return;
+  if (new URL(location.href).searchParams.has('event') || !navigator.geolocation) return;
   const container = map.getContainer();
   // Don't unexpectedly reset the camera if permission/location arrives after
   // the user has already started interacting with the map.
@@ -220,6 +221,8 @@ let categoriesLoading = false;
 let categoriesLoaded = false;
 const excludedCategories = new Set<string>();
 let loadedEvents: Event[] | undefined;
+let shared: Event | undefined;
+let sharedCentered = false;
 const subscriptions = setupSubscriptions(() => { syncCategoryControls(); renderMarkers(); });
 
 function syncCategoryControls() {
@@ -318,7 +321,22 @@ function showDetails(event: Event) {
   const header = document.createElement('header'); header.className = 'dialog-header';
   const title = document.createElement('h2'); title.id = 'event-details-title'; title.textContent = event.title;
   const actions = document.createElement('div'); actions.className = 'header-actions';
-  actions.append(favorites.button(event.id)); header.append(title, actions);
+  const share = document.createElement('button'); share.type = 'button'; share.className = 'icon-button share-event';
+  share.setAttribute('aria-label', 'Поделиться событием'); share.title = 'Поделиться';
+  share.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4M9 14l6 4"/></svg>';
+  share.onclick = async () => {
+    const url = eventLink(location.href, event.id);
+    try {
+      if (navigator.share) await navigator.share({ title: event.title, url });
+      else { await navigator.clipboard.writeText(url); showToast('Ссылка скопирована.', { type: 'success' }); }
+    } catch (error) {
+      if ((error as Error).name === 'AbortError') return;
+      const input = document.createElement('input'); input.readOnly = true; input.value = url; input.setAttribute('aria-label', 'Ссылка на событие');
+      const old = body.querySelector('.share-link'); old?.remove(); input.className = 'share-link'; body.prepend(input); input.focus(); input.select();
+      showToast('Скопируйте ссылку из поля.');
+    }
+  };
+  actions.append(share, favorites.button(event.id)); header.append(title, actions);
   const body = document.createElement('article'); body.className = 'dialog-body';
   if (event.category?.name) { const badge = document.createElement('span'); badge.className = 'category-badge'; badge.textContent = event.category.name; body.append(badge); }
   if (event.organizer_id) appendOrganizer(body, event, event.event_kind === 'personal');
@@ -414,7 +432,7 @@ function clearMarkers() {
 function renderMarkers() {
   if (!loadedEvents) return;
   clearMarkers();
-  const events = loadedEvents.filter(event => !excludedCategories.has(event.category_id) && (!subscriptions.onlySubscriptions() || subscriptions.ids.has(subscriptionPublisher(event) ?? '')));
+  const events = loadedEvents.filter(event => event.id === shared?.id || (!excludedCategories.has(event.category_id) && (!subscriptions.onlySubscriptions() || subscriptions.ids.has(subscriptionPublisher(event) ?? ''))));
   markers = events.map(event => {
     const popup = new Popup({ closeButton: false, focusAfterOpen: false, offset: { center: [0, -28], bottom: [0, -56], 'bottom-left': [0, -52], 'bottom-right': [0, -52], top: [0, 4], 'top-left': [0, 4], 'top-right': [0, 4], left: [23, -28], right: [-23, -28] }, maxWidth: 'min(360px, calc(100vw - 32px))' });
     const element = createCategoryMarker(event.title, event.category?.name);
@@ -441,7 +459,7 @@ function renderMarkers() {
 async function refresh() {
   const current = ++version;
   request?.abort();
-  loadedEvents = undefined;
+  loadedEvents = undefined; shared = undefined;
   clearMarkers();
   resultCount.textContent = '';
   let bounds;
@@ -452,8 +470,23 @@ async function refresh() {
   try {
     const events = await loadEvents(bounds.from, bounds.until, request.signal);
     if (current !== version) return;
-    loadedEvents = events;
+    const id = new URL(location.href).searchParams.get('event');
+    let result: { status: string; event?: Event } | undefined;
+    if (id !== null) {
+      if (validEventId(id) && client) {
+        const response = await client.rpc('shared_event', { event_id: id }).abortSignal(request.signal);
+        if (response.error) throw new Error('Не удалось открыть ссылку. Проверьте подключение и миграцию 031.');
+        result = response.data;
+      } else result = { status: 'unavailable' };
+    }
+    if (current !== version) return;
+    shared = result?.status === 'available' ? result.event : undefined;
+    loadedEvents = shared ? [...events.filter(event => event.id !== shared!.id), shared] : events;
     renderMarkers();
+    if (shared) {
+      if (!sharedCentered) { map.jumpTo({ center: [shared.longitude, shared.latitude], zoom: 14 }); sharedCentered = true; }
+      showDetails(shared);
+    } else if (result) showSharedNotice(result.status === 'private');
   } catch (error) {
     if (current === version) setStatus((error as Error).message);
   }
@@ -471,7 +504,7 @@ client?.auth.onAuthStateChange((_, session) => {
   // Invalidate in-flight reads and remove private markers before another account can see them.
   ++version;
   request?.abort();
-  loadedEvents = undefined;
+  loadedEvents = undefined; shared = undefined;
   clearMarkers();
   resultCount.textContent = '';
   if (mapReady) setTimeout(() => { void refresh(); }, 0);
@@ -479,3 +512,20 @@ client?.auth.onAuthStateChange((_, session) => {
 map.on('load', () => { mapReady = true; void refresh(); });
 void refreshCategories();
 locateOnOpen();
+
+function showSharedNotice(isPrivate: boolean) {
+  const heading = document.createElement('h2'); heading.id = 'shared-notice-title';
+  heading.textContent = isPrivate ? 'Это закрытое событие' : 'Событие недоступно';
+  const text = document.createElement('p'); text.textContent = 'Но у нас есть ещё много интересного!';
+  const button = document.createElement('button'); button.textContent = 'Посмотреть'; button.onclick = () => notice.close();
+  notice.replaceChildren(heading, text, button); notice.showModal(); button.focus();
+}
+const notice = document.createElement('dialog'); notice.className = 'event-details';
+notice.setAttribute('aria-labelledby', 'shared-notice-title'); document.body.append(notice);
+notice.addEventListener('close', () => {
+  const url = new URL(location.href); url.searchParams.delete('event'); history.replaceState(null, '', url);
+  shared = undefined; sharedCentered = false;
+  map.jumpTo({ center: [37.6173, 55.7558], zoom: 11 });
+  locateOnOpen(); void refresh();
+});
+window.addEventListener('popstate', () => { sharedCentered = false; if (mapReady) void refresh(); });

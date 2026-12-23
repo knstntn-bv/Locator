@@ -1,3 +1,5 @@
+import { icon } from './ui';
+
 export type ToastType = 'info' | 'success' | 'warning' | 'error';
 
 let host: HTMLDivElement | undefined;
@@ -26,11 +28,15 @@ export function showToast(message: string, { type = 'info' }: { type?: ToastType
   const element = document.createElement('div');
   element.className = `toast toast-${type}`;
   const text = document.createElement('span');
+  text.className = 'toast-text';
   text.setAttribute('role', type === 'error' ? 'alert' : 'status');
   const close = document.createElement('button');
   close.type = 'button';
+  close.className = 'toast-close';
   close.textContent = '×';
   close.setAttribute('aria-label', 'Закрыть уведомление');
+  const symbols = { info: 'info', success: 'check', warning: 'warning', error: 'error' } as const;
+  element.append(icon(symbols[type]));
   element.append(text, close);
   let timer: ReturnType<typeof setTimeout>;
   const dismiss = () => {

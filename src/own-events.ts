@@ -50,7 +50,7 @@ export function setupOwnEvents(changed: () => void) {
         const input = ['category_id','visibility','timezone'].includes(key) ? document.createElement('select') : key === 'description' ? document.createElement('textarea') : document.createElement('input');
         input.name = key; input.required = key === 'visibility';
         if (input instanceof HTMLSelectElement) {
-          const items = key === 'visibility' ? [{id:'public',name:'Всем'},{id:'creator',name:'Создателю'}] : key === 'category_id' ? categories : [...new Set([...Intl.supportedValuesOf('timeZone'),'UTC','Europe/Moscow',event?.timezone ?? 'Europe/Moscow'])].sort().map(id => ({id, name:id}));
+          const items = key === 'visibility' ? [{id:'public',name:'Всем'},{id:'creator',name:'Организатору'}] : key === 'category_id' ? categories : [...new Set([...Intl.supportedValuesOf('timeZone'),'UTC','Europe/Moscow',event?.timezone ?? 'Europe/Moscow'])].sort().map(id => ({id, name:id}));
           const empty = document.createElement('option'); empty.value = ''; empty.textContent = 'Не указано'; if (key !== 'visibility') input.append(empty);
           for (const item of items) { const option = document.createElement('option'); option.value = item.id; option.textContent = item.name; input.append(option); }
         }
