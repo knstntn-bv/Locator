@@ -1,23 +1,14 @@
-import { listHeader } from './ui';
 import { openAuth } from './auth';
 import { client } from './events';
 import { showToast } from './toast';
-
-interface Subscription { id: string; name: string; follows_you: boolean }
 
 export function setupSubscriptions(changed: () => void) {
   const ids = new Set<string>();
   const busy = new Set<string>();
   const filter = document.querySelector<HTMLInputElement>('#subscriptions-only')!;
-  const menu = document.querySelector<HTMLButtonElement>('#my-subscriptions')!;
-  const dialog = document.createElement('dialog');
-  dialog.className = 'favorites-list subscriptions-list';
-  dialog.setAttribute('aria-label', 'Мои подписки');
-  document.body.append(dialog);
   let profileId: string | null = null;
   let ready = false;
   let version = 0;
-  let listVersion = 0;
   let account: string | null | undefined;
 
   function render() {
@@ -82,61 +73,17 @@ export function setupSubscriptions(changed: () => void) {
 
   function openLogin() { openAuth('Войдите в аккаунт, чтобы подписаться.'); }
 
-  async function openList() {
-    if (!client || !profileId || !ready) return;
-    const current = ++listVersion;
-    const accountVersion = version;
-    const heading = document.createElement('h2'); heading.textContent = 'Мои подписки';
-    const status = document.createElement('p'); status.setAttribute('role', 'status'); status.textContent = 'Загружаем…';
-    const close = document.createElement('button'); close.textContent = 'Закрыть'; close.className = 'details-close'; close.onclick = () => dialog.close();
-    dialog.replaceChildren(listHeader(heading), status, close); dialog.showModal();
-    try {
-      const subscriptions: Subscription[] = [];
-      for (let offset = 0; ; offset += 500) {
-        const { data, error } = await client.rpc('list_my_subscriptions', { page_offset: offset, page_size: 500 });
-        if (error) throw error;
-        if (current !== listVersion || accountVersion !== version || !dialog.open) return;
-        subscriptions.push(...data as Subscription[]);
-        if (data.length < 500) break;
-      }
-      // Reconcile with the server snapshot when another tab changed subscriptions.
-      ids.clear(); subscriptions.forEach(user => ids.add(user.id)); render();
-      if (filter.checked) changed();
-      status.textContent = subscriptions.length ? '' : 'Вы пока ни на кого не подписаны.';
-      const list = document.createElement('ul'); list.className = 'subscription-rows';
-      for (const user of subscriptions) {
-        const row = document.createElement('li');
-        const name = document.createElement('span'); name.textContent = `@${user.name}`;
-        row.append(name);
-        if (user.follows_you) { const badge = document.createElement('small'); badge.textContent = 'Подписан на вас'; badge.className = 'follows-you'; row.append(badge); }
-        const action = document.createElement('button'); action.type = 'button'; action.textContent = 'Отписаться';
-        let removed = false;
-        action.onclick = async () => {
-          action.disabled = true;
-          const success = await setSubscription(user.id, removed);
-          if (current !== listVersion || !dialog.open || accountVersion !== version) return;
-          if (success) { removed = !removed; action.textContent = removed ? 'Отменить отписку' : 'Отписаться'; row.classList.toggle('unsubscribed', removed); }
-          action.disabled = false;
-        };
-        row.append(action); list.append(row);
-      }
-      dialog.insertBefore(list, close);
-    } catch { if (current === listVersion && dialog.open) status.textContent = 'Не удалось загрузить подписки. Закройте окно и попробуйте ещё раз.'; }
-  }
-
-  dialog.addEventListener('close', () => { ++listVersion; dialog.replaceChildren(); });
-  menu.addEventListener('click', () => void openList());
   filter.addEventListener('change', changed);
   client?.auth.onAuthStateChange((_, session) => {
     const next = session?.user.id ?? null;
     if (next === account) return;
-    account = next; ++version; ++listVersion; dialog.close();
+    account = next; ++version;
     profileId = null; ready = false; ids.clear(); busy.clear(); filter.checked = false; render();
     setTimeout(() => { void sync(); }, 0);
   });
   render();
   return {
-    ids,
+    ids, setSubscription, sync,
     onlySubscriptions: () => filter.checked,
     button(id: string) {
       const button = document.createElement('button'); button.type = 'button'; button.className = 'subscribe-button'; button.dataset.subscribe = id;

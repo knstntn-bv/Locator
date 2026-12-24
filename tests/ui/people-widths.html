@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Eventr · Ширины раздела «Люди»</title>
+<style>body{display:flex;gap:12px;background:#dfe6e8;font:16px sans-serif}iframe{display:block;border:0}</style></head>
+<body>
+<script type="module">
+const only = Number(new URLSearchParams(location.search).get('width'));
+for (const width of [320,390,414,960]) {
+  if (only && width!==only) continue;
+  const panel = document.createElement('div');
+  const label = document.createElement('output');
+  label.textContent = String(width);
+  const frame = document.createElement('iframe');
+  frame.width = width;
+  frame.height = 790;
+  frame.src = 'people.html?check';
+  // Sequential runs keep keyboard focus inside the frame being tested.
+  const finished = new Promise(resolve => {
+    setTimeout(resolve, 5000);
+    frame.onload = () => {
+    const body = frame.contentDocument.body;
+    function report() {
+      label.textContent = body.dataset.check || 'Проверка…';
+      if (body.dataset.check) resolve();
+    }
+    new MutationObserver(report).observe(body,{attributes:true,attributeFilter:['data-check']});
+    report();
+    };
+  });
+  panel.append(label,frame);
+  document.body.append(panel);
+  await finished;
+  if (location.search === '?report') await fetch('/__check_people?result='+encodeURIComponent(label.textContent));
+}
+</script>
+</body></html>

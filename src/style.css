@@ -143,16 +143,8 @@ body:has(dialog:modal) { overflow: hidden; }
 .favorites-list tbody tr:hover { background: #f4f8f8; }
 .favorite-event-title { border: 0; padding: 0; background: transparent; color: var(--accent); font-weight: 600; text-align: left; text-decoration: underline; }
 .favorites-list td { overflow-wrap: anywhere; }
-.subscriptions-list { width: 480px; }
-.subscriptions-list > [role=status]:empty { display: none; }
 .delete-event.icon-button { color: #a52d38; }
 .delete-event .ui-icon { color: inherit; }
-.subscription-rows { list-style: none; padding: 0; margin: 24px 0; }
-.subscription-rows li { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; min-height: 64px; border-bottom: 1px solid var(--border); padding: 12px 0; }
-.subscription-rows li > span { overflow-wrap: anywhere; min-width: 0; }
-.subscription-rows button { margin-left: auto; }
-.subscription-rows .unsubscribed > span { color: var(--muted); }
-.follows-you { background: var(--selected); color: var(--accent-dark); border-radius: 8px; padding: 4px 8px; }
 .user-event-editor { width: 720px; padding: 0; }
 .user-event-editor form { display: flex; flex-direction: column; max-height: min(calc(100dvh - 48px), calc(var(--viewport-height, 100dvh) - 48px)); }
 .user-event-editor h2 { padding: 24px 24px 16px; margin: 0; flex-shrink: 0; }
@@ -253,3 +245,23 @@ body:has(dialog:modal) { overflow: hidden; }
 .share-event svg { width: 24px; height: 24px; }
 .event-details #event-details-title:focus { outline: none; }
 .share-link { width: 100%; margin-bottom: 12px; }
+.event-point { color: var(--muted); margin-top: -10px; overflow-wrap: anywhere; }
+.event-extra summary { color: var(--accent); cursor: pointer; padding: 10px 0; font-weight: 600; }
+.event-extra > div { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; padding-top: 12px; }
+.user-event-fields:has(.event-extra) { align-content: start; }
+.user-event-fields:has(.event-extra) .event-audience { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.user-event-fields:has(.event-extra) .event-audience label { padding: 8px 4px; justify-content: center; font-size: 14px; }
+.user-event-fields:has(.event-extra) .event-audience input { position: absolute; opacity: 0; }
+.user-event-fields:has(.event-extra) .event-audience label:focus-within { outline: 2px solid var(--accent); }
+.event-audience small { grid-column: 1 / -1; }
+@media (max-width: 600px) {
+  .event-extra > div { grid-template-columns: minmax(0,1fr); }
+}
+.choosing-point .maplibregl-canvas { cursor: crosshair; }
+.maplibregl-ctrl-group.create-at-point { position: relative; overflow: visible; }
+.maplibregl-ctrl-group.create-at-point button { display: grid; place-items: center; font-size: 24px; color: var(--accent); }
+.create-at-point > span {
+  position: absolute; right: calc(100% + 10px); bottom: 0; width: min(230px, calc(100vw - 96px));
+  padding: 10px 14px; border-radius: 12px; background: white; box-shadow: var(--shadow);
+  font: 500 14px/1.4 'Golos Text', system-ui, sans-serif; pointer-events: none;
+}

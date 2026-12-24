@@ -2,6 +2,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseEvents, missingEventFields } from '../src/events-import.ts';
 const event = { title: 'Тест', start_date: '2026-12-10', end_date: '2026-12-10', location_name: 'Москва', latitude: 55, longitude: 37 };
+test('import accepts friends visibility and rejects unknown audience', () => {
+  const [value] = parseEvents(JSON.stringify([{ ...event, visibility:'friends' }]));
+  assert.equal(value.visibility,'friends');
+  assert.throws(() => parseEvents(JSON.stringify([{ ...event, visibility:'subscribers' }])), /visibility/);
+});
 test('import defaults and empty arrays', () => {
   const [value] = parseEvents(JSON.stringify([event]));
   assert.equal(value.timezone, 'Europe/Moscow');

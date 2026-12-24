@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 
 export interface Event {
-  visibility: 'public' | 'creator';
+  visibility: 'public' | 'creator' | 'friends';
   event_kind: 'general' | 'personal';
   id: string;
   image_path?: string | null;
@@ -33,17 +33,17 @@ export const client = url && key ? createClient(url, key, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
 }) : null;
 
-export async function loadEvents(from: string, until: string, signal: AbortSignal): Promise<Event[]> {
+export async function loadEvents(from: string, until: string, signal: AbortSignal, friendPlans = false): Promise<Event[]> {
   if (!client) throw new Error('Подключите Supabase: заполните .env.local по инструкции в README.');
-  const visibilityFilter = await audienceFilter(signal);
   // Return every overlapping event, including long-running ones. Page past the API row cap.
   const events: Event[] = [];
   const pageSize = 500;
   for (let offset = 0; ; offset += pageSize) {
-    const { data, error } = await client.from('events')
+    const query = client.from('events')
       .select('id,event_kind,visibility,title,description,start_date,end_date,starts_at,ends_at,timezone,location_name,address,category_id,website_url,registration_url,cost,creator_id,organizer_id,latitude,longitude,category:categories(name)')
-      .or(visibilityFilter).eq('is_draft', false).lte('start_date', until).gte('end_date', from)
-      .order('start_date').order('id').range(offset, offset + pageSize - 1).abortSignal(signal).returns<Event[]>();
+      .eq('in_event_audience', true).eq('is_draft', false).lte('start_date', until).gte('end_date', from);
+    if (friendPlans) query.eq('in_friend_plans',true);
+    const { data, error } = await query.order('start_date').order('id').range(offset, offset + pageSize - 1).abortSignal(signal).returns<Event[]>();
     if (error) throw new Error('Не удалось загрузить события. Проверьте подключение и SQL-миграции Supabase.');
     events.push(...data);
     if (data.length < pageSize) return events;
@@ -63,15 +63,4 @@ export async function loadCategories(): Promise<Category[]> {
     categories.push(...data);
     if (data.length < pageSize) return categories;
   }
-}
-
-export async function audienceFilter(signal?: AbortSignal): Promise<string> {
-  if (!client) throw new Error('Подключите Supabase.');
-  const { data: { session }, error } = await client.auth.getSession();
-  if (error) throw error;
-  if (!session) return 'visibility.eq.public';
-  const query = client.rpc('current_user_id');
-  const profile = await (signal ? query.abortSignal(signal) : query);
-  if (profile.error) throw profile.error;
-  return profile.data ? `visibility.eq.public,and(visibility.eq.creator,organizer_id.eq.${profile.data})` : 'visibility.eq.public';
 }

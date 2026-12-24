@@ -1,0 +1,89 @@
+dialog.people-dialog {
+  width: 480px; padding: 0; overflow: hidden;
+  --pad: 24px;
+}
+.people-dialog[open] { display: flex; flex-direction: column; }
+.people-dialog header { display: flex; align-items: center; gap: 8px; padding: var(--pad) var(--pad) 16px; }
+.people-dialog h2 { margin: 0; }
+.people-dialog h2:focus { outline: none; }
+.people-dialog .people-back { padding: 0; width: 44px; margin: -7px 0 -7px -10px; border: 0; display: grid; place-items: center; }
+@media (min-width: 601px) {
+  .people-dialog:is([data-view=people],[data-view=plans],[data-view=attendees]) .people-back { display: none; }
+}
+.people-controls { padding: 0 var(--pad); }
+.people-search { display: block; position: relative; }
+.people-search .ui-icon { position: absolute; top: 50%; left: 12px; transform: translateY(-50%); }
+.people-search input { padding-left: 46px; }
+.people-tabs { display: flex; margin-top: 16px; gap: 4px; }
+.people-tabs button { flex: 1 1 auto; padding: 0 6px; border: 0; font-weight: 600; color: var(--muted); display: flex; justify-content: center; align-items: center; gap: 6px; }
+.people-tabs [aria-selected=true], .people-dialog .people-soft { color: var(--accent); background: var(--selected); border-color: transparent; }
+.social-count { display: inline-grid; place-items: center; background: var(--accent); border-radius: 20px; color: white; font-size: 14px; min-width: 24px; height: 24px; padding: 0 5px; font-weight: 600; }
+#inbox-toggle .social-count { margin-left: auto; }
+#profile-toggle.has-unread::after { content: ''; position: absolute; top: 3px; right: 3px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); border: 2px solid white; }
+.people-scroll { padding: 0 var(--pad) 12px; margin-top: 12px; overflow-y: auto; overscroll-behavior: contain; min-height: 100px; }
+.people-dialog footer { padding: 8px var(--pad) var(--pad); }
+.people-dialog footer button, .people-load { width: 100%; }
+.people-dialog button { color: var(--accent); font-weight: 600; }
+.people-dialog .people-danger { color: #b73942; }
+.people-dialog .people-primary { background: var(--accent); color: white; border-color: var(--accent); }
+.people-dialog .people-primary:hover { background: var(--accent-dark); }
+.people-row, .people-name { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.people-dialog .people-name { flex: 1; background: transparent; border: 0; color: var(--text); text-align: left; padding: 0; font-weight: 400; }
+.people-name > span:not(.people-avatar,.ui-icon,.people-dot) { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.people-dialog .people-row { position: relative; padding: 12px 0; width: 100%; }
+.people-row + .people-row { border-top: 1px solid var(--border); border-radius: 0; }
+.people-name:hover strong { text-decoration: underline; }
+.people-dialog small, .people-status { font-size: 14px; line-height: 20px; color: var(--muted); }
+.people-dialog .people-activity { color: var(--accent); }
+.people-avatar { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; color: var(--accent); background: var(--selected); font-weight: 600; font-size: 18px; }
+.people-actions { display: flex; gap: 10px; }
+.people-actions button { flex: 1; }
+.people-row.incoming { display: block; }
+.incoming .people-name { width: 100%; margin-bottom: 8px; }
+.people-status { margin: 12px 0; }
+.people-status button { display: block; margin-top: 12px; }
+.people-scroll h3 { margin: 12px 0 4px; font-size: 16px; }
+.people-dialog .people-more { width: 44px; padding: 0; letter-spacing: 2px; border: 0; }
+.people-menu { position: absolute; z-index: 1; right: 0; top: calc(50% + 24px); width: min(250px,100%); background: white; border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); padding: 6px; }
+.people-menu.above { top: auto; bottom: calc(50% + 24px); }
+.people-menu button { display: block; width: 100%; text-align: left; border: 0; font-weight: 400; }
+.people-dot { flex: none; background: var(--accent); width: 8px; height: 8px; border-radius: 50%; margin-left: auto; }
+.person-profile { text-align: center; }
+.person-profile .people-avatar { margin: auto; width: 68px; height: 68px; font-size: 30px; }
+.person-profile h3 { font-size: 22px; margin-bottom: 14px; }
+.person-profile .person-events { margin-top: 24px; font-size: 20px; text-align: left; }
+.person-profile > .subscribe-button { margin-top: 10px; width: 100%; font-size: 16px; min-height: 44px; }
+.event-organizer button.organizer-name { background: none; border: none; text-align: left; padding: 0; text-decoration: underline; }
+@media (max-width: 600px) {
+  dialog.people-dialog { --pad: 20px; width: 100%; max-width: 100%; max-height: min(90dvh, var(--viewport-height,100dvh)); margin: auto 0 0; border-radius: 20px 20px 0 0; border: none; padding-bottom: env(safe-area-inset-bottom); }
+  dialog.people-dialog:is([data-view=people],[data-view=plans],[data-view=attendees]) { inset: var(--viewport-top, 0px) 0 auto; margin: 0; height: min(100dvh, var(--viewport-height,100dvh)); max-height: 100dvh; border-radius: 0; padding-top: env(safe-area-inset-top); }
+  .people-dialog:is([data-view=people],[data-view=plans],[data-view=attendees]) footer { display: none; }
+  .people-dialog:is([data-view=people],[data-view=plans],[data-view=attendees]) .people-scroll { flex: 1; }
+  .people-dialog button, .people-dialog input, .person-profile > .subscribe-button { min-height: 48px; }
+  .people-dialog .people-back, .people-dialog .people-more { width: 48px; }
+  .people-dialog header { padding-top: 24px; }
+}
+@media (max-width: 400px) {
+  dialog.people-dialog { --pad: 16px; }
+  .people-tabs button { padding: 0 3px; }
+  .people-row { gap: 8px; }
+  .people-row > button:not(.people-name,.people-more) { padding-inline: 9px; }
+}
+@media (max-width: 360px) {
+  .people-tabs { gap: 0; }
+  .people-tabs button { font-size: 14px; gap: 2px; padding: 0 1px; }
+  .people-row:has(> button:not(.people-name,.people-more)), .people-row:has(.people-actions) { flex-direction: column; align-items: stretch; }
+}
+@media (max-height: 520px) {
+  .people-dialog header { padding-block: 12px; }
+  .people-tabs { margin-top: 4px; }
+  .people-dialog { --pad: 12px; }
+  .people-scroll { min-height: 0; }
+}
+.event-audience { display: grid; gap: 6px; min-width: 0; padding: 0; margin: 0; border: 0; }
+.event-audience legend { padding: 0; margin-bottom: 8px; font-size: 14px; }
+.user-event-fields .event-audience label { display: flex; align-items: center; border: 1px solid var(--border); border-radius: 12px; min-height: 48px; padding: 8px 14px; font-size: 16px; cursor: pointer; }
+.event-audience label:has(:checked) { background: var(--selected); color: var(--accent); border-color: var(--accent); font-weight: 600; }
+.event-audience input[type=radio] { width: 18px; height: 18px; margin: 0; min-height: 0; accent-color: var(--accent); }
+.event-audience small { display: none; font-size: 14px; color: var(--muted); }
+.event-audience:has([value=friends]:checked) small { display: block; }

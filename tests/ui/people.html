@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Eventr · Проверка дружбы</title></head>
+<body>
+<button id="profile-toggle">Профиль</button>
+<dialog id="profile-panel" class="filter-panel">
+<h2 id="profile-heading">Профиль</h2>
+<button id="my-plans">Мои планы</button>
+<button id="my-events">Мои события</button>
+<button id="favorite-events">Избранные события</button>
+<button id="people-toggle">Люди</button>
+<button id="inbox-toggle">Уведомления <span class="social-count" hidden></span></button>
+<button id="share-profile">Поделиться профилем</button>
+<button id="logout">Выход</button><p id="profile-status"></p></dialog>
+<input id="subscriptions-only" type="checkbox" hidden>
+<output id="result">Тестовый профиль</output>
+<script type="module">
+import '/src/style.css';
+import { setupGoing, showGoingPreview } from '/src/going.ts';
+import { setupOwnEvents } from '/src/own-events.ts';
+import { setupPeople } from '/src/people.ts';
+import { setupProfile } from '/src/profile.ts';
+import { setupSubscriptions } from '/src/subscriptions.ts';
+import { client, setFixtureSession } from './backend.ts';
+
+const users = ['artem','lena','nikita','sofia','vera','yana','zoya','anna','misha','alisa','anna_k'].map((name,i)=>({
+  name,id:name,organized:[2,1,0,0,4,0,7,0,1,2,3][i],relation:i<7?'friend':i===9?'incoming':i===8?'outgoing':'none',
+  follows_you:i===0
+}));
+const follows = new Set(['artem','vera','anna_k']);
+const event = {id:'sample',title:'Новая оптика',start_date:'2027-01-02',end_date:'2027-01-02',timezone:'Europe/Moscow',starts_at:null,ends_at:null};
+let mine = null;
+const uploads = new Map();
+let rejectUpload = false;
+client.storage = {from(bucket) {
+  if(bucket!=='avatars') throw new Error('unexpected bucket');
+  return {
+    async upload(path,blob,options) {
+      if(rejectUpload || !options.upsert) return {error:new Error('upload')};
+      uploads.set(path,blob);
+      return {error:null};
+    },
+    async createSignedUrls(paths) {
+      return {data:paths.map(path=>({path,signedUrl:URL.createObjectURL(uploads.get(path))})),error:null};
+    }
+  };
+}};
+const attendees = users.slice(0,7).map((u,i)=>({name:u.name,friend:i<2,comment:i===0?'У входа в 18:00':''}));
+users[0].going=2;
+let read = false, role = 'user', saved;
+const createAt = setupOwnEvents(()=>{});
+client.rpc = (action, args={}) => {
+  if(action==='save_local_events') saved=args.items[0];
+  const section = args.section;
+  const person = users.find(p=>p.id===args.other_id);
+  if (action==='change_friendship') person.relation = ({send:'outgoing',accept:'friend'})[args.operation]||'none';
+  if (action==='read_social_notice') read=true;
+  const incoming = users.filter(p=>p.relation==='incoming');
+  if (action==='set_going') mine=args.audience_value ? {audience:args.audience_value,comment:args.comment_text} : null;
+  const data = {
+    profile_avatars:uploads.size && args.profile_names?.includes('kostya') ? [{profile_name:'kostya',object_path:'fixture-user.jpg'}] : [],
+    shared_event:{status:'available',event},
+    going_summary:args.target_event==='empty'?{mine,total:0,names:[]}:{mine,total:7,names:attendees.slice(0,4).map(u=>u.name)},
+    going_people:attendees,
+    current_user_id:'fixture-user',current_user_role:role,
+    social_inbox:{incoming:incoming.length,unread:read?0:incoming.length},
+    social_notices:incoming.map(p=>({id:p.id,name:p.name,kind:'request',read_at:read?'now':null,created_at:new Date().toISOString()})),
+    plan_page:[],
+    my_plan_page:[
+      {item:event,organizing:true,day_key:'today',...mine,crowd:{total:7,names:attendees.slice(0,4).map(u=>u.name)}},
+      {item:{...event,id:'empty'},organizing:true,day_key:'today',crowd:{total:0,names:[]}}
+    ],
+    organized_events:[{title:'Прогулка',start_date:'2027-05-01',end_date:'2027-05-01'}],
+    people_with_plans:users.filter(p=>section==='profile'?p.name===args.term:
+      section==='search'?p.name.startsWith(args.term):section==='subscriptions'?follows.has(p.id):
+      p.relation===(section==='friends'?'friend':section))
+  }[action];
+  const result = Promise.resolve({data,error:null});
+  result.abortSignal = () => result;
+  return result;
+};
+client.from = table => {
+  let deleting = false;
+  const query = {
+    select:()=>query, order:()=>query, range:()=>query,
+    returns:()=>({data:table==='events'?[{...event,visibility:'public',latitude:55.75,longitude:37.61}]:[]}),
+    eq:(_,id)=>{ if(deleting) follows.delete(id); return query; },
+    maybeSingle:()=>({data:{id:'fixture-user',name:'kostya'}}),
+    upsert:row=>{ follows.add(row.publisher_id); return query; },
+    delete:()=>{ deleting=true;return query; },
+    then:resolve=>resolve({data:[...follows].map(publisher_id=>({publisher_id}))})
+  };
+  return query;
+};
+const panel = document.querySelector('#profile-panel');
+const menu = ()=>panel.showModal();
+const closeMenu = ()=>panel.close();
+setupProfile(closeMenu);
+document.querySelector('#profile-toggle').onclick=menu;
+const people = setupPeople(setupSubscriptions(()=>{}),{menu,closeMenu,changed(){},event(e){document.querySelector('output').textContent=e.title;}});
+const details=document.createElement('dialog');
+details.className='event-details';
+details.innerHTML='<div class="dialog-body"><h2>Новая оптика</h2><p>Севкабель Порт</p><div id="mark"></div><h3>О событии</h3><p>Выставка фотографии.</p><div id="chain"></div></div>';
+document.body.append(details);
+const going=setupGoing(details,{summary(){},attendees:people.attendees,changed:people.refresh,resume(e){going.mount(e,details.querySelector('#mark'),details.querySelector('#chain'))}});
+setFixtureSession(true);
+if(location.search.includes('check')) {
+  const wait = ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  const select = q=>document.querySelector(q);
+  const check = (v,msg)=>{if(!v) throw Error(msg)};
+  const click = async q=>{select(q).click();await wait(30)};
+  try {
+    await wait(100);
+    async function until(fn,label) {
+      for(let i=0;i<60;i++) { if(fn()) return; await wait(15); }
+      throw Error(label);
+    }
+    const tokyo={lat:35.68,lng:139.76};
+    await createAt(tokyo);
+    const form=select('.user-event-editor[open] form');
+    const field=name=>form.elements.namedItem(name);
+    const set=(target,name,value)=>{
+      const input=target.elements.namedItem(name);
+      input.value=value;
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+    };
+    const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date());
+    check(field('timezone').value==='Asia/Tokyo' && field('start_date').value===day && field('end_date').value===day,'local day');
+    set(form,'title','Прогулка');
+    const fitsForm=()=>form.querySelector('.user-event-fields').scrollWidth<=form.clientWidth;
+    check(fitsForm() && !form.querySelector('details').open,'compact editor');
+    form.requestSubmit();await wait(40);
+    check(saved?.title==='Прогулка' && saved.visibility==='creator' && saved.latitude===tokyo.lat &&
+      saved.longitude===tokyo.lng && saved.category_id.endsWith('0100') && saved.start_time===null &&
+      saved.event_kind==='personal' && saved.end_date===day && saved.organizer_id==='fixture-user','minimal event');
+    await createAt(tokyo);
+    const second=select('.user-event-editor[open] form');
+    second.querySelector('details').open=true;
+
+    set(second,'start_date','2030-07-14');
+    check(second.elements.end_date.value==='2030-07-14','sync end');
+    set(second,'end_date','2030-07-16');
+    set(second,'start_date','2030-07-15');
+    set(second,'latitude','55.75');set(second,'longitude','37.61');
+    check(second.elements.timezone.value==='Europe/Moscow' && second.elements.start_date.value==='2030-07-15' &&
+      second.elements.end_date.value==='2030-07-16','keep dates');
+    check(second.querySelector('.user-event-fields').scrollWidth<=second.clientWidth,'expanded editor');
+    second.requestSubmit();await wait(40);
+    check(saved.title===null,'draft');
+    await click('#my-events');
+    await click('.favorites-list .favorite-event-title');
+    const existing=select('.user-event-editor[open] form');
+    check(existing.elements.visibility.value==='public' && existing.elements.start_date.value===event.start_date,'edit saved event');
+    existing.closest('dialog').close();await wait(30);
+    await click('.favorites-list > button');
+    await until(()=>select('.user-event-editor[open]'),'menu editor');
+    check(select('.user-event-editor[open] form').elements.visibility.value==='creator','private from menu');
+    select('.user-event-editor').close();select('.favorites-list').close();await wait(30);
+    role='read-only';await createAt(tokyo);role='user';
+    check(!select('.user-event-editor[open]'),'read only');
+    const source=document.createElement('canvas');
+    source.width=600; source.height=300;
+    const context=source.getContext('2d');
+    context.fillStyle='#ff0000';context.fillRect(0,0,300,300);
+    context.fillStyle='#0000ff';context.fillRect(300,0,300,300);
+    const photo=await new Promise(resolve=>source.toBlob(resolve));
+    const pick=async file=>{
+      const transfer=new DataTransfer();
+      transfer.items.add(file);
+      const picker=select('.avatar-editor [type=file]');
+      picker.files=transfer.files;
+      picker.dispatchEvent(new Event('change'));
+      await wait(30);
+    };
+    const openEditor=async ()=>{
+      await click('#profile-toggle');
+      await click('.profile-edit');
+      check(select('.avatar-editor').open && !panel.open,'avatar editor');
+    };
+    await openEditor();
+    await pick(new File(['broken'],'bad.png',{type:'image/png'}));
+    check(select('.avatar-error').textContent && select('.avatar-editor .primary-button').disabled,'bad image');
+    const picture=new File([photo],'test.png',{type:'image/png'});
+    await pick(picture);
+    await until(()=>!select('.avatar-stage').hidden,'loaded');
+    const zoom=select('#avatar-zoom');
+    zoom.value='2';zoom.dispatchEvent(new Event('input'));
+    const stage=select('.avatar-stage canvas');
+    for(let i=0;i<7;i++) stage.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',shiftKey:true}));
+    check(stage.getBoundingClientRect().width>0 && select('.avatar-body').scrollWidth<=select('.avatar-body').clientWidth,'avatar overflow');
+    await click('.avatar-editor .primary-button');
+    await until(()=>!!select('.profile-edit img'),'avatar displayed');
+    const first=uploads.get('fixture-user.jpg');
+    check(first?.type==='image/jpeg','file type');
+    const decoded=await createImageBitmap(first);
+    check(decoded.width===512 && decoded.height===512,'avatar size');
+    context.drawImage(decoded,0,0,256,256);
+    decoded.close();
+    const pixel=(x,y)=>context.getImageData(x,y,1,1).data;
+    check(pixel(128,128)[0]>240 && pixel(128,128)[2]<15 && pixel(0,0)[2]>240,'crop and mask');
+    await openEditor();
+    await until(()=>!!select('.avatar-current img'),'stored image');
+    await pick(picture);
+    rejectUpload=true;
+    await click('.avatar-editor .primary-button');
+    await until(()=>!!select('.avatar-error').textContent,'upload error');
+    check(uploads.get('fixture-user.jpg')===first,'preserve old file');
+    rejectUpload=false;
+    await click('.avatar-editor .primary-button');
+    await until(()=>!select('.avatar-editor').open,'retry');
+    check(uploads.size===1 && uploads.get('fixture-user.jpg')!==first,'replace file');
+    const preview=document.createElement('article');
+    preview.className='event-preview';
+    preview.style.maxWidth='260px';
+    preview.innerHTML='<button class="favorite-button">☆</button><button class="popup-title">Новая оптика с длинным названием</button><div class="event-info">26 декабря</div>';
+    document.body.append(preview);
+    const title=preview.querySelector('.popup-title');
+    const controller=new AbortController();
+    await showGoingPreview(title,'empty',controller.signal,()=>{});
+    check(!select('.going-crowd') && !select('.preview-mine'),'empty preview');
+    mine={audience:'self',comment:''};
+    await showGoingPreview(title,'empty',controller.signal,()=>{});
+    const mark=select('.preview-mine');
+    check(mark?.title==='Я иду' && !select('.going-crowd'),'personal mark only');
+    const bounds=node=>node.getBoundingClientRect();
+    check(bounds(title).right<=bounds(mark).left && bounds(mark).right<=bounds(select('.favorite-button')).left,'preview overlap');
+    await showGoingPreview(title,'sample',controller.signal,()=>{});
+    check(select('.preview-mine') && select('.going-crowd b').textContent==='7','mine plus others');
+    mine=null;
+    await showGoingPreview(title,'sample',controller.signal,()=>{});
+    check(!select('.preview-mine'),'personal mark removed');
+    const crowd=title.nextElementSibling;
+    check(crowd.firstElementChild.matches('.ui-icon') && crowd.children[1].matches('.going-avatars'),'preview people icon');
+    check(crowd.classList.contains('going-crowd') && crowd.querySelectorAll('.people-avatar').length===4 &&
+      crowd.querySelector('b').textContent==='7' && crowd.scrollWidth<=crowd.clientWidth,'preview count');
+    preview.remove();
+    const dialog = select('.people-dialog');
+    const card = ()=>{
+      details.showModal();
+      going.mount(event, select('#mark'), select('#chain'));
+    };
+    setFixtureSession(false);
+    card();
+    await click('.going-action');
+    check(select('.account-dialog')?.open,'guest login');
+    setFixtureSession(true);
+    await wait(80);
+    check(select('.going-editor').open && mine===null,'resume without publishing');
+    await click('.going-editor footer button');
+    await wait(60);
+    check(select('.going-chain .going-crowd').textContent===crowd.textContent,'same preview and card');
+    check(select('.going-chain b').textContent==='7','count visible');
+    check(select('.going-chain').scrollWidth<=select('.going-chain').clientWidth+1,'chain overflow');
+    await click('.going-action');
+    check(select('.going-editor input:checked').value==='friends','default');
+    const editor=select('.going-editor');
+    check(editor.scrollWidth<=editor.clientWidth+1,'editor overflow');
+    const inputComment=select('.going-editor textarea');
+    const setComment=text=>{ inputComment.value=text;inputComment.dispatchEvent(new Event('input')); };
+    setComment('я'.repeat(501));
+    check(select('.going-editor [type=submit]').disabled,'comment limit');
+    setComment('🌳'.repeat(500));
+    check(!select('.going-editor [type=submit]').disabled,'unicode');
+    setComment('Буду к шести');
+    await click('.going-editor [type=submit]');
+    check(mine?.comment==='Буду к шести' && select('.marked').innerText.includes('Друзья'),'save');
+    await click('.going-chain');
+    check(dialog.open && dialog.querySelectorAll('.plan-row').length===7 && dialog.innerText.includes('У входа'),'list');
+    await click('.plan-row');
+    check(dialog.innerText.includes('@artem'),'profile');
+    await click('.people-back');
+    check(dialog.querySelectorAll('.plan-row').length===7,'attendees back');
+    dialog.close();await wait(30);
+    await click('.going-action');
+    await click('.going-editor [value=self]');
+    await click('.going-editor footer button');
+    async function confirmChoice(selector) {
+      const current=select('.confirm-dialog[open]');
+      const settled=new Promise(resolve=>current.addEventListener('close', resolve,{once:true}));
+      current.querySelector(selector).click();
+      await settled;
+      await wait(30);
+    }
+    await confirmChoice('button');
+    check(editor.open && mine.audience==='friends','keep editing');
+    await click('.going-editor [type=submit]');
+    check(select('.marked').innerText.includes('Только я'),'edit');
+    details.close();await wait(30);
+    await click('#my-plans');
+    check(dialog.innerText.includes('Организую') && dialog.innerText.includes('Иду · Только я') && dialog.querySelectorAll('.plan-row').length===2,'plans');
+    const [firstPlan,emptyPlan]=dialog.querySelectorAll('.plan-row');
+    const planCrowd=firstPlan.querySelector('.going-crowd');
+    check(planCrowd.firstElementChild.matches('.ui-icon') && planCrowd.textContent===crowd.textContent &&
+      firstPlan.scrollWidth<=firstPlan.clientWidth,'same crowd in plans');
+    check(!emptyPlan.querySelector('.going-crowd'),'empty plan crowd');
+    dialog.close();await wait(30);
+    card();await wait(30);
+    await click('.going-action');
+    await click('.going-remove');
+    await confirmChoice('.danger-button');
+    check(mine===null && !select('.marked'),'remove mark');
+    details.close();await wait(30);
+    await click('#inbox-toggle');
+    await click('.people-row');
+    check(read && select('[data-tab=requests]').getAttribute('aria-selected')==='true','notification');
+    await click('[data-tab=friends]');
+    const fits = ()=>check([...dialog.querySelectorAll('.people-scroll,.people-row,.people-tabs')].every(e=>e.scrollWidth<=e.clientWidth+1),'overflow');
+    fits();
+    check(dialog.offsetWidth===(innerWidth<=600?innerWidth:480),'dialog width');
+    check(dialog.innerText.includes('Организует 2 события') && dialog.innerText.includes('Идёт на 2 события'),'count');
+    await click('.people-more');
+    check(!select('.people-menu').hidden,'actions');
+    await click('.people-menu .people-danger');
+    check(!dialog.innerText.includes('@artem'),'remove');
+    await click('[data-tab=requests]');
+    fits();
+    await click('.incoming .people-primary');
+    await click('[data-tab=friends]');
+    check(dialog.innerText.includes('@alisa'),'accept');
+    await click('[data-tab=subscriptions]');
+    await click('.people-row > button:last-child');
+    check(dialog.innerText.includes('Отменить отписку'),'unsubscribe');
+    fits();
+    await click('.people-row > button:last-child');
+    const input=select('.people-search input');
+    input.value='anna';input.dispatchEvent(new Event('input'));
+    await wait(280);
+    await click('.people-name');
+    await click('.person-profile .people-primary');
+    check(dialog.innerText.includes('Заявка отправлена'),'send');
+    await click('.person-profile .people-actions button');
+    await click('.people-back');
+    check(input.value==='anna','restore');
+    input.value='';input.dispatchEvent(new Event('input'));await wait(280);
+    await click('[data-tab=friends]');
+    setFixtureSession(false);
+    check(!dialog.open && !dialog.textContent.includes('@alisa'),'session reset');
+    setFixtureSession(true);await wait(60);await click('#people-toggle');
+    document.body.dataset.check='passed-'+innerWidth;
+  } catch(e) { document.body.dataset.check='failed-'+e.message; }
+}
+</script>
+</body></html>

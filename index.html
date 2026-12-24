@@ -34,14 +34,19 @@
       </dialog>
       <dialog id="categories-panel" class="filter-panel" aria-labelledby="categories-heading" tabindex="-1" hidden>
         <h2 id="categories-heading">Категории</h2><label class="subscription-switch"><input id="subscriptions-only" type="checkbox" role="switch" disabled><span class="switch-track" aria-hidden="true"></span><span>Только подписки</span></label>
+        <label class="subscription-switch"><input id="friend-plans" type="checkbox" role="switch" disabled><span class="switch-track" aria-hidden="true"></span><span>Планы друзей</span></label>
         <p id="categories-status" role="status"></p>
         <label id="all-categories-row" class="category-option category-all" hidden><input id="all-categories" type="checkbox" checked /> Все категории</label>
         <div id="categories-list" class="categories-list"></div>
       </dialog>
       <dialog id="profile-panel" class="filter-panel" aria-labelledby="profile-heading" tabindex="-1" hidden>
         <h2 id="profile-heading">Профиль</h2>
+        <button id="my-plans" type="button" hidden>Мои планы</button>
         <button id="my-events" type="button" hidden>Мои события</button>
-        <button id="my-subscriptions" type="button" hidden>Мои подписки</button><button id="favorite-events" type="button" hidden>Избранные события</button>
+        <button id="favorite-events" type="button" hidden>Избранные события</button>
+        <button id="people-toggle" type="button" hidden>Люди</button>
+        <button id="inbox-toggle" type="button" hidden>Уведомления <span class="social-count" hidden></span></button>
+        <button id="share-profile" type="button" hidden>Поделиться профилем</button>
         <button id="logout" type="button" hidden>Выход</button>
         <p id="profile-status" role="status">Проверяем вход…</p>
       </dialog>
