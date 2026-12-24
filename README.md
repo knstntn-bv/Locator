@@ -9,7 +9,7 @@ Auth, Storage и Edge Functions. Геокодирование — Geoapify.
 1. Создать проект Supabase. Для новой БД выполнить `supabase/schema.sql`
    в SQL Editor. Для существующей БД применять только ещё не применённые
    миграции по порядку. Не запускать schema.sql поверх существующей структуры
-   и не смешивать его с историей миграций. Текущая схема — по миграцию **035**.
+   и не смешивать его с историей миграций. Текущая схема — по миграцию **041**.
    Предпосылки, заполнение данных и учёт истории: [База данных](docs/database.md).
 2. В Supabase Auth включить Email/Password и регистрацию, настроить Site URL
    и Redirect URLs для локального и опубликованного приложения. Создать аккаунт
@@ -101,3 +101,15 @@ Workflow проверяет тесты, собирает и публикует �
 Для [редактора аватара](docs/auth-profiles.md#аватар) применить [034_profile_avatars.sql](supabase/migrations/034_profile_avatars.sql) после 033. Требуется Supabase Storage.
 
 Для цепочки аватаров в «Моих планах» после 034 применить [035_my_plan_crowds.sql](supabase/migrations/035_my_plan_crowds.sql).
+
+Для [событий по приглашению](docs/map.md#события-по-приглашению) перед обновлением клиента применить [036_event_invitations.sql](supabase/migrations/036_event_invitations.sql) после 035.
+
+Перед обновлением клиента применить [037_import_visibility.sql](supabase/migrations/037_import_visibility.sql) после 036. Импорт создаёт публичные события и сохраняет видимость при обновлении.
+
+После 037 применить [038_organizer_transfer.sql](supabase/migrations/038_organizer_transfer.sql) для аннулирования ожидающих приглашений при смене организатора.
+
+После 038 применить [039_invitation_notice_access.sql](supabase/migrations/039_invitation_notice_access.sql) для сохранения уведомлений при сохранении доступа к событию.
+
+После 039 применить [040_invite_no_matches.sql](supabase/migrations/040_invite_no_matches.sql) для отключения уведомлений о совпадениях на событиях по приглашению.
+
+После 040 применить [041_going_people_exclude_self.sql](supabase/migrations/041_going_people_exclude_self.sql), чтобы исключить собственную отметку из списка «Кто идёт» для всех событий.

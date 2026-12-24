@@ -4,6 +4,8 @@ import { socialFixture } from './social-fixture.ts';
 
 for (const mode of ['schema','migrations']) test('Going, map, privacy and notices via '+mode, async t => {
   const { db,ids,a,b,c,login,act,rows } = await socialFixture(t,mode);
+  // CURRENT_DATE must follow the same calendar as the fixtures' default event zone.
+  await db.exec("set time zone 'Europe/Moscow'");
   const event = crypto.randomUUID();
   await db.query("update users set role='read-only' where id=$1",[a]);
   await db.query(`insert into events(id,title,start_date,end_date,latitude,longitude,creator_id,organizer_id)

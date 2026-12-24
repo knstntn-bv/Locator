@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 
 export interface Event {
-  visibility: 'public' | 'creator' | 'friends';
+  visibility: 'public' | 'creator' | 'friends' | 'invite';
   event_kind: 'general' | 'personal';
   id: string;
   image_path?: string | null;

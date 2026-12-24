@@ -126,7 +126,7 @@ function openEditor(event?: Event) {
     if (input instanceof HTMLSelectElement) {
       if (key === 'organizer_id') { const option = document.createElement('option'); option.value = ''; option.textContent = 'Не указан'; input.append(option); }
       const zones = key === 'timezone' ? [...new Set([...Intl.supportedValuesOf('timeZone'), 'UTC', 'Europe/Moscow', event?.timezone ?? 'Europe/Moscow'])].sort().map(zone => ({ id: zone, name: zone })) : [];
-      for (const category of key === 'timezone' ? zones : key === 'visibility' ? [{ id: 'public', name: 'Всем' }, { id: 'friends', name: 'Друзьям' }, { id: 'creator', name: 'Организатору' }] : key === 'category_id' ? categories : profiles.map(profile => ({ id: profile.id, name: formatUserName(profile.name) }))) { const option = document.createElement('option'); option.value = category.id; option.textContent = category.name; input.append(option); }
+      for (const category of key === 'timezone' ? zones : key === 'visibility' ? [{ id: 'public', name: 'Всем' }, { id: 'friends', name: 'Друзьям' }, { id: 'creator', name: 'Организатору' }, { id: 'invite', name: 'По приглашению' }] : key === 'category_id' ? categories : profiles.map(profile => ({ id: profile.id, name: formatUserName(profile.name) }))) { const option = document.createElement('option'); option.value = category.id; option.textContent = category.name; input.append(option); }
     }
     input.name = key; input.value = String(event?.[key as keyof Event] ?? (key === 'visibility' ? 'public' : key === 'timezone' ? 'Europe/Moscow' : key === 'category_id' ? DEFAULT_CATEGORY_ID : key === 'creator_id' ? currentProfileId ?? '' : ''));
     if (event && key === 'start_time') input.value = event.starts_at && event.timezone ? localClockTime(event.starts_at, event.timezone) : event.pending_times?.start_time ?? '';
@@ -176,10 +176,15 @@ editForm.addEventListener('submit', async event => {
   // PostgreSQL returns seconds even for minute-precision times. Preserve existing seconds.
   const timeFields = ['start_time', 'end_time'];
   const validationValues = { ...values };
+  // Visibility belongs to the manual editor, outside the JSON import contract.
+  delete validationValues.visibility;
   for (const key of timeFields) {
     if (typeof values[key] === 'string' && /^([01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,6})?$/.test(values[key] as string)) validationValues[key] = (values[key] as string).slice(0, 5);
   }
   try {
+    if (values.visibility === 'invite' && !values.organizer_id) {
+      throw new Error('Для события по приглашению укажите организатора.');
+    }
     // Validate dates/types with the import validator, then compare full time precision.
     const check = { ...validationValues, end_time: null };
     parseEvents(JSON.stringify([check]), true);

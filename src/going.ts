@@ -1,3 +1,4 @@
+import { invitationActions, type InvitationInfo } from './invitations';
 import { client, type Event } from './events';
 import { openAuth, setupAuth } from './auth';
 import { icon, confirmAction } from './ui';
@@ -8,7 +9,7 @@ import './going.css';
 
 interface Mark { audience: Audience; comment: string }
 export interface Crowd { total: number; names: string[] }
-interface Summary extends Crowd { mine: Mark | null }
+interface Summary extends Crowd, InvitationInfo { mine: Mark | null }
 
 function goingSummary(id: string) {
   return client!.rpc('going_summary', { target_event: id });
@@ -101,7 +102,8 @@ export function setupGoing(details: HTMLDialogElement, hooks: {
   function edit(event: Event, summary: Summary) {
     const {mine} = summary;
     const owner = account;
-    const title = el('h2','',mine ? 'Изменить отметку' : 'Иду');
+    const fixed = !!summary.invite;
+    const title = el('h2','',fixed && mine ? 'Комментарий' : mine ? 'Изменить отметку' : 'Иду');
     title.id = 'going-title';
     title.tabIndex = -1;
     const form = el('form');
@@ -109,9 +111,9 @@ export function setupGoing(details: HTMLDialogElement, hooks: {
     const group = el('fieldset');
     group.append(el('legend','','Кто увидит отметку'));
     const hints = {self:'Отметку видите только вы',friends:'Вы и ваши друзья',all:'Все, кто вошёл в Eventr'};
-    const initial = mine?.audience ?? 'friends';
+    const initial = fixed ? 'participants' : mine?.audience ?? 'friends';
     let selected = initial;
-    for (const value of Object.keys(audienceLabels) as Audience[]) {
+    if (!fixed) for (const value of ['self','friends','all'] as const) {
       const label = el('label');
       const radio = el('input');
       radio.type = 'radio'; radio.name = 'audience'; radio.value = value;
@@ -133,7 +135,7 @@ export function setupGoing(details: HTMLDialogElement, hooks: {
     const error = el('p','going-error');
     error.setAttribute('role','alert');
     body.append(el('strong','',event.title),el('small','',formatEventDates(event,event.timezone)),
-      group,el('small','','Отметку и комментарий увидят только те, кому доступно событие.'),label,counter,error);
+      ...(fixed ? [] : [group]),el('small','',fixed ? 'Отметку и комментарий видят организатор и участники события.' : 'Отметку и комментарий увидят только те, кому доступно событие.'),label,counter,error);
     const footer = el('footer');
     const save = el('button','primary-button','Сохранить');
     save.type = 'submit';
@@ -187,7 +189,7 @@ export function setupGoing(details: HTMLDialogElement, hooks: {
       }
       hooks.changed();
     }
-    if (mine) body.append(button('Снять отметку',()=>void submit(true),'going-remove'));
+    if (mine && (!fixed || summary.host)) body.append(button('Снять отметку',()=>void submit(true),'going-remove'));
     footer.append(button('Отмена',cancel),save);
     form.append(title,body,footer);
     form.onsubmit = e => { e.preventDefault(); void submit(false); };
@@ -240,10 +242,19 @@ export function setupGoing(details: HTMLDialogElement, hooks: {
           summary.append(el('strong','','Иду · '+audienceLabels[mine.audience]));
           if (mine.comment) summary.append(el('small','',mine.comment));
           action.append(icon('check'),summary,icon('edit'));
-          action.title = 'Изменить отметку';
+          action.title = data.invite && !data.host ? 'Изменить комментарий' : 'Изменить отметку';
         } else action.textContent = 'Иду';
         slot.replaceChildren(action);
-        if (restore) action.focus({preventScroll:true});
+        if (data.pending) slot.replaceChildren();
+        invitationActions(event.id,event.title,data,slot,lost=>{
+          if (current!==version || !details.open) return;
+          if(lost) {
+            hooks.summary(event.id,null);
+            details.close();
+          } else load();
+          hooks.changed();
+        });
+        if (restore && action.isConnected) action.focus({preventScroll:true});
         if (total) {
           const list = button('',()=>hooks.attendees(event),'going-chain');
           const form = new Intl.PluralRules('ru').select(total);
@@ -253,7 +264,7 @@ export function setupGoing(details: HTMLDialogElement, hooks: {
         }
         if (event.id === resumeId) {
           resumeId = undefined;
-          edit(event,data);
+          if (!data.pending) edit(event,data);
         }
       });
     }

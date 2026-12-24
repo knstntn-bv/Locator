@@ -1,3 +1,4 @@
+import { manageInvitations } from './invitations';
 import type { EventPoint } from './new-event';
 import { confirmAction, icon, labelTable, listHeader } from './ui';
 import { client, loadCategories, type AdminEvent } from './events';
@@ -11,7 +12,7 @@ const labels: Record<string, string> = {
   start_date: 'Дата начала', end_date: 'Дата окончания',
   start_time: 'Время начала', end_time: 'Время окончания', timezone: 'Часовой пояс события',
   location_name: 'Название локации', address: 'Адрес', latitude: 'Широта', longitude: 'Долгота',
-  cost: 'Стоимость', website_url: 'Сайт', registration_url: 'Регистрация',
+  chat_url:'Ссылка на чат', cost: 'Стоимость', website_url: 'Сайт', registration_url: 'Регистрация',
 };
 
 export function setupOwnEvents(changed: () => void) {
@@ -36,9 +37,11 @@ export function setupOwnEvents(changed: () => void) {
     if (!client || !profileId || saving) return;
     const current = version;
     try {
-      const [categories, creation] = await Promise.all([
-        loadCategories(), event ? null : import('./new-event')
+      const [categories, creation, chat] = await Promise.all([
+        loadCategories(), event ? null : import('./new-event'),
+        event ? client.from('event_chats').select('url').eq('event_id',event.id).maybeSingle() : null
       ]);
+      if (chat?.error) throw chat.error;
       if (current !== version || (!point && !list.open) || editor.open) return;
       const form = document.createElement('form');
       const heading = document.createElement('h2'); heading.textContent = event ? 'Редактировать событие' : 'Создать событие';
@@ -46,14 +49,14 @@ export function setupOwnEvents(changed: () => void) {
       const fields = document.createElement('div'); fields.className = 'user-event-fields';
       const error = document.createElement('p'); error.className = 'editor-error'; error.setAttribute('role', 'alert');
       for (const [key, caption] of Object.entries(labels)) {
-        const section = ({ title: 'Основное', start_date: 'Когда', location_name: 'Где', cost: 'Стоимость и ссылки' } as Record<string, string>)[key];
+        const section = ({ title: 'Основное', start_date: 'Когда', location_name: 'Где', chat_url: 'Стоимость и ссылки' } as Record<string, string>)[key];
         if (section) { const heading = document.createElement('h3'); heading.className = 'editor-section'; heading.textContent = section; fields.append(heading); }
         if (key === 'visibility') {
           const group = document.createElement('fieldset');
           group.className = 'editor-wide event-audience';
           const legend = document.createElement('legend'); legend.textContent = caption;
           group.append(legend);
-          for (const [value, text] of [['creator','Только я'], ['friends','Друзьям'], ['public','Всем']]) {
+          for (const [value, text] of [['creator','Только я'], ['friends','Друзьям'], ['public','Всем'], ['invite','По приглашению']]) {
             const option = document.createElement('label');
             const radio = document.createElement('input');
             radio.type = 'radio'; radio.name = key; radio.value = value;
@@ -62,11 +65,16 @@ export function setupOwnEvents(changed: () => void) {
           }
           const note = document.createElement('small');
           note.textContent = 'Событие увидят ваши друзья. Одной подписки недостаточно.';
-          group.append(note); fields.append(group);
+          const inviteNote = document.createElement('small');
+          inviteNote.className='invite-note';
+          inviteNote.textContent=event?.visibility==='invite' ? 'Управлять приглашениями можно в карточке события.' :
+            event ? 'После сохранения прежние отметки других людей будут удалены. Вы сможете пригласить друзей.' :
+              'После создания события вы сможете пригласить друзей.';
+          group.append(note,inviteNote); fields.append(group);
           continue;
         }
         const label = document.createElement('label'); label.textContent = caption;
-        if (['title','description','timezone','cost','website_url','registration_url','location_name','address'].includes(key)) label.className = 'editor-wide';
+        if (['title','description','timezone','chat_url','cost','website_url','registration_url','location_name','address'].includes(key)) label.className = 'editor-wide';
         const input = ['category_id','timezone'].includes(key) ? document.createElement('select') : key === 'description' ? document.createElement('textarea') : document.createElement('input');
         input.name = key;
         if (input instanceof HTMLSelectElement) {
@@ -82,11 +90,30 @@ export function setupOwnEvents(changed: () => void) {
           if (input.type === 'number') { input.min = key === 'latitude' ? '-90' : '-180'; input.max = key === 'latitude' ? '90' : '180'; }
         }
         input.value = String(event?.[key as keyof AdminEvent] ?? (key === 'category_id' ? '00000000-0000-4000-8000-000000000100' : key === 'timezone' ? 'Europe/Moscow' : ''));
+        if (key === 'chat_url' && input instanceof HTMLInputElement) {
+          input.value=chat?.data?.url ?? '';
+          input.pattern='https://.+';
+          input.placeholder='https://…';
+          input.maxLength=2048;
+        }
         if (key === 'start_time' || key === 'end_time') {
           const instant = key === 'start_time' ? event?.starts_at : event?.ends_at;
           input.value = instant && event?.timezone ? localClockTime(instant, event.timezone) : event?.pending_times?.[key] ?? '';
         }
-        label.append(input); fields.append(label);
+        label.append(input);
+        if (key==='chat_url') {
+          const note=document.createElement('small');
+          note.className='chat-hint';
+          label.append(note);
+        }
+        fields.append(label);
+      }
+      if(event?.visibility==='invite' && !event.is_draft && event.end_date && event.timezone &&
+        event.end_date>=new Intl.DateTimeFormat('sv-SE',{timeZone:event.timezone}).format(new Date())) {
+        const manage=document.createElement('button');
+        manage.type='button';manage.textContent='Приглашения';manage.className='editor-wide';
+        manage.onclick=()=>manageInvitations(event.id,event.title!,changed);
+        fields.querySelector('.event-audience')!.after(manage);
       }
       const actions = document.createElement('div'); actions.className = 'edit-actions';
       const cancel = document.createElement('button'); cancel.type = 'button'; cancel.textContent = 'Отмена'; cancel.onclick = () => { void requestClose(); };
@@ -101,6 +128,12 @@ export function setupOwnEvents(changed: () => void) {
       }
       creation?.prepareNewEvent(form, fields, point);
       const updateStatus = () => {
+        const visibility=(form.elements.namedItem('visibility') as RadioNodeList).value;
+        const chatHints:Record<string,string>={
+          creator:'Ссылку видите только вы.',friends:'Ссылку видят ваши друзья.',
+          public:'Ссылку видят все вошедшие пользователи.',invite:'Ссылка доступна вам и принявшим приглашение.'
+        };
+        fields.querySelector('.chat-hint')!.textContent=chatHints[visibility]+' Используйте HTTPS.';
         const required = ['title','category_id','start_date','end_date','timezone','latitude','longitude'];
         const missing = required.filter(key => !(form.elements.namedItem(key) as HTMLInputElement).value.trim());
         if (!event) {
@@ -130,10 +163,14 @@ export function setupOwnEvents(changed: () => void) {
         saving = true; error.textContent = '';
         form.querySelectorAll('input,select,textarea,button').forEach(el => (el as HTMLInputElement).disabled = true);
         try {
-          const { error: failure } = await client!.rpc('save_local_events', { items: [{ ...values, ...(!event ? { event_kind: 'personal' } : {}) }], event_id: event?.id ?? null });
+          const { data:id,error: failure } = await client!.rpc('save_event_batch', { items: [{ ...values, ...(!event ? { event_kind: 'personal' } : {}) }], event_id: event?.id ?? null });
           if (failure) throw failure;
           if (current !== version) return;
-          editor.close(); showToast('Событие сохранено.', { type: 'success' }); changed(); if (list.open) await load();
+          const offer = values.visibility==='invite' && (event?.visibility!=='invite' || event.is_draft)
+            && values.title && values.latitude!=null && values.longitude!=null && values.start_date && values.category_id
+            && values.timezone && values.end_date && String(values.end_date)>=new Intl.DateTimeFormat('sv-SE',{timeZone:String(values.timezone)}).format(new Date());
+          editor.close(); showToast('Событие сохранено.', { type: 'success' }); changed(); if (list.open) void load();
+          if (offer && id) manageInvitations(id,String(values.title),changed,true);
         } catch (failure) { if (current === version) error.textContent = `Не удалось сохранить: ${(failure as Error).message}`; }
         finally { saving = false; form.querySelectorAll('input,select,textarea,button').forEach(el => (el as HTMLInputElement).disabled = false); }
       };
