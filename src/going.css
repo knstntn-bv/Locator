@@ -1,0 +1,68 @@
+.going-action, .going-chain, .going-editor footer {
+  display:flex; align-items:center; gap:12px;
+}
+.going-action, .going-chain {
+  width:100%; min-height:48px; margin-block:16px; font-size:16px;
+  overflow-wrap:anywhere; color:var(--accent); font-weight:600;
+}
+.going-action.primary-button { color:white; justify-content:center; }
+.going-action.marked { background:var(--selected); border-color:transparent; text-align:left; }
+.going-own { flex:1; min-width:0; }
+.going-own small, .plan-comment { display:block; font-size:14px; color:var(--text); white-space:pre-wrap; font-weight:400; }
+.going-chain { border-width:1px 0; border-radius:0; padding:14px 0; gap:8px; }
+.going-chain strong { color:var(--text); font-size:18px; }
+.going-crowd { display:flex; align-items:center; gap:8px; color:var(--accent); }
+.going-chain .going-crowd { margin-left:auto; }
+.going-avatars { display:flex; padding-left:9px; }
+.going-avatars .people-avatar { margin-left:-9px; border:2px solid white; font-size:15px; }
+.going-editor { padding:0; width:480px; overflow:hidden; }
+.going-editor form { display:flex; flex-direction:column; max-height:inherit; }
+.going-editor h2 { margin:0; padding:20px 24px 12px; }
+.going-editor h2:focus { outline:none; }
+.going-fields { padding:0 24px; overflow:auto; overscroll-behavior:contain; overflow-wrap:anywhere; }
+.going-fields small { display:block; color:var(--muted); font-size:14px; line-height:20px; }
+.going-editor fieldset { border:0; border-top:1px solid var(--border); margin:16px 0 8px; padding:0; min-width:0; }
+.going-editor legend, .going-comment { display:block; font-weight:600; font-size:18px; padding:0; margin:16px 0 8px; }
+.going-editor fieldset label { display:flex; gap:12px; align-items:center; padding:8px 0; cursor:pointer; }
+.going-editor input[type=radio] { width:20px; height:20px; min-height:0; margin:0; accent-color:var(--accent); }
+.going-comment textarea { margin-top:8px; font-size:16px; font-weight:400; display:block; }
+.going-limit { text-align:right; }
+.going-error:empty { display:none; }
+.going-fields .over-limit, .going-error, .going-remove { color:#ad3545; }
+.going-remove { border:none; font-weight:600; padding-inline:0; }
+.going-editor footer { padding:16px 24px 24px; }
+.going-editor footer button { flex:1; }
+.plan-tags { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0; }
+.plan-tags span { border-radius:8px; color:var(--accent); background:var(--selected); padding:3px 8px; font-size:14px; font-weight:600; }
+.people-dialog .plan-row > .ui-icon { margin-left:auto; }
+.people-dialog .plan-row { border-radius:0; border-bottom:1px solid var(--border); }
+.people-dialog .plan-row + .plan-row { border-top:0; }
+.people-dialog .plan-comment { margin-top:5px; }
+.people-dialog .going-group { margin:18px 0 6px; font-size:18px; }
+@media (max-width:600px) {
+  dialog.going-editor {
+    inset:var(--viewport-top,0px) 0 auto; margin:0; border:0; border-radius:0;
+    height:min(100dvh,var(--viewport-height,100dvh)); max-height:100dvh;
+    width:100%; max-width:100%;
+  }
+  .going-editor form { height:100%; padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  .going-fields { flex:1; }
+  .going-editor h2,.going-fields,.going-editor footer { padding-inline:18px; }
+  .going-editor button { min-height:48px; }
+}
+@media (max-width:380px) {
+  .going-avatars .people-avatar:nth-child(n+3) { display:none; }
+  .going-chain { gap:5px; }
+}
+@media (max-height:480px) {
+  .going-editor h2,.going-editor footer { padding-block:8px; }
+}
+:is(.event-preview,.plan-row) .going-crowd { gap:10px; font-size:14px; line-height:20px; margin-top:2px; }
+:is(.event-preview,.plan-row) .going-crowd .people-avatar { width:32px; height:32px; font-size:13px; }
+.event-preview .preview-mine {
+  position:absolute; top:10px; right:52px; width:24px; height:24px;
+}
+.event-preview .preview-mine + .popup-title { width:calc(100% - 84px); }
+.people-dialog .plan-row .going-crowd { margin-top:6px; }
+.plan-row .going-crowd .ui-icon { width:20px; height:20px; flex-basis:20px; }
+

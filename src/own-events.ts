@@ -1,3 +1,4 @@
+import type { EventPoint } from './new-event';
 import { confirmAction, icon, labelTable, listHeader } from './ui';
 import { client, loadCategories, type AdminEvent } from './events';
 import { localClockTime, formatEventTime } from './event-dates';
@@ -31,12 +32,14 @@ export function setupOwnEvents(changed: () => void) {
   });
   editor.addEventListener('cancel', event => { if (saving) event.preventDefault(); });
 
-  async function edit(event?: AdminEvent) {
+  async function edit(event?: AdminEvent, point?: EventPoint) {
     if (!client || !profileId || saving) return;
     const current = version;
     try {
-      const categories = await loadCategories();
-      if (current !== version || !list.open) return;
+      const [categories, creation] = await Promise.all([
+        loadCategories(), event ? null : import('./new-event')
+      ]);
+      if (current !== version || (!point && !list.open) || editor.open) return;
       const form = document.createElement('form');
       const heading = document.createElement('h2'); heading.textContent = event ? 'Редактировать событие' : 'Создать событие';
       const hint = document.createElement('p'); hint.setAttribute('role', 'status');
@@ -45,13 +48,32 @@ export function setupOwnEvents(changed: () => void) {
       for (const [key, caption] of Object.entries(labels)) {
         const section = ({ title: 'Основное', start_date: 'Когда', location_name: 'Где', cost: 'Стоимость и ссылки' } as Record<string, string>)[key];
         if (section) { const heading = document.createElement('h3'); heading.className = 'editor-section'; heading.textContent = section; fields.append(heading); }
+        if (key === 'visibility') {
+          const group = document.createElement('fieldset');
+          group.className = 'editor-wide event-audience';
+          const legend = document.createElement('legend'); legend.textContent = caption;
+          group.append(legend);
+          for (const [value, text] of [['creator','Только я'], ['friends','Друзьям'], ['public','Всем']]) {
+            const option = document.createElement('label');
+            const radio = document.createElement('input');
+            radio.type = 'radio'; radio.name = key; radio.value = value;
+            radio.checked = value === (event?.visibility ?? 'creator');
+            option.append(radio, text); group.append(option);
+          }
+          const note = document.createElement('small');
+          note.textContent = 'Событие увидят ваши друзья. Одной подписки недостаточно.';
+          group.append(note); fields.append(group);
+          continue;
+        }
         const label = document.createElement('label'); label.textContent = caption;
         if (['title','description','timezone','cost','website_url','registration_url','location_name','address'].includes(key)) label.className = 'editor-wide';
-        const input = ['category_id','visibility','timezone'].includes(key) ? document.createElement('select') : key === 'description' ? document.createElement('textarea') : document.createElement('input');
-        input.name = key; input.required = key === 'visibility';
+        const input = ['category_id','timezone'].includes(key) ? document.createElement('select') : key === 'description' ? document.createElement('textarea') : document.createElement('input');
+        input.name = key;
         if (input instanceof HTMLSelectElement) {
-          const items = key === 'visibility' ? [{id:'public',name:'Всем'},{id:'creator',name:'Организатору'}] : key === 'category_id' ? categories : [...new Set([...Intl.supportedValuesOf('timeZone'),'UTC','Europe/Moscow',event?.timezone ?? 'Europe/Moscow'])].sort().map(id => ({id, name:id}));
-          const empty = document.createElement('option'); empty.value = ''; empty.textContent = 'Не указано'; if (key !== 'visibility') input.append(empty);
+          const items = key === 'category_id' ? categories : [...new Set([...Intl.supportedValuesOf('timeZone'),'UTC','Europe/Moscow',event?.timezone ?? 'Europe/Moscow'])].sort().map(id => ({id, name:id}));
+          if (event || key !== 'category_id') {
+            const empty = document.createElement('option'); empty.value = ''; empty.textContent = 'Не указано'; input.append(empty);
+          }
           for (const item of items) { const option = document.createElement('option'); option.value = item.id; option.textContent = item.name; input.append(option); }
         }
         if (input instanceof HTMLInputElement) {
@@ -59,7 +81,7 @@ export function setupOwnEvents(changed: () => void) {
           if (input.type === 'number' || input.type === 'time') input.step = 'any';
           if (input.type === 'number') { input.min = key === 'latitude' ? '-90' : '-180'; input.max = key === 'latitude' ? '90' : '180'; }
         }
-        input.value = String(event?.[key as keyof AdminEvent] ?? (key === 'visibility' ? 'public' : key === 'category_id' ? '00000000-0000-4000-8000-000000000100' : key === 'timezone' ? 'Europe/Moscow' : ''));
+        input.value = String(event?.[key as keyof AdminEvent] ?? (key === 'category_id' ? '00000000-0000-4000-8000-000000000100' : key === 'timezone' ? 'Europe/Moscow' : ''));
         if (key === 'start_time' || key === 'end_time') {
           const instant = key === 'start_time' ? event?.starts_at : event?.ends_at;
           input.value = instant && event?.timezone ? localClockTime(instant, event.timezone) : event?.pending_times?.[key] ?? '';
@@ -77,9 +99,21 @@ export function setupOwnEvents(changed: () => void) {
       for (const selector of ['.location-picker-button', '.geocoding-panel']) {
         const control = fields.querySelector(selector); if (control) fields.insertBefore(control, linksSection);
       }
+      creation?.prepareNewEvent(form, fields, point);
       const updateStatus = () => {
         const required = ['title','category_id','start_date','end_date','timezone','latitude','longitude'];
         const missing = required.filter(key => !(form.elements.namedItem(key) as HTMLInputElement).value.trim());
+        if (!event) {
+          const needsPoint = missing.includes('latitude') || missing.includes('longitude');
+          const prompt = needsPoint ? 'Выберите точку на карте.' :
+            missing.includes('title') ? 'Введите название события.' :
+            missing.includes('timezone') ? 'Выберите часовой пояс в деталях события.' :
+            missing.length ? 'Проверьте даты и категорию.' : '';
+          hint.textContent = prompt || 'Видимость события — ' +
+            form.querySelector('input[name=visibility]:checked')!.parentElement!.textContent + '.';
+          save.textContent = missing.length ? 'В черновики' : 'Создать';
+          return;
+        }
         hint.textContent = missing.length ? `Черновик. Для публикации заполните: ${missing.map(key => labels[key]).join(', ')}.` : 'После сохранения событие будет опубликовано.';
       };
       form.addEventListener('input', updateStatus); form.addEventListener('change', updateStatus); updateStatus();
@@ -87,8 +121,9 @@ export function setupOwnEvents(changed: () => void) {
         e.preventDefault();
         if (saving || current !== version || !form.reportValidity()) return;
         const values: Record<string, unknown> = {};
+        const data = new FormData(form);
         for (const key of Object.keys(labels)) {
-          const value = String(new FormData(form).get(key) ?? '').trim();
+          const value = String(data.get(key) ?? '').trim();
           values[key] = ['latitude','longitude'].includes(key) ? value ? Number(value) : null : key === 'description' ? value : value || null;
         }
         values.organizer_id = profileId;
@@ -98,7 +133,7 @@ export function setupOwnEvents(changed: () => void) {
           const { error: failure } = await client!.rpc('save_local_events', { items: [{ ...values, ...(!event ? { event_kind: 'personal' } : {}) }], event_id: event?.id ?? null });
           if (failure) throw failure;
           if (current !== version) return;
-          editor.close(); showToast('Событие сохранено.', { type: 'success' }); changed(); await load();
+          editor.close(); showToast('Событие сохранено.', { type: 'success' }); changed(); if (list.open) await load();
         } catch (failure) { if (current === version) error.textContent = `Не удалось сохранить: ${(failure as Error).message}`; }
         finally { saving = false; form.querySelectorAll('input,select,textarea,button').forEach(el => (el as HTMLInputElement).disabled = false); }
       };
@@ -175,4 +210,21 @@ export function setupOwnEvents(changed: () => void) {
     } catch { if (current === version) { status.textContent = 'Не удалось загрузить события. Попробуйте открыть список ещё раз.'; showToast(status.textContent, { type:'error' }); } }
   }
   document.querySelector('#my-events')!.addEventListener('click', () => void load());
+  return async function createAt(point: EventPoint) {
+    if (!client || !accountId || saving || editor.open || list.open) return;
+    const current = ++version;
+    try {
+      const [profile, role] = await Promise.all([client.rpc('current_user_id'), client.rpc('current_user_role')]);
+      if (current !== version) return;
+      if (profile.error || !profile.data || role.error || !role.data) throw new Error();
+      if (role.data === 'read-only') {
+        showToast('Для вашей роли доступен только просмотр событий.', { type: 'error' });
+        return;
+      }
+      profileId = profile.data;
+      await edit(undefined, point);
+    } catch {
+      if (current === version) showToast('Не удалось проверить права на создание события.', { type: 'error' });
+    }
+  };
 }

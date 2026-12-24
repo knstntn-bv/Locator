@@ -1,5 +1,5 @@
 import { listHeader, labelTable } from './ui';
-import { client, audienceFilter, type Event } from './events';
+import { client, type Event } from './events';
 import { formatEventDates, formatEventTime } from './event-dates';
 import { showToast } from './toast';
 
@@ -16,7 +16,7 @@ export function setupFavoriteList(openEvent: (event: Event) => void) {
     const rect = dialog.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
   });
-  button.addEventListener('click', async () => {
+  async function load() {
     if (!client) return;
     const current = ++version;
     const title = document.createElement('h2');
@@ -25,11 +25,10 @@ export function setupFavoriteList(openEvent: (event: Event) => void) {
     const close = document.createElement('button'); close.textContent = 'Закрыть'; close.className = 'details-close'; close.onclick = () => dialog.close();
     dialog.replaceChildren(listHeader(title), status, close); dialog.showModal();
     try {
-      const filter = await audienceFilter();
       const events: Event[] = [];
       for (let offset = 0; ; offset += 500) {
         const { data, error } = await client.from('event_favorites')
-          .select('event_id,event:events!inner(*)').eq('event.is_draft', false).or(filter, { referencedTable: 'event' })
+          .select('event_id,event:events!inner(*)').eq('event.is_draft', false).eq('event.in_event_audience', true)
           .order('created_at', { ascending: false }).order('event_id').range(offset, offset + 499)
           .returns<{ event_id: string; event: Event }[]>();
         if (error) throw error;
@@ -65,5 +64,7 @@ export function setupFavoriteList(openEvent: (event: Event) => void) {
       status.textContent = 'Не удалось загрузить список. Закройте его и попробуйте ещё раз.';
       showToast('Не удалось загрузить избранные события.', { type: 'error' });
     }
-  });
+  }
+  button.addEventListener('click', load);
+  return () => { if (dialog.open) void load(); };
 }

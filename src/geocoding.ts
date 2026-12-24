@@ -44,6 +44,7 @@ export function attachGeocoding(form: HTMLFormElement, container: HTMLElement, d
           field('latitude').value = String(place.lat); field('longitude').value = String(place.lon);
           const address = addressToFill(field('address').value, emptyAddressBeforeSearch, place);
           if (address) field('address').value = address;
+          field('latitude').dispatchEvent(new Event('input', { bubbles: true }));
           status.textContent = `${address ? 'Адрес заполнен. ' : ''}Координаты выбраны: ${place.formatted}. Сохраните событие, чтобы записать их в БД.`;
         });
         results.append(choice);

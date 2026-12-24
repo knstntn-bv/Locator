@@ -12,6 +12,8 @@ import { Map, Marker, Popup, NavigationControl, GeolocateControl, setWorkerUrl }
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
+import { setupGoing, showGoingPreview, renderGoingPreview } from './going';
+import { setupPeople } from './people';
 import { dateBounds, dateInputValue } from './dates';
 import { formatEventDates, formatEventTime } from './event-dates';
 import { client, loadCategories, loadEvents, type Category, type Event } from './events';
@@ -107,7 +109,7 @@ function fitViewport() {
   document.documentElement.style.setProperty('--viewport-height', `${window.visualViewport?.height ?? window.innerHeight}px`);
   document.documentElement.style.setProperty('--viewport-top', `${window.visualViewport?.offsetTop ?? 0}px`);
   const active = document.activeElement;
-  if (active instanceof HTMLElement && active.matches('.user-event-editor input, .user-event-editor textarea, .account-dialog input') && (window.visualViewport?.height ?? innerHeight) < innerHeight * .85) {
+  if (active instanceof HTMLElement && active.matches('.user-event-editor input, .user-event-editor textarea, .account-dialog input, .people-search input') && (window.visualViewport?.height ?? innerHeight) < innerHeight * .85) {
     requestAnimationFrame(() => active.scrollIntoView({ block: 'nearest' }));
   }
 }
@@ -167,7 +169,7 @@ function setOpenPanel(next?: HTMLDialogElement) {
   if (next) {
     closePreview();
     next.hidden = false;
-    if (mobileLayout.matches) next.showModal(); else next.show();
+    if (mobileLayout.matches || document.querySelector('dialog:modal')) next.showModal(); else next.show();
     next.focus({ preventScroll: true });
   } else if (previous) panels.find(({ panel }) => panel === previous)?.button.focus({ preventScroll: true });
 }
@@ -200,7 +202,7 @@ for (const { button, panel } of panels) {
   });
 }
 profilePanel.addEventListener('click', event => {
-  if ((event.target as Element).closest('#my-events, #favorite-events, #my-subscriptions')) setOpenPanel();
+  if ((event.target as Element).closest('#my-events, #favorite-events')) setOpenPanel();
 }, true);
 
 document.addEventListener('pointerdown', event => {
@@ -223,6 +225,19 @@ const excludedCategories = new Set<string>();
 let loadedEvents: Event[] | undefined;
 let shared: Event | undefined;
 let sharedCentered = false;
+const friendPlans = document.querySelector<HTMLInputElement>('#friend-plans')!;
+const subscriptionsOnly = document.querySelector<HTMLInputElement>('#subscriptions-only')!;
+friendPlans.onchange = () => {
+  if (friendPlans.checked) subscriptionsOnly.checked = false;
+  syncCategoryControls();
+  void refresh(false);
+};
+subscriptionsOnly.addEventListener('change',()=>{
+  if (subscriptionsOnly.checked && friendPlans.checked) {
+    friendPlans.checked = false;
+    void refresh(false);
+  }
+});
 const subscriptions = setupSubscriptions(() => { syncCategoryControls(); renderMarkers(); });
 
 function syncCategoryControls() {
@@ -232,7 +247,7 @@ function syncCategoryControls() {
   categoryList.querySelectorAll<HTMLInputElement>('input').forEach(input => {
     input.checked = !excludedCategories.has(input.value);
   });
-  categoriesToggle.classList.toggle('is-filtered', selected < categories.length || document.querySelector<HTMLInputElement>('#subscriptions-only')!.checked);
+  categoriesToggle.classList.toggle('is-filtered', selected < categories.length || subscriptionsOnly.checked || friendPlans.checked);
 }
 
 async function refreshCategories() {
@@ -282,8 +297,73 @@ allCategories.addEventListener('change', () => {
 
 const details = document.createElement('dialog');
 details.className = 'event-details';
-setupFavoriteList(showDetails);
-setupOwnEvents(() => { void refresh(); });
+const reloadFavorites = setupFavoriteList(showDetails);
+const people = setupPeople(subscriptions, {
+  event: event => {
+    // A profile may itself have been opened over a different event.
+    details.close();
+    showDetails(event);
+  },
+  menu: () => setOpenPanel(profilePanel),
+  closeMenu: () => setOpenPanel(),
+  changed: () => {
+    reloadFavorites();
+    if (details.open && details.dataset.eventId && client) {
+      const id = details.dataset.eventId;
+      const card = details.firstElementChild;
+      void client.rpc('shared_event', {event_id: id}).then(({data, error}) => {
+        if (!details.open || details.firstElementChild !== card) return;
+        if (error || data?.status !== 'available') {
+          details.close();
+          people?.closeAttendees();
+        } else if (going.editing()) going.refresh();
+        else showDetails(data.event,true);
+      });
+    }
+    if (mapReady) void refresh(false);
+  },
+});
+const going = setupGoing(details,{
+  attendees: event => people?.attendees(event),
+  summary(id, data) {
+    if (selectedPreview?.event.id !== id) return;
+    previewRequest?.abort();
+    renderGoingPreview(selectedPreview.content.querySelector<HTMLElement>('.popup-title')!, data);
+    keepPopupInView();
+  },
+  changed() {
+    people?.refresh();
+    if (friendPlans.checked) void refresh(false);
+  },
+  resume: showDetails,
+});
+const createAt = setupOwnEvents(() => { people?.refresh(); void refresh(false); });
+const pointControl = document.createElement('div');
+pointControl.className = 'maplibregl-ctrl maplibregl-ctrl-group create-at-point';
+pointControl.hidden = true;
+const choosePoint = document.createElement('button');
+const pointHint = document.createElement('span');
+pointHint.setAttribute('role','status');
+pointHint.textContent = 'Нажмите на карту, чтобы создать событие';
+pointControl.append(pointHint, choosePoint);
+map.addControl({ onAdd: () => pointControl, onRemove: () => pointControl.remove() }, 'bottom-right');
+function pickPoint(active: boolean) {
+  if (active) { closePreview(); setOpenPanel(); }
+  pointHint.hidden = !active;
+  map.getContainer().classList.toggle('choosing-point', active);
+  choosePoint.title = active ? 'Отменить выбор точки' : 'Создать событие на карте';
+  choosePoint.setAttribute('aria-label', choosePoint.title);
+  choosePoint.setAttribute('aria-pressed', String(active));
+  choosePoint.replaceChildren(active ? '×' : icon('addEvent'));
+}
+pickPoint(false);
+choosePoint.onclick = () => pickPoint(pointHint.hidden);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pointHint.hidden) pickPoint(false); });
+map.on('click', e => {
+  if (pointHint.hidden) return;
+  pickPoint(false);
+  void createAt(e.lngLat.wrap());
+});
 details.setAttribute('aria-labelledby', 'event-details-title');
 document.body.append(details);
 details.addEventListener('click', event => {
@@ -297,7 +377,7 @@ function appendOrganizer(root: HTMLElement, event: Event, showSubscription = tru
   if (!event.organizer_id || !client) return;
   const row = document.createElement('div'); row.className = 'event-organizer';
   if (!showSubscription) row.classList.add('event-organizer-preview');
-  const name = document.createElement('span'); name.className = 'organizer-name'; name.textContent = 'Загрузка имени…';
+  const name = document.createElement('button'); name.type = 'button'; name.className = 'organizer-name'; name.textContent = 'Загрузка имени…';
   row.append(icon('person'), name);
   if (showSubscription) row.append(subscriptions.button(event.organizer_id));
   root.append(row);
@@ -305,7 +385,10 @@ function appendOrganizer(root: HTMLElement, event: Event, showSubscription = tru
     // MapLibre keeps popup DOM detached until its marker is opened. Fill it even
     // while detached, otherwise the loading placeholder remains after opening.
     name.textContent = error ? 'Не удалось загрузить имя' : data ? `@${data}` : 'Имя не указано';
-    if (data && !error) name.title = `@${data}`;
+    if (data && !error) {
+      name.title = 'Открыть профиль @' + data;
+      name.onclick = () => people?.profile(data);
+    } else name.disabled = true;
     if (row.isConnected) keepPopupInView();
   });
 }
@@ -316,8 +399,10 @@ function infoRow(symbol: 'calendar' | 'location', primary: string, secondary = '
   if (secondary) { const small = document.createElement('span'); small.textContent = secondary; text.append(small); }
   row.append(icon(symbol), text); return row;
 }
-function showDetails(event: Event) {
-  setOpenPanel();
+function showDetails(event: Event, revalidate = false) {
+  const before = revalidate ? details.querySelector('.dialog-body')?.scrollTop : 0;
+  details.dataset.eventId = event.id;
+  if (!revalidate) setOpenPanel();
   const header = document.createElement('header'); header.className = 'dialog-header';
   const title = document.createElement('h2'); title.id = 'event-details-title'; title.textContent = event.title;
   title.tabIndex = -1;
@@ -344,12 +429,15 @@ function showDetails(event: Event) {
   const facts = document.createElement('section'); facts.className = 'event-facts';
   facts.append(infoRow('calendar', formatEventDates({ ...event, starts_at: null, ends_at: null }), formatEventTime(event).replace(/ \([^)]+\)$/, '')),
     infoRow('location', event.location_name?.trim() || (event.address?.trim() ? 'Место проведения' : 'Место определяется'), event.address?.trim() || ''));
-  body.append(facts);
+  const mark = document.createElement('div');
+  const attendees = document.createElement('div');
+  body.append(facts,mark);
   if (event.description?.trim()) {
     const heading = document.createElement('h3'); heading.textContent = 'О событии';
     const description = document.createElement('p'); description.className = 'event-description'; description.textContent = event.description;
     body.append(heading, description);
   }
+  body.append(attendees);
   if (event.cost?.trim()) {
     const row = document.createElement('div'); row.className = 'cost-row';
     const label = document.createElement('strong'); label.textContent = 'Стоимость';
@@ -368,14 +456,22 @@ function showDetails(event: Event) {
   }
   const footer = document.createElement('footer'); footer.className = 'dialog-footer';
   const close = document.createElement('button'); close.textContent = 'Закрыть'; close.onclick = () => details.close(); footer.append(close);
-  details.replaceChildren(header, body, footer); details.showModal();
-  title.focus({ preventScroll: true });
+  details.replaceChildren(header, body, footer);
+  if (!details.open) details.showModal();
+  if (before) body.scrollTop = before;
+  going.mount(event,mark,attendees);
+  if (!revalidate) title.focus({ preventScroll: true });
 }
+let previewRequest: AbortController | undefined;
 function popupContent(event: Event) {
   const root = document.createElement('article');
   const title = document.createElement('button'); title.className = 'popup-title'; title.textContent = event.title;
   title.addEventListener('click', () => showDetails(event));
   root.append(favorites.button(event.id), title);
+  if (mapAccount) {
+    previewRequest = new AbortController();
+    void showGoingPreview(title,event.id,previewRequest.signal,keepPopupInView);
+  }
   const dates = formatEventDates({ ...event, starts_at: null, ends_at: null });
   const time = formatEventTime(event).replace(/ \([^)]+\)$/, '');
   root.append(infoRow('calendar', [dates, time].filter(Boolean).join(' · ')),
@@ -384,6 +480,8 @@ function popupContent(event: Event) {
 }
 
 function closePreview() {
+  previewRequest?.abort();
+  previewRequest = undefined;
   const popup = activePopup; activePopup = undefined;
   popup?.remove();
   selectedPreview?.marker.getElement().classList.remove('is-selected');
@@ -426,7 +524,6 @@ document.addEventListener('keydown', event => {
 });
 function clearMarkers() {
   closePreview();
-  details.close();
   markers.forEach(marker => marker.remove());
   markers = [];
 }
@@ -434,7 +531,7 @@ function clearMarkers() {
 function renderMarkers() {
   if (!loadedEvents) return;
   clearMarkers();
-  const events = loadedEvents.filter(event => event.id === shared?.id || (!excludedCategories.has(event.category_id) && (!subscriptions.onlySubscriptions() || subscriptions.ids.has(subscriptionPublisher(event) ?? ''))));
+  const events = loadedEvents.filter(event => !excludedCategories.has(event.category_id) && (!subscriptions.onlySubscriptions() || subscriptions.ids.has(subscriptionPublisher(event) ?? '')));
   markers = events.map(event => {
     const popup = new Popup({ closeButton: false, focusAfterOpen: false, offset: { center: [0, -28], bottom: [0, -56], 'bottom-left': [0, -52], 'bottom-right': [0, -52], top: [0, 4], 'top-left': [0, 4], 'top-right': [0, 4], left: [23, -28], right: [-23, -28] }, maxWidth: 'min(360px, calc(100vw - 32px))' });
     const element = createCategoryMarker(event.title, event.category?.name);
@@ -442,7 +539,13 @@ function renderMarkers() {
     const marker = new Marker({ element, anchor: 'bottom' })
       .setLngLat([event.longitude, event.latitude]).addTo(map);
     element.addEventListener('click', click => {
-      click.stopPropagation(); openPreview(event, marker, popup);
+      click.stopPropagation();
+      if (!pointHint.hidden) {
+        pickPoint(false);
+        void createAt(marker.getLngLat().wrap());
+        return;
+      }
+      openPreview(event, marker, popup);
       if (click.detail === 0 && mobileLayout.matches) mobilePreview.querySelector<HTMLButtonElement>('.popup-title')?.focus({ preventScroll: true });
     });
     element.addEventListener('keydown', key => {
@@ -458,7 +561,7 @@ function renderMarkers() {
   setStatus(message, events.length > 0);
 }
 
-async function refresh() {
+async function refresh(openLink = true) {
   const current = ++version;
   request?.abort();
   loadedEvents = undefined; shared = undefined;
@@ -470,11 +573,11 @@ async function refresh() {
   request = new AbortController();
   setStatus('Загружаем события…');
   try {
-    const events = await loadEvents(bounds.from, bounds.until, request.signal);
+    const events = await loadEvents(bounds.from, bounds.until, request.signal, friendPlans.checked);
     if (current !== version) return;
     const id = new URL(location.href).searchParams.get('event');
     let result: { status: string; event?: Event } | undefined;
-    if (id !== null) {
+    if (openLink && id !== null) {
       if (validEventId(id) && client) {
         const response = await client.rpc('shared_event', { event_id: id }).abortSignal(request.signal);
         if (response.error) throw new Error('Не удалось открыть ссылку. Проверьте подключение и миграцию 031.');
@@ -483,8 +586,9 @@ async function refresh() {
     }
     if (current !== version) return;
     shared = result?.status === 'available' ? result.event : undefined;
-    loadedEvents = shared ? [...events.filter(event => event.id !== shared!.id), shared] : events;
+    loadedEvents = shared && !friendPlans.checked ? [...events.filter(event => event.id !== shared!.id), shared] : events;
     renderMarkers();
+    if (!openLink) return;
     if (shared) {
       if (!sharedCentered) { map.jumpTo({ center: [shared.longitude, shared.latitude], zoom: 14 }); sharedCentered = true; }
       showDetails(shared);
@@ -494,7 +598,7 @@ async function refresh() {
   }
 }
 
-function datesChanged() { datesToggle.classList.toggle('is-filtered', start.value !== dateInputValue(today) || end.value !== dateInputValue(weekEnd)); void refresh(); }
+function datesChanged() { datesToggle.classList.toggle('is-filtered', start.value !== dateInputValue(today) || end.value !== dateInputValue(weekEnd)); void refresh(false); }
 start.addEventListener('change', datesChanged);
 end.addEventListener('change', datesChanged);
 let mapReady = false;
@@ -503,13 +607,25 @@ client?.auth.onAuthStateChange((_, session) => {
   const next = session?.user.id ?? null;
   if (next === mapAccount) return;
   mapAccount = next;
+  pickPoint(false);
+  pointControl.hidden = true;
+  if (next) setTimeout(async () => {
+    const { data, error } = await client!.rpc('current_user_role');
+    if (mapAccount === next && !error && data && data !== 'read-only') pointControl.hidden = false;
+  }, 0);
+  friendPlans.checked = false;
+  friendPlans.disabled = !next;
+  syncCategoryControls();
+  details.close();
+  details.replaceChildren();
   // Invalidate in-flight reads and remove private markers before another account can see them.
   ++version;
   request?.abort();
   loadedEvents = undefined; shared = undefined;
   clearMarkers();
   resultCount.textContent = '';
-  if (mapReady) setTimeout(() => { void refresh(); }, 0);
+  const openLink = !going.resuming();
+  if (mapReady) setTimeout(() => { void refresh(openLink); }, 0);
 });
 map.on('load', () => { mapReady = true; void refresh(); });
 void refreshCategories();
@@ -530,4 +646,4 @@ notice.addEventListener('close', () => {
   map.jumpTo({ center: [37.6173, 55.7558], zoom: 11 });
   locateOnOpen(); void refresh();
 });
-window.addEventListener('popstate', () => { sharedCentered = false; if (mapReady) void refresh(); });
+window.addEventListener('popstate', () => { details.close(); sharedCentered = false; if (mapReady) void refresh(); });

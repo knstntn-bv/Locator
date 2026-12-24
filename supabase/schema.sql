@@ -1,5 +1,5 @@
 -- Cumulative application schema for a NEW Supabase project only.
--- Structure current through: 031_event_sharing.sql (004 contains seed data only).
+-- Structure current through: 035_my_plan_crowds.sql (004 contains seed data only).
 -- Requires Supabase Storage (storage.buckets, storage.objects) and service_role for cleanup.
 -- Requires Supabase-provided roles anon and authenticated auth.users, auth.uid() and gen_random_uuid().
 -- Alternative to applying structural migrations, not an additional migration.
@@ -20,7 +20,7 @@ create policy "Public category read" on public.categories for select to anon, au
 create table public.events (
   event_kind text not null default 'general' check (event_kind in ('general', 'personal')),
   id uuid primary key default gen_random_uuid(),
-  visibility text not null default 'public' constraint events_visibility_check check (visibility in ('public', 'creator')),
+  visibility text not null default 'public' constraint events_visibility_check check (visibility in ('public', 'creator', 'friends')),
   title text check (length(trim(title)) > 0),
   pending_times jsonb not null default '{}'::jsonb,
   is_draft boolean generated always as (title is null or start_date is null or end_date is null or latitude is null or longitude is null or timezone is null or category_id is null) stored,
@@ -108,7 +108,122 @@ language sql stable security definer set search_path = '' as $$
 $$;
 revoke all on function public.current_user_role() from public, anon, authenticated;
 grant execute on function public.current_user_role() to authenticated;
-create policy "Authenticated event read" on public.events for select to authenticated using ((not is_draft and visibility = 'public') or organizer_id = (select public.current_user_id()) or (select public.is_admin()) or ((select public.current_user_role()) = 'curator' and creator_id = (select public.current_user_id())));
+-- One unordered pair, with the original direction retained for pending requests.
+create table public.friendships (
+  sender uuid not null references public.users(id) on delete cascade,
+  recipient uuid not null references public.users(id) on delete cascade,
+  requested_at timestamptz not null default now(),
+  accepted_at timestamptz,
+  check (sender <> recipient)
+);
+create unique index friendship_pair on public.friendships(least(sender, recipient), greatest(sender, recipient));
+create index friendship_sender on public.friendships(sender);
+create index friendship_recipient on public.friendships(recipient);
+
+create table public.friend_cooldowns (
+  sender uuid not null references public.users(id) on delete cascade,
+  recipient uuid not null references public.users(id) on delete cascade,
+  retry_at timestamptz not null,
+  primary key(sender, recipient)
+);
+
+create table public.friend_notifications (
+  id uuid primary key default gen_random_uuid(),
+  owner_id uuid not null references public.users(id) on delete cascade,
+  actor_id uuid not null references public.users(id) on delete cascade,
+  kind text not null check (kind in ('request','accepted')),
+  created_at timestamptz not null default now(),
+  read_at timestamptz
+);
+create index friend_notifications_owner on public.friend_notifications(owner_id, created_at desc);
+alter table public.friendships enable row level security;
+alter table public.friend_cooldowns enable row level security;
+alter table public.friend_notifications enable row level security;
+-- Only the functions below can write relationships or read another profile.
+revoke all on public.friendships, public.friend_cooldowns, public.friend_notifications from public, anon, authenticated;
+grant select on public.friend_notifications to authenticated;
+create policy "My notifications" on public.friend_notifications for select to authenticated
+  using (owner_id = (select public.current_user_id()));
+
+create function public.is_my_friend(other_id uuid) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (
+    select from public.friendships f
+    where least(sender,recipient) = least(public.current_user_id(),other_id)
+      and greatest(sender,recipient) = greatest(public.current_user_id(),other_id)
+      and accepted_at is not null
+  );
+$$;
+
+create function public.change_friendship(other_id uuid, operation text) returns void
+language plpgsql security definer set search_path = '' as $$
+declare
+  me uuid := public.current_user_id();
+  pair public.friendships%rowtype;
+begin
+  if me is null or me = other_id or not exists (
+    select from public.users where id = other_id and auth_user_id is not null
+  ) then raise exception 'Invalid profile'; end if;
+
+  -- Both directions take the same lock, even before a row exists.
+  perform pg_advisory_xact_lock(hashtextextended(least(me,other_id)::text || greatest(me,other_id)::text, 0));
+  select * into pair from public.friendships
+    where least(sender,recipient) = least(me,other_id)
+      and greatest(sender,recipient) = greatest(me,other_id) for update;
+  if operation = 'send' and pair.sender is null then
+    if exists (select from public.friend_cooldowns where sender = me and recipient = other_id and retry_at > now())
+      then raise exception 'Retry later'; end if;
+    insert into public.friendships(sender, recipient) values (me, other_id);
+    insert into public.friend_notifications(owner_id,actor_id,kind) values(other_id,me,'request');
+  elsif operation in ('accept','send') and pair.recipient = me and pair.accepted_at is null then
+    update public.friendships set accepted_at = now() where sender = other_id and recipient = me;
+    delete from public.friend_notifications where owner_id = me and actor_id = other_id and kind = 'request';
+    insert into public.friend_notifications(owner_id,actor_id,kind) values(other_id,me,'accepted');
+  elsif (operation = 'withdraw' and pair.sender = me or operation = 'decline' and pair.recipient = me)
+        and pair.accepted_at is null then
+    delete from public.friendships where sender = pair.sender and recipient = pair.recipient;
+    delete from public.friend_notifications where owner_id = pair.recipient and actor_id = pair.sender and kind = 'request';
+    if operation = 'decline' then
+      insert into public.friend_cooldowns values(other_id,me,now() + interval '168 hours')
+        on conflict(sender,recipient) do update set retry_at = excluded.retry_at;
+    end if;
+  elsif operation = 'remove' and pair.accepted_at is not null then
+    delete from public.friendships where sender = pair.sender and recipient = pair.recipient;
+  else
+    raise exception 'Relationship changed';
+  end if;
+end;
+$$;
+
+create function public.read_friend_notification(notification_id uuid) returns void
+language sql security definer set search_path = '' as $$
+  update public.friend_notifications set read_at = now()
+    where owner_id = public.current_user_id() and id = notification_id and read_at is null;
+$$;
+
+create function public.friend_inbox() returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object(
+    'incoming', (select count(*) from public.friendships where recipient = public.current_user_id() and accepted_at is null),
+    'unread', (select count(*) from public.friend_notifications where owner_id = public.current_user_id() and read_at is null)
+  );
+$$;
+
+create function public.notification_page(page_offset integer default 0)
+returns table(id uuid, actor_id uuid, name text, kind text, created_at timestamptz, read_at timestamptz)
+language sql stable security definer set search_path = '' as $$
+  select n.id, n.actor_id, u.name, n.kind, n.created_at, n.read_at
+    from public.friend_notifications n join public.users u on u.id = n.actor_id
+    where n.owner_id = public.current_user_id()
+    order by n.created_at desc, n.id limit 50 offset page_offset;
+$$;
+
+revoke all on function public.is_my_friend(uuid), public.change_friendship(uuid,text),
+  public.read_friend_notification(uuid), public.friend_inbox(), public.notification_page(integer) from public, anon;
+grant execute on function public.is_my_friend(uuid), public.change_friendship(uuid,text),
+  public.read_friend_notification(uuid), public.friend_inbox(), public.notification_page(integer) to authenticated;
+
+create policy "Authenticated event read" on public.events for select to authenticated using ((not is_draft and (visibility = 'public' or (visibility = 'friends' and public.is_my_friend(organizer_id)))) or organizer_id = (select public.current_user_id()) or (select public.is_admin()) or ((select public.current_user_role()) = 'curator' and creator_id = (select public.current_user_id())));
 create policy "Admin event insert" on public.events for insert to authenticated with check ((select public.is_admin()) and creator_id = (select public.current_user_id()));
 create policy "Admin event update" on public.events for update to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
 
@@ -394,7 +509,8 @@ create policy "Read own favorites" on public.event_favorites for select to authe
   using (user_id = (select public.current_user_id()));
 create function public.event_audience_visible(event_visibility text, event_organizer uuid) returns boolean
 language sql stable security definer set search_path = '' as $$
- select event_visibility = 'public' or event_organizer = public.current_user_id();
+ select event_visibility = 'public' or event_organizer = public.current_user_id()
+   or (event_visibility = 'friends' and public.is_my_friend(event_organizer));
 $$;
 revoke all on function public.event_audience_visible(text,uuid) from public;
 grant execute on function public.event_audience_visible(text,uuid) to anon, authenticated;
@@ -436,7 +552,7 @@ language sql stable security definer set search_path = '' as $$
   select u.name from public.events e
   join public.users u on u.id = e.organizer_id
   where e.id = event_id and (
-    (not e.is_draft and e.visibility = 'public')
+    (not e.is_draft and public.event_audience_visible(e.visibility,e.organizer_id))
     or e.creator_id = public.current_user_id()
     or e.organizer_id = public.current_user_id()
     or public.is_admin()
@@ -514,4 +630,334 @@ end;
 $$;
 revoke all on function public.shared_event(uuid) from public, anon, authenticated;
 grant execute on function public.shared_event(uuid) to anon, authenticated;
+
+-- PostgREST computed field for both top-level and embedded event queries.
+create function public.in_event_audience(public.events) returns boolean
+language sql stable set search_path = '' as $$
+  select not $1.is_draft and public.event_audience_visible($1.visibility,$1.organizer_id);
+$$;
+revoke all on function public.in_event_audience(public.events) from public;
+grant execute on function public.in_event_audience(public.events) to authenticated, anon;
+
+create function public.people_page(section text, term text default '', page_offset integer default 0)
+returns table(id uuid, name text, relation text, retry_at timestamptz, follows_you boolean, organized bigint)
+language plpgsql stable security definer set search_path = '' as $$
+declare me uuid := public.current_user_id();
+begin
+  if me is null then raise exception 'Authentication required'; end if;
+  return query
+    with candidates as materialized (
+      select u.id, u.name, case
+        when u.id = me then 'self'
+        when f.accepted_at is not null then 'friend'
+        when f.sender = me then 'outgoing'
+        when f.recipient = me then 'incoming'
+        else 'none' end as state
+      from public.users u
+      left join public.friendships f on least(f.sender,f.recipient) = least(me,u.id)
+        and greatest(f.sender,f.recipient) = greatest(me,u.id)
+      where (u.auth_user_id is not null or section = 'subscriptions') and case section
+        when 'profile' then lower(u.name) = lower(term)
+        when 'search' then u.id <> me and term <> '' and
+          (lower(u.name) = lower(term) or (length(term) >= 3 and starts_with(lower(u.name),lower(term))))
+        when 'friends' then f.accepted_at is not null
+        when 'incoming' then f.recipient = me and f.accepted_at is null
+        when 'outgoing' then f.sender = me and f.accepted_at is null
+        when 'subscriptions' then exists(select from public.user_subscriptions s where s.subscriber_id = me and s.publisher_id = u.id)
+        else false end
+      order by (lower(u.name) = lower(term)) desc, lower(u.name), u.id
+      limit 50 offset page_offset
+    )
+    select c.id, c.name, c.state, d.retry_at,
+      section = 'subscriptions' and exists(select from public.user_subscriptions s where s.subscriber_id = c.id and s.publisher_id = me),
+      (select count(*) from public.events e where e.organizer_id = c.id and public.in_event_audience(e)
+        and e.end_date >= (now() at time zone e.timezone)::date)
+    from candidates c left join public.friend_cooldowns d on d.sender = me and d.recipient = c.id and d.retry_at > now()
+    order by (lower(c.name) = lower(term)) desc, lower(c.name), c.id;
+end;
+$$;
+
+create function public.organized_events(profile_id uuid, page_offset integer default 0)
+returns setof public.events language sql stable set search_path = '' as $$
+  select e.* from public.events e where e.organizer_id = profile_id
+    and public.in_event_audience(e) and e.end_date >= (now() at time zone e.timezone)::date
+    order by e.start_date, e.id limit 50 offset page_offset;
+$$;
+revoke all on function public.people_page(text,text,integer), public.organized_events(uuid,integer) from public, anon;
+grant execute on function public.people_page(text,text,integer), public.organized_events(uuid,integer) to authenticated;
+
+-- Going marks and internal event notices. All client access goes through scoped RPCs.
+create schema going_private;
+revoke all on schema going_private from public, anon, authenticated;
+
+create table public.event_going (
+  id uuid primary key default gen_random_uuid(),
+  event_id uuid not null references public.events(id) on delete cascade,
+  profile_id uuid not null references public.users(id) on delete cascade,
+  audience text not null default 'friends' check (audience in ('self','friends','all')),
+  comment text not null default '' check (char_length(comment) <= 500),
+  created_at timestamptz not null default clock_timestamp(),
+  unique(event_id, profile_id)
+);
+create index going_profile on public.event_going(profile_id,event_id);
+alter table public.event_going enable row level security;
+
+-- A removed mark must not revive an old match when the user marks the event again.
+create table public.event_notices (
+  id uuid primary key default gen_random_uuid(),
+  owner_id uuid not null references public.users(id) on delete cascade,
+  kind text not null check (kind in ('match','changed','deleted')),
+  mark_id uuid references public.event_going(id) on delete cascade,
+  other_mark uuid references public.event_going(id) on delete cascade,
+  deleted_title text,
+  created_at timestamptz not null default clock_timestamp(),
+  read_at timestamptz,
+  check ((kind='deleted') = (deleted_title is not null)),
+  check ((kind='deleted') = (mark_id is null)),
+  check ((kind='match') = (other_mark is not null))
+);
+create index event_notices_owner on public.event_notices(owner_id,created_at desc);
+create index notices_mark on public.event_notices(mark_id);
+create index notices_other on public.event_notices(other_mark);
+alter table public.event_notices enable row level security;
+revoke all on public.event_going,public.event_notices from public,anon,authenticated;
+
+create function going_private.friends(a uuid,b uuid) returns boolean
+language sql stable set search_path = '' as $$
+  select exists(select from public.friendships f where f.accepted_at is not null
+    and ((f.sender=a and f.recipient=b) or (f.sender=b and f.recipient=a)));
+$$;
+
+create function going_private.allowed(e public.events,viewer uuid) returns boolean
+language sql stable set search_path = '' as $$
+  select viewer is not null and not e.is_draft and
+    (e.visibility='public' or e.organizer_id is not distinct from viewer
+      or (e.visibility='friends' and going_private.friends(viewer,e.organizer_id)));
+$$;
+
+-- Also check the author's access. A friendship break hides a mark without deleting it.
+create view going_private.active as
+  select g.*,u.name from public.event_going g
+  join public.users u on u.id=g.profile_id and u.auth_user_id is not null
+  join public.events e on e.id=g.event_id
+  where going_private.allowed(e,g.profile_id) and e.end_date >= (now() at time zone e.timezone)::date;
+
+create view going_private.visible as
+  select g.*,public.is_my_friend(g.profile_id) as friend
+  from going_private.active g join public.events e on e.id=g.event_id
+  where going_private.allowed(e,public.current_user_id())
+    and (g.profile_id=public.current_user_id() or g.audience='all'
+      or (g.audience='friends' and public.is_my_friend(g.profile_id)));
+
+create function public.set_going(target_event uuid, audience_value text, comment_text text default '')
+returns void language plpgsql security definer set search_path = '' as $$
+declare
+  me uuid := public.current_user_id();
+  e public.events;
+  added uuid;
+begin
+  -- Serialize writers for the same event, including simultaneous first marks.
+  select * into e from public.events where id=target_event for update;
+  if not found or not going_private.allowed(e,me) or e.end_date < (now() at time zone e.timezone)::date then
+    raise exception 'Event unavailable' using errcode='42501';
+  end if;
+  if audience_value is null then
+    delete from public.event_going where event_id=e.id and profile_id=me;
+    return;
+  end if;
+  update public.event_going set audience=audience_value,comment=comment_text
+    where event_id=e.id and profile_id=me;
+  if found then return; end if;
+  insert into public.event_going(event_id,profile_id,audience,comment)
+    values(e.id,me,audience_value,comment_text) returning id into added;
+  if audience_value <> 'self' then
+    insert into public.event_notices(owner_id,kind,mark_id,other_mark)
+      select g.profile_id,'match',g.id,added from going_private.visible g
+      where g.event_id=e.id and g.friend and g.profile_id<>me;
+  end if;
+end;
+$$;
+
+create function public.going_summary(target_event uuid) returns jsonb
+language sql stable security definer set search_path = '' as $$
+  with marks as materialized (select * from going_private.visible where event_id=target_event),
+  others as (select * from marks where profile_id<>public.current_user_id())
+  select jsonb_build_object(
+    'mine',(select jsonb_build_object('audience',audience,'comment',comment) from marks where profile_id=public.current_user_id()),
+    'total',(select count(*) from others),
+    'names',array(select name from others order by friend desc,lower(name),profile_id limit 4))
+  from public.events e where e.id=target_event and going_private.allowed(e,public.current_user_id())
+    and e.end_date >= (now() at time zone e.timezone)::date;
+$$;
+
+create function public.going_people(target_event uuid,page_offset integer default 0)
+returns table(name text,comment text,friend boolean)
+language sql stable security definer set search_path = '' as $$
+  select g.name,g.comment,g.friend from going_private.visible g
+    where g.event_id=target_event and g.profile_id<>public.current_user_id()
+    order by g.friend desc,lower(g.name),g.profile_id limit 50 offset page_offset;
+$$;
+
+create function public.people_with_plans(section text,term text default '',page_offset integer default 0)
+returns table(id uuid,name text,relation text,retry_at timestamptz,follows_you boolean,organized bigint,going bigint)
+language sql stable security definer set search_path = '' as $$
+  select p.*,case when $1='friends' then
+    (select count(*) from going_private.visible g where g.profile_id=p.id) else 0 end
+  from public.people_page($1,$2,$3) p;
+$$;
+
+-- NULL means the viewer's own plans, with organization included even without a mark.
+create function public.plan_page(target_profile uuid default null,page_offset integer default 0)
+returns table(item jsonb,organizing boolean,audience text,comment text,day_key text)
+language sql stable security definer set search_path = '' as $$
+  with plans as (
+    select e as ev,g.audience,g.comment,
+      (now() at time zone e.timezone)::date as today
+    from public.events e left join going_private.visible g
+      on g.event_id=e.id and g.profile_id=coalesce(target_profile,public.current_user_id())
+    where going_private.allowed(e,public.current_user_id())
+      and e.end_date >= (now() at time zone e.timezone)::date
+      and (g.id is not null or (target_profile is null and e.organizer_id=public.current_user_id()))
+  )
+  select (to_jsonb(p.ev)-'pending_times') || jsonb_build_object('category',jsonb_build_object('name',c.name)),
+    target_profile is null and (p.ev).organizer_id is not distinct from public.current_user_id(),
+    case when target_profile is null then p.audience end, p.comment,
+    case (p.ev).start_date-p.today when 0 then 'today' when 1 then 'tomorrow'
+      else case when (p.ev).start_date<p.today then 'ongoing' else (p.ev).start_date::text end end
+  from plans p join public.categories c on c.id=(p.ev).category_id
+  order by case (p.ev).start_date-p.today when 0 then 0 when 1 then 1
+    else case when (p.ev).start_date<p.today then 2 else 3 end end,
+    (p.ev).start_date, (p.ev).starts_at at time zone (p.ev).timezone nulls last, (p.ev).id
+  limit 50 offset page_offset;
+$$;
+
+-- Computed PostgREST filter. Never trust a client-supplied organizer or visibility.
+create function public.in_friend_plans(public.events) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists(select from public.events e where e.id=$1.id and public.in_event_audience(e)
+    and e.end_date >= (now() at time zone e.timezone)::date
+    and (e.organizer_id=public.current_user_id() or public.is_my_friend(e.organizer_id)
+      or exists(select from going_private.visible g where g.event_id=e.id and g.friend)));
+$$;
+
+create function going_private.event_change() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if tg_op='DELETE' then
+    insert into public.event_notices(owner_id,kind,deleted_title)
+      select g.profile_id,'deleted',old.title from public.event_going g
+      where g.event_id=old.id and going_private.allowed(old,g.profile_id)
+        and old.end_date >= (now() at time zone old.timezone)::date;
+    return old;
+  end if;
+  if old.visibility is distinct from new.visibility then
+    delete from public.event_going g where g.event_id=new.id
+      and going_private.allowed(old,g.profile_id) and not going_private.allowed(new,g.profile_id);
+  end if;
+  if not old.is_draft and not new.is_draft and
+    (old.start_date,old.end_date,old.starts_at,old.ends_at,old.timezone,old.location_name,old.address,old.latitude,old.longitude)
+    is distinct from
+    (new.start_date,new.end_date,new.starts_at,new.ends_at,new.timezone,new.location_name,new.address,new.latitude,new.longitude)
+  then
+    insert into public.event_notices(owner_id,kind,mark_id)
+      select g.profile_id,'changed',g.id from going_private.active g where g.event_id=new.id;
+  end if;
+  return new;
+end;
+$$;
+create trigger going_before_delete before delete on public.events
+  for each row execute function going_private.event_change();
+create trigger going_after_update after update on public.events
+  for each row execute function going_private.event_change();
+
+create function going_private.profile_removed() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  delete from public.events e where e.organizer_id=old.id and
+    e.end_date >= (now() at time zone e.timezone)::date;
+  delete from public.event_going g using public.events e where g.profile_id=old.id and g.event_id=e.id
+    and e.end_date >= (now() at time zone e.timezone)::date;
+  return old;
+end;
+$$;
+create trigger going_account_removed after update of auth_user_id on public.users
+  for each row when (old.auth_user_id is not null and new.auth_user_id is null)
+  execute function going_private.profile_removed();
+create trigger going_profile_removed before delete on public.users
+  for each row execute function going_private.profile_removed();
+
+create view going_private.inbox as
+  select n.id,n.kind,u.name,null::uuid as event_id,null::text as title,n.created_at,n.read_at
+  from public.friend_notifications n join public.users u on u.id=n.actor_id
+  where n.owner_id=public.current_user_id()
+  union all
+  select n.id,n.kind,other.name,e.id,coalesce(n.deleted_title,e.title),n.created_at,n.read_at
+  from public.event_notices n
+  left join going_private.visible mine on mine.id=n.mark_id
+  left join going_private.visible other on other.id=n.other_mark
+  left join public.events e on e.id=mine.event_id
+  where n.owner_id=public.current_user_id() and (
+    n.kind='deleted' or (mine.id is not null and (n.kind='changed'
+      or (other.friend and mine.audience<>'self'))));
+
+create function public.social_inbox() returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select public.friend_inbox() || jsonb_build_object('unread',
+    (select count(*) from going_private.inbox where read_at is null));
+$$;
+create function public.social_notices(page_offset integer default 0)
+returns table(id uuid,kind text,name text,event_id uuid,title text,created_at timestamptz,read_at timestamptz)
+language sql stable security definer set search_path = '' as $$
+  select * from going_private.inbox n order by n.created_at desc,n.id limit 50 offset page_offset;
+$$;
+create function public.read_social_notice(notification_id uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.read_friend_notification(notification_id);
+  update public.event_notices set read_at=now() where owner_id=public.current_user_id()
+    and id=notification_id and read_at is null;
+end;
+$$;
+
+revoke all on all functions in schema going_private from public,anon,authenticated;
+revoke all on all tables in schema going_private from public,anon,authenticated;
+revoke all on function public.set_going(uuid,text,text),public.going_summary(uuid),public.going_people(uuid,integer),
+  public.people_with_plans(text,text,integer),public.plan_page(uuid,integer),public.in_friend_plans(public.events),
+  public.social_inbox(),public.social_notices(integer),public.read_social_notice(uuid) from public,anon,authenticated;
+grant execute on function public.set_going(uuid,text,text),public.going_summary(uuid),public.going_people(uuid,integer),
+  public.people_with_plans(text,text,integer),public.plan_page(uuid,integer),public.in_friend_plans(public.events),
+  public.social_inbox(),public.social_notices(integer),public.read_social_notice(uuid) to authenticated;
+
+-- One replaceable object per profile. Paths use public profile IDs, never Auth IDs.
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
+values ('avatars','avatars',false,1048576,array['image/jpeg']);
+
+create policy "View profile avatars" on storage.objects for select to authenticated
+using (bucket_id='avatars' and (select public.current_user_id()) is not null);
+create policy "Upload own avatar" on storage.objects for insert to authenticated
+with check (bucket_id='avatars' and name=(select public.current_user_id())::text || '.jpg');
+create policy "Replace own avatar" on storage.objects for update to authenticated
+using (bucket_id='avatars' and name=(select public.current_user_id())::text || '.jpg')
+with check (bucket_id='avatars' and name=(select public.current_user_id())::text || '.jpg');
+
+-- Resolve the usernames already shown on a page in one batch, skipping missing images.
+create function public.profile_avatars(profile_names text[])
+returns table(profile_name text, object_path text)
+language sql stable security definer set search_path = '' as $$
+  select u.name, o.name from public.users u
+    join storage.objects o on o.bucket_id='avatars' and o.name=u.id::text || '.jpg'
+    where (select public.current_user_id()) is not null
+      and u.auth_user_id is not null and u.name=any(profile_names[1:100]);
+$$;
+revoke all on function public.profile_avatars(text[]) from public,anon,authenticated;
+grant execute on function public.profile_avatars(text[]) to authenticated;
+
+create function public.my_plan_page(page_offset integer default 0)
+returns table(item jsonb,organizing boolean,audience text,comment text,day_key text,crowd jsonb)
+language sql stable set search_path = '' as $$
+  select p.*, public.going_summary((p.item->>'id')::uuid) - 'mine'
+  from public.plan_page(null,page_offset) p;
+$$;
+revoke all on function public.my_plan_page(integer) from public,anon,authenticated;
+grant execute on function public.my_plan_page(integer) to authenticated;
 commit;

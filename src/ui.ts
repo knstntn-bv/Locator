@@ -1,4 +1,12 @@
 export const icons = {
+  addEvent: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"/>',
+  people: '<circle cx="8" cy="8" r="4"/><path d="M1 21v-2a7 6 0 0 1 14 0v2M16 5a4 4 0 0 1 0 7m2 3q5 1 5 6"/>',
+  bell: '<path d="M4 17q2-3 2-8a6 6 0 1 1 12 0q0 5 2 8ZM10 20q2 3 4 0"/>',
+  share: '<path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/>',
+  edit: '<path d="M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4"/>',
+  next: '<path d="m9 5 7 7-7 7"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  search: '<circle cx="10" cy="10" r="8"/><path d="m16 16 6 6"/>',
   check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7" r=".8" fill="currentColor" stroke="none"/>',
   warning: '<path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3Z"/><path d="M12 9v5"/><circle cx="12" cy="17" r=".8" fill="currentColor" stroke="none"/>',

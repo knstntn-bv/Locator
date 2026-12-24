@@ -1,6 +1,6 @@
 export const DEFAULT_CATEGORY_ID = '00000000-0000-4000-8000-000000000100';
 export interface ImportedEvent {
-  visibility?: 'public' | 'creator';
+  visibility?: 'public' | 'creator' | 'friends';
   title: string | null; description: string; start_date: string | null; end_date: string | null;
   start_time: string | null; end_time: string | null; timezone: string | null;
   location_name: string | null; address: string | null; category_id: string | null;
@@ -33,7 +33,7 @@ export function parseEvents(text: string, allowDrafts = false): ImportedEvent[] 
     const fail = (field: string, reason: string) => errors.push(`Событие ${index + 1}, ${field}: ${reason}`);
     if (!item || typeof item !== 'object' || Array.isArray(item)) { fail('объект', 'ожидается объект события'); return null; }
     const value = { title: null, start_date: null, end_date: null, latitude: null, longitude: null, location_name: null, address: null, category_id: DEFAULT_CATEGORY_ID, website_url: null, registration_url: null, cost: null, organizer_id: null, description: '', timezone: 'Europe/Moscow', start_time: null, end_time: null, ...item };
-    if ('visibility' in value && !['public', 'creator'].includes(value.visibility)) fail('visibility', 'ожидается public или creator');
+    if ('visibility' in value && !['public', 'friends', 'creator'].includes(value.visibility)) fail('visibility', 'ожидается public, friends или creator');
     for (const key of Object.keys(value)) if (!allowed.includes(key)) fail(key, 'неизвестное поле');
     if (allowDrafts) for (const key of ['title', 'start_date', 'end_date', 'latitude', 'longitude', 'category_id', 'timezone']) { if (typeof value[key] === 'string' && !value[key].trim()) value[key] = null; }
     for (const key of ['title', 'timezone']) if (!(allowDrafts && value[key] === null) && (typeof value[key] !== 'string' || !value[key].trim())) fail(key, 'требуется непустая строка');
