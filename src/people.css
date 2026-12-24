@@ -53,7 +53,8 @@ dialog.people-dialog {
 .person-profile h3 { font-size: 22px; margin-bottom: 14px; }
 .person-profile .person-events { margin-top: 24px; font-size: 20px; text-align: left; }
 .person-profile > .subscribe-button { margin-top: 10px; width: 100%; font-size: 16px; min-height: 44px; }
-.event-organizer button.organizer-name { background: none; border: none; text-align: left; padding: 0; text-decoration: underline; }
+.event-organizer button.organizer-name { background: none; border: none; text-align: left; padding: 0; }
+.organizer-name > span:last-child { text-decoration: underline; }
 @media (max-width: 600px) {
   dialog.people-dialog { --pad: 20px; width: 100%; max-width: 100%; max-height: min(90dvh, var(--viewport-height,100dvh)); margin: auto 0 0; border-radius: 20px 20px 0 0; border: none; padding-bottom: env(safe-area-inset-bottom); }
   dialog.people-dialog:is([data-view=people],[data-view=plans],[data-view=attendees]) { inset: var(--viewport-top, 0px) 0 auto; margin: 0; height: min(100dvh, var(--viewport-height,100dvh)); max-height: 100dvh; border-radius: 0; padding-top: env(safe-area-inset-top); }

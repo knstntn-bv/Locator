@@ -19,5 +19,5 @@ export function avatar(name: string) {
   return a;
 }
 
-export const audienceLabels = { self:'Только я', friends:'Друзья', all:'Все' };
+export const audienceLabels = { self:'Только я', friends:'Друзья', all:'Все', participants:'Участники события' };
 export type Audience = keyof typeof audienceLabels;

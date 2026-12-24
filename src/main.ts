@@ -1,6 +1,7 @@
 import { eventLink, validEventId } from './event-sharing';
 import { openAuth, setupAuth } from './auth';
 import { icon, closeButton } from './ui';
+import { appendOrganizer } from './event-organizer';
 import { setupSubscriptions } from './subscriptions';
 import { subscriptionPublisher } from './subscription-events';
 import { showToast } from './toast';
@@ -333,7 +334,7 @@ const going = setupGoing(details,{
   },
   changed() {
     people?.refresh();
-    if (friendPlans.checked) void refresh(false);
+    if (friendPlans.checked || details.dataset.invitation === 'true') void refresh(false);
   },
   resume: showDetails,
 });
@@ -373,25 +374,6 @@ details.addEventListener('click', event => {
   }
 });
 
-function appendOrganizer(root: HTMLElement, event: Event, showSubscription = true) {
-  if (!event.organizer_id || !client) return;
-  const row = document.createElement('div'); row.className = 'event-organizer';
-  if (!showSubscription) row.classList.add('event-organizer-preview');
-  const name = document.createElement('button'); name.type = 'button'; name.className = 'organizer-name'; name.textContent = 'Загрузка имени…';
-  row.append(icon('person'), name);
-  if (showSubscription) row.append(subscriptions.button(event.organizer_id));
-  root.append(row);
-  void client.rpc('event_organizer_name', { event_id: event.id }).then(({ data, error }) => {
-    // MapLibre keeps popup DOM detached until its marker is opened. Fill it even
-    // while detached, otherwise the loading placeholder remains after opening.
-    name.textContent = error ? 'Не удалось загрузить имя' : data ? `@${data}` : 'Имя не указано';
-    if (data && !error) {
-      name.title = 'Открыть профиль @' + data;
-      name.onclick = () => people?.profile(data);
-    } else name.disabled = true;
-    if (row.isConnected) keepPopupInView();
-  });
-}
 function infoRow(symbol: 'calendar' | 'location', primary: string, secondary = '') {
   const row = document.createElement('div'); row.className = 'event-info';
   const text = document.createElement('div');
@@ -402,6 +384,7 @@ function infoRow(symbol: 'calendar' | 'location', primary: string, secondary = '
 function showDetails(event: Event, revalidate = false) {
   const before = revalidate ? details.querySelector('.dialog-body')?.scrollTop : 0;
   details.dataset.eventId = event.id;
+  details.dataset.invitation = String(event.visibility === 'invite');
   if (!revalidate) setOpenPanel();
   const header = document.createElement('header'); header.className = 'dialog-header';
   const title = document.createElement('h2'); title.id = 'event-details-title'; title.textContent = event.title;
@@ -425,7 +408,11 @@ function showDetails(event: Event, revalidate = false) {
   actions.append(share, favorites.button(event.id)); header.append(title, actions);
   const body = document.createElement('article'); body.className = 'dialog-body';
   if (event.category?.name) { const badge = document.createElement('span'); badge.className = 'category-badge'; badge.textContent = event.category.name; body.append(badge); }
-  if (event.organizer_id) appendOrganizer(body, event, event.event_kind === 'personal');
+  if (event.visibility === 'invite') {
+    const visibility=document.createElement('span');
+    visibility.className='category-badge';visibility.textContent='По приглашению';body.append(' ',visibility);
+  }
+  appendOrganizer(body, event, subscriptions, name => people?.profile(name));
   const facts = document.createElement('section'); facts.className = 'event-facts';
   facts.append(infoRow('calendar', formatEventDates({ ...event, starts_at: null, ends_at: null }), formatEventTime(event).replace(/ \([^)]+\)$/, '')),
     infoRow('location', event.location_name?.trim() || (event.address?.trim() ? 'Место проведения' : 'Место определяется'), event.address?.trim() || ''));

@@ -17,6 +17,7 @@
 import '/src/style.css';
 import { setupGoing, showGoingPreview } from '/src/going.ts';
 import { setupOwnEvents } from '/src/own-events.ts';
+import { appendOrganizer } from '/src/event-organizer.ts';
 import { setupPeople } from '/src/people.ts';
 import { setupProfile } from '/src/profile.ts';
 import { setupSubscriptions } from '/src/subscriptions.ts';
@@ -46,10 +47,17 @@ client.storage = {from(bucket) {
 }};
 const attendees = users.slice(0,7).map((u,i)=>({name:u.name,friend:i<2,comment:i===0?'У входа в 18:00':''}));
 users[0].going=2;
-let read = false, role = 'user', saved;
+let read = false, role = 'user', saved, invitation=null, sent=[];
 const createAt = setupOwnEvents(()=>{});
 client.rpc = (action, args={}) => {
-  if(action==='save_local_events') saved=args.items[0];
+  if(action==='save_event_batch') saved=args.items[0];
+  if(action==='invite_friends') sent=args.recipients;
+  if(action==='answer_invitation') {
+    if(args.operation==='accept') {
+      mine={audience:'participants',comment:''};
+      invitation={invite:true,token:'member',chat:'https://example.org/chat',total:1,names:['lena']};
+    } else if(args.operation==='leave') { mine=null;invitation=null; }
+  }
   const section = args.section;
   const person = users.find(p=>p.id===args.other_id);
   if (action==='change_friendship') person.relation = ({send:'outgoing',accept:'friend'})[args.operation]||'none';
@@ -57,9 +65,13 @@ client.rpc = (action, args={}) => {
   const incoming = users.filter(p=>p.relation==='incoming');
   if (action==='set_going') mine=args.audience_value ? {audience:args.audience_value,comment:args.comment_text} : null;
   const data = {
+    event_organizer_name:args.event_id,
     profile_avatars:uploads.size && args.profile_names?.includes('kostya') ? [{profile_name:'kostya',object_path:'fixture-user.jpg'}] : [],
     shared_event:{status:'available',event},
-    going_summary:args.target_event==='empty'?{mine,total:0,names:[]}:{mine,total:7,names:attendees.slice(0,4).map(u=>u.name)},
+    save_event_batch:'picnic',
+    invitation_people:section==='friends'?users.slice(0,6):section==='pending'?users.filter(p=>sent.includes(p.id)):[],
+    invite_friends:sent,
+    going_summary:invitation?{mine,...invitation}:args.target_event==='empty'?{mine,total:0,names:[]}:{mine,total:7,names:attendees.slice(0,4).map(u=>u.name)},
     going_people:attendees,
     current_user_id:'fixture-user',current_user_role:role,
     social_inbox:{incoming:incoming.length,unread:read?0:incoming.length},
@@ -96,7 +108,8 @@ const menu = ()=>panel.showModal();
 const closeMenu = ()=>panel.close();
 setupProfile(closeMenu);
 document.querySelector('#profile-toggle').onclick=menu;
-const people = setupPeople(setupSubscriptions(()=>{}),{menu,closeMenu,changed(){},event(e){document.querySelector('output').textContent=e.title;}});
+const subscriptions=setupSubscriptions(()=>{});
+const people = setupPeople(subscriptions,{menu,closeMenu,changed(){},event(e){document.querySelector('output').textContent=e.title;}});
 const details=document.createElement('dialog');
 details.className='event-details';
 details.innerHTML='<div class="dialog-body"><h2>Новая оптика</h2><p>Севкабель Порт</p><div id="mark"></div><h3>О событии</h3><p>Выставка фотографии.</p><div id="chain"></div></div>';
@@ -157,6 +170,19 @@ if(location.search.includes('check')) {
     select('.user-event-editor').close();select('.favorites-list').close();await wait(30);
     role='read-only';await createAt(tokyo);role='user';
     check(!select('.user-event-editor[open]'),'read only');
+    await createAt(tokyo);
+    const picnic=select('.user-event-editor[open] form');
+    set(picnic,'title','Пикник');
+    set(picnic,'chat_url','https://example.org/chat');
+    picnic.querySelector('[value=invite]').click();
+    picnic.requestSubmit();
+    await until(()=>select('.invite-row input'),'picker');
+    check(saved.visibility==='invite' && saved.chat_url && sent.length===0,'no automatic invites');
+    await click('.invite-row input');
+    await click('.invite-dialog footer .primary-button');
+    check(sent.length===1 && select('.invite-dialog').innerText.includes('Отозвать'),'invite sent');
+    check(select('.invite-dialog').scrollWidth<=select('.invite-dialog').clientWidth,'picker width');
+    await click('.invite-dialog footer button');
     const source=document.createElement('canvas');
     source.width=600; source.height=300;
     const context=source.getContext('2d');
@@ -197,6 +223,35 @@ if(location.search.includes('check')) {
     decoded.close();
     const pixel=(x,y)=>context.getImageData(x,y,1,1).data;
     check(pixel(128,128)[0]>240 && pixel(128,128)[2]<15 && pixel(0,0)[2]>240,'crop and mask');
+    const body=details.querySelector('.dialog-body');
+    details.showModal();
+    const organizer=(id,kind='personal')=>appendOrganizer(body,
+      {...event,id,organizer_id:id,event_kind:kind},subscriptions,name=>people.profile(name));
+    organizer(null);
+    check(!select('.event-organizer'),'missing organizer');
+    organizer('kostya');
+    await until(()=>select('.organizer-name img'),'organizer picture');
+    const photoNode=select('.organizer-name img');
+    check(photoNode.naturalWidth===512 && photoNode.offsetWidth===40 &&
+      photoNode.closest('button').innerText.includes('@kostya'),'organizer photo and name');
+    check(select('.event-organizer .subscribe-button') && body.scrollWidth<=body.clientWidth+1,'organizer with subscription');
+    select('.event-organizer').remove();
+    organizer('lena','general');
+    await until(()=>select('.organizer-name .people-avatar'),'organizer initial');
+    check(select('.organizer-name .people-avatar').textContent==='L' &&
+      !select('.event-organizer .subscribe-button'),'initial on general event');
+    await click('.organizer-name .people-avatar');
+    check(select('.people-dialog[open] .person-profile')?.innerText.includes('@lena'),'organizer avatar opens profile');
+    select('.people-dialog').close();await wait(30);
+    await click('.organizer-name span:last-child');
+    check(select('.people-dialog[open] .person-profile')?.innerText.includes('@lena'),'organizer name opens profile');
+    select('.people-dialog').close();await wait(30);
+    select('.event-organizer').remove();
+    organizer('long_username_for_layout_testing_123456789');
+    await until(()=>select('.organizer-name .people-avatar'),'long organizer name');
+    check(body.scrollWidth<=body.clientWidth+1,'organizer name overflow');
+    select('.event-organizer').remove();
+    details.close();await wait(30);
     await openEditor();
     await until(()=>!!select('.avatar-current img'),'stored image');
     await pick(picture);
@@ -299,6 +354,27 @@ if(location.search.includes('check')) {
     await confirmChoice('.danger-button');
     check(mine===null && !select('.marked'),'remove mark');
     details.close();await wait(30);
+    invitation={invite:true,pending:'pending',total:0,names:[]};
+    card();await wait(30);
+    check(select('.invite-prompt') && !select('.going-action,.going-chain,.invite-actions a'),'pending privacy');
+    await click('.invite-prompt .primary-button');
+    check(select('.marked').textContent.includes('Участники события') && select('.invite-actions a') && select('.going-chain'),'accepted');
+    await click('.marked');
+    check(!editor.querySelector('fieldset,.going-remove'),'fixed audience');
+    await click('.going-editor footer button');
+    await click('.invite-actions .invite-danger');
+    await confirmChoice('.danger-button');
+    check(!details.open && !invitation,'leave event');
+    invitation={invite:true,host:true,counts:[1,0],total:1,names:['lena'],chat:'https://example.org/chat'};
+    card();await wait(30);
+    await click('.going-action');
+    await click('.going-editor [type=submit]');
+    check(mine.audience==='participants','host mark');
+    await click('.marked');
+    await click('.going-remove');
+    await confirmChoice('.danger-button');
+    check(!mine && select('.invite-manage') && select('.invite-actions a'),'host keeps access');
+    details.close();invitation=null;await wait(30);
     await click('#inbox-toggle');
     await click('.people-row');
     check(read && select('[data-tab=requests]').getAttribute('aria-selected')==='true','notification');

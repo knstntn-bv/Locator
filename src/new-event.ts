@@ -17,13 +17,13 @@ export function prepareNewEvent(form: HTMLFormElement, fields: HTMLElement, poin
   const extra = document.createElement('details');
   extra.className = 'event-extra editor-wide';
   const summary = document.createElement('summary');
-  summary.textContent = 'Время, описание и другие детали';
+  summary.textContent = 'Время, чат и другие детали';
   const grid = document.createElement('div');
   extra.append(summary, grid);
   const label = (name: string) => input(name).closest('label')!;
   grid.append(label('start_time'), label('end_time'), label('timezone'), label('description'),
     label('location_name'), label('address'), fields.querySelector('.geocoding-panel')!,
-    label('latitude'), label('longitude'), label('cost'), label('website_url'), label('registration_url'));
+    label('latitude'), label('longitude'), label('chat_url'), label('cost'), label('website_url'), label('registration_url'));
   const category = label('category_id');
   category.classList.add('editor-wide');
   fields.replaceChildren(label('title'), picker, place, label('start_date'), label('end_date'),

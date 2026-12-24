@@ -19,7 +19,7 @@ export const loadEvents = async () => [event];
 export const client = {
   auth: {
     getSession: async () => ({ data: { session }, error: null }),
-    onAuthStateChange(callback: (event: string, session: unknown) => void) { listeners.push(callback); setTimeout(() => callback('INITIAL_SESSION', session), 0); },
+    onAuthStateChange(callback: (event: string, session: unknown) => void) { listeners.push(callback); setTimeout(() => callback('INITIAL_SESSION', session), 0); return { data: { subscription: { unsubscribe() { const i=listeners.indexOf(callback); if(i>=0) listeners.splice(i,1); } } } }; },
     async signInWithPassword(values: { email: string }) {
       calls.push({ action: 'login', values });
       if (values.email === 'fail@example.test') return { data: { session: null }, error: { code: 'invalid_credentials' } };

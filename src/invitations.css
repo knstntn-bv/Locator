@@ -1,0 +1,33 @@
+.invite-dialog[open] { display:flex; flex-direction:column; gap:16px; width:560px; overflow:hidden; }
+.invite-dialog h2,.invite-dialog h3 { margin:0; }
+.invite-dialog strong { overflow-wrap:anywhere; }
+.invite-dialog > strong { max-height:15vh; overflow:auto; }
+.invite-dialog small,.invite-actions small { font-size:14px; color:var(--muted); line-height:20px; }
+.invite-dialog small:empty { display:none; }
+.invite-body { min-height:0; overflow:auto; overscroll-behavior:contain; }
+.invite-body section+section { margin-top:24px; }
+.invite-body h3 { font-size:18px; padding-bottom:8px; }
+.invite-row,.invite-manage,.invite-dialog footer,.invite-prompt div,.invite-actions a { display:flex; align-items:center; gap:12px; }
+.invite-row { border-bottom:1px solid var(--border); min-height:66px; padding:8px 0; }
+.invite-row strong,.invite-dialog footer button,.invite-prompt button { flex:1; min-width:0; }
+.invite-row button { padding:8px; font-size:14px; }
+.invite-row input { accent-color:var(--accent); }
+label.invite-row { cursor:pointer; }
+.invite-danger { color:#ad3545; }
+.invite-actions,.invite-prompt { display:grid; gap:12px; margin-block:16px; }
+.invite-actions a { justify-content:center; min-height:48px; border:1px solid var(--border); border-radius:12px; font-weight:600; text-decoration:none; }
+.invite-prompt { margin:0; padding:16px; border-radius:16px; background:var(--selected); }
+.invite-prompt strong { color:var(--accent); }
+.invite-prompt button { padding:8px 4px; }
+.invite-manage { text-align:left; padding-inline:10px; }
+.invite-manage small { margin-left:auto; }
+.chat-hint { color:var(--muted); font-size:14px; }
+.event-audience:has([value=invite]:checked) .invite-note { display:block; }
+.event-audience:has([value=friends]:checked) .invite-note { display:none; }
+@media(max-width:600px) {
+  .invite-dialog[open] { box-sizing:border-box; margin:0; inset:var(--viewport-top,0px) 0 auto; width:100%; max-width:100%; height:var(--viewport-height,100dvh); max-height:var(--viewport-height,100dvh); border:0; border-radius:0; padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px)); }
+  .invite-body { flex:1; }
+  .invite-dialog footer button { padding-inline:4px; }
+  .invite-row { gap:8px; }
+  .invite-manage { flex-wrap:wrap; gap:4px; }
+}

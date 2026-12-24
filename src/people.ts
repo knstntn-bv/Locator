@@ -18,7 +18,7 @@ type Person = {
   retry_at: string | null;
 };
 type Notice = {
-  id: string; name: string | null; kind: 'request' | 'accepted' | 'match' | 'changed' | 'deleted';
+  id: string; name: string | null; kind: 'request' | 'accepted' | 'match' | 'changed' | 'deleted' | 'invite' | 'joined' | 'left';
   event_id: string | null; title: string | null;
   created_at: string; read_at: string | null;
 };
@@ -326,6 +326,8 @@ export function setupPeople(subs: ReturnType<typeof setupSubscriptions>, hooks: 
     const messages = {
       request:'Хочет добавить вас в друзья', accepted:'Заявка принята',
       match:'Тоже идёт на событие «'+n.title+'»', changed:'Изменились время или место события «'+n.title+'»',
+      invite:'Приглашает вас на событие «'+n.title+'»', joined:'Подтверждает участие в событии «'+n.title+'»',
+      left:'Больше не участвует в событии «'+n.title+'»',
       deleted:'Событие «'+n.title+'» удалено'
     };
     if (n.name) text.append(el('strong','','@'+n.name));
@@ -427,8 +429,9 @@ export function setupPeople(subs: ReturnType<typeof setupSubscriptions>, hooks: 
       const node = area();
       let group: boolean | undefined;
       const id = selectedEvent.id;
+      const invited = selectedEvent.visibility==='invite';
       void page<Attendee>(node,offset=>db!.rpc('going_people',{target_event:id,page_offset:offset}).abortSignal(signal),person=>{
-        if (person.friend !== group) {
+        if (!invited && person.friend !== group) {
           group = person.friend;
           node.append(el('h3','going-group',group?'Друзья':'Другие пользователи'));
         }

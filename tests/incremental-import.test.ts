@@ -54,3 +54,6 @@ test('preview detects invalid merged date intervals while preserving valid secon
   const precise = { ...snapshot, records: [{ id: 'existing', input: { ...original, start_time: '18:00:10.123456', end_time: '18:00:50.123456' } }] };
   assert.equal(buildImportPlan([identity], precise)[0].error, undefined);
 });
+test('patches cannot set visibility',()=>{
+  assert.throws(()=>parseImportPatches('[{"visibility":"invite"}]'),/visibility/);
+});

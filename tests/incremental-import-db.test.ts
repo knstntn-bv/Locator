@@ -2,7 +2,30 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { PGlite } from '@electric-sql/pglite';
+import { socialFixture } from './social-fixture.ts';
 import { buildImportPlan, parseImportPatches, normalizeIdentity, type ImportSnapshot } from '../src/incremental-import.ts';
+
+for (const mode of ['schema','migrations']) test('import creates public events and preserves audience via '+mode, async t => {
+  const {db,a,login,rows}=await socialFixture(t,mode);
+  await db.query("update users set role='admin' where id=$1",[a]);
+  await login(0);
+  const patch={title:'Picnic',address:'Park',start_date:'2099-01-01',end_date:'2099-01-01',latitude:55,longitude:37};
+  const apply=(operation:object)=>rows("select apply_event_import($1, event_import_snapshot()->>'revision')",JSON.stringify([operation]));
+  await assert.rejects(apply({action:'create',patch:{...patch,visibility:'creator'}}),/protected import field/);
+  await apply({action:'create',patch});
+  const [created]=await rows('select id,visibility from events');
+  assert.equal(created.visibility,'public');
+  const target=String(created.id);
+  for (const audience of ['invite','friends','creator','public']) {
+    await rows('update events set visibility=$1,organizer_id=$2 where id=$3',audience,a,target);
+    const snapshot=(await rows('select event_import_snapshot() as data'))[0].data as ImportSnapshot;
+    assert.ok(!('visibility' in snapshot.records[0].input));
+    const operation={action:'update',target,patch:{...patch,cost:audience}};
+    await assert.rejects(apply({...operation,patch:{...patch,visibility:'public'}}),/protected import field/);
+    await apply(operation);
+    assert.deepEqual(await rows('select visibility,cost from events'),[{visibility:audience,cost:audience}]);
+  }
+});
 
 test('incremental import on PostgreSQL engine: schema, migration, atomicity, preservation and access', async t => {
   const db = new PGlite();
