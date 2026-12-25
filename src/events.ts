@@ -1,3 +1,4 @@
+import { readCategories, readMapEvents } from './data/event-pages';
 import { createClient } from '@supabase/supabase-js';
 
 export interface Event {
@@ -35,32 +36,22 @@ export const client = url && key ? createClient(url, key, {
 
 export async function loadEvents(from: string, until: string, signal: AbortSignal, friendPlans = false): Promise<Event[]> {
   if (!client) throw new Error('Подключите Supabase: заполните .env.local по инструкции в README.');
-  // Return every overlapping event, including long-running ones. Page past the API row cap.
-  const events: Event[] = [];
-  const pageSize = 500;
-  for (let offset = 0; ; offset += pageSize) {
-    const query = client.from('events')
-      .select('id,event_kind,visibility,title,description,start_date,end_date,starts_at,ends_at,timezone,location_name,address,category_id,website_url,registration_url,cost,creator_id,organizer_id,latitude,longitude,category:categories(name)')
-      .eq('in_event_audience', true).eq('is_draft', false).lte('start_date', until).gte('end_date', from);
-    if (friendPlans) query.eq('in_friend_plans',true);
-    const { data, error } = await query.order('start_date').order('id').range(offset, offset + pageSize - 1).abortSignal(signal).returns<Event[]>();
-    if (error) throw new Error('Не удалось загрузить события. Проверьте подключение и SQL-миграции Supabase.');
-    events.push(...data);
-    if (data.length < pageSize) return events;
+  try {
+    return await readMapEvents(client, from, until, signal, friendPlans);
+  } catch {
+    signal.throwIfAborted();
+    throw new Error('Не удалось загрузить события. Проверьте подключение и SQL-миграции Supabase.');
   }
 }
 
 export interface Category { id: string; name: string }
 
-export async function loadCategories(): Promise<Category[]> {
+export async function loadCategories(signal?: AbortSignal): Promise<Category[]> {
   if (!client) throw new Error('Подключите Supabase: заполните .env.local по инструкции в README.');
-  const categories: Category[] = [];
-  const pageSize = 500;
-  for (let offset = 0; ; offset += pageSize) {
-    const { data, error } = await client.from('categories').select('id,name')
-      .order('name').order('id').range(offset, offset + pageSize - 1).returns<Category[]>();
-    if (error) throw new Error('Не удалось загрузить категории. Откройте фильтр ещё раз.');
-    categories.push(...data);
-    if (data.length < pageSize) return categories;
+  try {
+    return await readCategories(client, signal);
+  } catch {
+    signal?.throwIfAborted();
+    throw new Error('Не удалось загрузить категории. Откройте фильтр ещё раз.');
   }
 }

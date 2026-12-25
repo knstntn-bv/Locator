@@ -22,6 +22,7 @@ import { setupPeople } from '/src/people.ts';
 import { setupProfile } from '/src/profile.ts';
 import { setupSubscriptions } from '/src/subscriptions.ts';
 import { client, setFixtureSession } from './backend.ts';
+import { personal, expectSave } from './editor-contracts.js';
 
 const users = ['artem','lena','nikita','sofia','vera','yana','zoya','anna','misha','alisa','anna_k'].map((name,i)=>({
   name,id:name,organized:[2,1,0,0,4,0,7,0,1,2,3][i],relation:i<7?'friend':i===9?'incoming':i===8?'outgoing':'none',
@@ -29,7 +30,7 @@ const users = ['artem','lena','nikita','sofia','vera','yana','zoya','anna','mish
 }));
 const follows = new Set(['artem','vera','anna_k']);
 const event = {id:'sample',title:'Новая оптика',start_date:'2027-01-02',end_date:'2027-01-02',timezone:'Europe/Moscow',starts_at:null,ends_at:null};
-let mine = null;
+let mine = null, delayedPeople, listCalls = 0;
 const uploads = new Map();
 let rejectUpload = false;
 client.storage = {from(bucket) {
@@ -47,16 +48,23 @@ client.storage = {from(bucket) {
 }};
 const attendees = users.slice(0,7).map((u,i)=>({name:u.name,friend:i<2,comment:i===0?'У входа в 18:00':''}));
 users[0].going=2;
-let read = false, role = 'user', saved, invitation=null, sent=[];
+let read = false, role = 'user', saved, savedArgs, invitation=null, sent=[];
 const createAt = setupOwnEvents(()=>{});
 client.rpc = (action, args={}) => {
-  if(action==='save_event_batch') saved=args.items[0];
+  if(action==='save_event_batch') { savedArgs=args; saved=args.items[0]; }
   if(action==='invite_friends') sent=args.recipients;
   if(action==='answer_invitation') {
     if(args.operation==='accept') {
       mine={audience:'participants',comment:''};
       invitation={invite:true,token:'member',chat:'https://example.org/chat',total:1,names:['lena']};
     } else if(args.operation==='leave') { mine=null;invitation=null; }
+  }
+  if (action==='people_with_plans') {
+    ++listCalls;
+    if (delayedPeople) return {abortSignal(signal) {
+      delayedPeople.signal = signal;
+      return delayedPeople.promise;
+    }};
   }
   const section = args.section;
   const person = users.find(p=>p.id===args.other_id);
@@ -90,11 +98,20 @@ client.rpc = (action, args={}) => {
   result.abortSignal = () => result;
   return result;
 };
+let pendingEvents;
 client.from = table => {
   let deleting = false;
+  let requestSignal;
   const query = {
     select:()=>query, order:()=>query, range:()=>query,
-    returns:()=>({data:table==='events'?[{...event,visibility:'public',latitude:55.75,longitude:37.61}]:[]}),
+    abortSignal: signal=>{ signal.throwIfAborted(); requestSignal=signal; return query; },
+    returns:()=>{
+      if (table==='events' && pendingEvents) {
+        pendingEvents.signal=requestSignal;
+        return pendingEvents.promise;
+      }
+      return {data:table==='events'?[{...event,visibility:'public',latitude:55.75,longitude:37.61}]:[]};
+    },
     eq:(_,id)=>{ if(deleting) follows.delete(id); return query; },
     maybeSingle:()=>({data:{id:'fixture-user',name:'kostya'}}),
     upsert:row=>{ follows.add(row.publisher_id); return query; },
@@ -142,6 +159,8 @@ if(location.search.includes('check')) {
     const fitsForm=()=>form.querySelector('.user-event-fields').scrollWidth<=form.clientWidth;
     check(fitsForm() && !form.querySelector('details').open,'compact editor');
     form.requestSubmit();await wait(40);
+    expectSave(savedArgs,null,{...personal,title:'Прогулка',event_kind:'personal',latitude:tokyo.lat,longitude:tokyo.lng,
+      timezone:'Asia/Tokyo',start_date:day,end_date:day});
     check(saved?.title==='Прогулка' && saved.visibility==='creator' && saved.latitude===tokyo.lat &&
       saved.longitude===tokyo.lng && saved.category_id.endsWith('0100') && saved.start_time===null &&
       saved.event_kind==='personal' && saved.end_date===day && saved.organizer_id==='fixture-user','minimal event');
@@ -157,16 +176,56 @@ if(location.search.includes('check')) {
     check(second.elements.timezone.value==='Europe/Moscow' && second.elements.start_date.value==='2030-07-15' &&
       second.elements.end_date.value==='2030-07-16','keep dates');
     check(second.querySelector('.user-event-fields').scrollWidth<=second.clientWidth,'expanded editor');
+    const zone=second.elements.timezone;
+    zone.value='UTC';
+    zone.dispatchEvent(new Event('change',{bubbles:true}));
+    set(second,'longitude','37.62');
+    check(zone.value==='UTC','manual zone survives point change');
+    zone.value='';
+    zone.dispatchEvent(new Event('change',{bubbles:true}));
+    set(second,'longitude','37.61');
+    check(zone.value==='Europe/Moscow','automatic zone restored');
+    check([...second.querySelectorAll('[name]')].every(input=>input.labels?.length),'editor labels');
+    if (innerWidth===390) {
+      await click('.user-event-editor .location-picker-button');
+      await click('.location-picker .edit-actions button:nth-child(2)');
+      check(!select('.location-picker[open]') && second.elements.start_date.value==='2030-07-15' &&
+        second.elements.longitude.valueAsNumber===37.61,'map return');
+    }
     second.requestSubmit();await wait(40);
     check(saved.title===null,'draft');
+    expectSave(savedArgs,null,{...personal,event_kind:'personal',latitude:55.75,longitude:37.61,
+      start_date:'2030-07-15',end_date:'2030-07-16'});
+    pendingEvents=Promise.withResolvers();
     await click('#my-events');
+    await until(()=>pendingEvents.signal,'personal event request');
+    select('.favorites-list').close();
+    await until(()=>pendingEvents.signal.aborted,'closing list aborts request');
+    pendingEvents.resolve({data:[event],error:null});
+    pendingEvents=null;
+    await wait(30);
+    check(!select('.favorites-list .favorite-event-title'),'late page discarded');
+    pendingEvents=Promise.withResolvers();
+    await click('#my-events');
+    await until(()=>pendingEvents.signal,'retry request');
+    pendingEvents.resolve({error:new Error('offline')});
+    pendingEvents=null;
+    await until(()=>select('.favorites-list [role=status] button'),'retry control');
+    await click('.favorites-list [role=status] button');
     await click('.favorites-list .favorite-event-title');
     const existing=select('.user-event-editor[open] form');
     check(existing.elements.visibility.value==='public' && existing.elements.start_date.value===event.start_date,'edit saved event');
-    existing.closest('dialog').close();await wait(30);
+    set(existing,'title','  Правка  ');
+    await click('.user-event-editor .edit-actions button');
+    await click('.confirm-dialog button');
+    check(existing.closest('dialog').open && existing.elements.title.value==='  Правка  ','cancel preserves edits');
+    existing.requestSubmit();await wait(40);
+    expectSave(savedArgs,event.id,{...personal,title:'Правка',visibility:'public',latitude:55.75,longitude:37.61,
+      start_date:event.start_date,end_date:event.end_date});
     await click('.favorites-list > button');
     await until(()=>select('.user-event-editor[open]'),'menu editor');
     check(select('.user-event-editor[open] form').elements.visibility.value==='creator','private from menu');
+    check(!select('.user-event-editor[open] form').elements.title.value,'reopen resets fields');
     select('.user-event-editor').close();select('.favorites-list').close();await wait(30);
     role='read-only';await createAt(tokyo);role='user';
     check(!select('.user-event-editor[open]'),'read only');
@@ -385,6 +444,11 @@ if(location.search.includes('check')) {
     check(dialog.innerText.includes('Организует 2 события') && dialog.innerText.includes('Идёт на 2 события'),'count');
     await click('.people-more');
     check(!select('.people-menu').hidden,'actions');
+    const menuAction = select('.people-menu button');
+    check(document.activeElement===menuAction,'menu focus');
+    menuAction.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
+    check(select('.people-menu').hidden && document.activeElement===select('.people-more'),'escape focus');
+    await click('.people-more');
     await click('.people-menu .people-danger');
     check(!dialog.innerText.includes('@artem'),'remove');
     await click('[data-tab=requests]');
@@ -411,6 +475,31 @@ if(location.search.includes('check')) {
     setFixtureSession(false);
     check(!dialog.open && !dialog.textContent.includes('@alisa'),'session reset');
     setFixtureSession(true);await wait(60);await click('#people-toggle');
+    check(document.activeElement===select('#people-title'),'reopen focus');
+    const scroll = select('.people-scroll');
+    scroll.style.maxHeight='100px';
+    scroll.scrollTop=70;
+    const position = scroll.scrollTop;
+    await click('.people-name');
+    await click('.people-back');
+    check(position>0 && scroll.scrollTop===position && document.activeElement===select('#people-title'),'restore scroll');
+    const activeTab = select('[data-tab=friends]');
+    check(activeTab.tabIndex===0 && select('[data-tab=requests]').tabIndex===-1,'tab order');
+    activeTab.focus();
+    activeTab.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));
+    check(document.activeElement===select('[data-tab=requests]') && activeTab.tabIndex===-1,'tab focus');
+    delayedPeople = Promise.withResolvers();
+    await click('[data-tab=friends]');
+    setFixtureSession(true,'other-user');
+    check(!dialog.open && delayedPeople.signal.aborted,'switch while loading');
+    const pending = delayedPeople;
+    delayedPeople = null;
+    await wait(60);
+    const before = listCalls;
+    await click('#people-toggle');
+    pending.resolve({data:[{...users[0],name:'old_account'}],error:null});
+    await wait(30);
+    check(listCalls===before+1 && !dialog.textContent.includes('old_account'),'stale list or duplicate request');
     document.body.dataset.check='passed-'+innerWidth;
   } catch(e) { document.body.dataset.check='failed-'+e.message; }
 }

@@ -62,3 +62,33 @@ export function confirmAction(title: string, message: string, action = 'Удал
     dialog.showModal(); cancel.focus();
   });
 }
+
+export function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = '') {
+  const node = document.createElement(tag);
+  node.className = cls;
+  node.textContent = text;
+  return node;
+}
+export function button(text: string, action: () => void, cls = '') {
+  const b = el('button', cls, text);
+  b.type = 'button';
+  b.onclick = action;
+  return b;
+}
+
+export function listStatus(text: string, cls = '') {
+  const status = el('p', cls, text);
+  status.setAttribute('role', 'status');
+  return status;
+}
+
+export function retryStatus(status: HTMLElement, message: string, retry: () => void) {
+  status.replaceChildren(message + ' ', button('Повторить', retry));
+}
+
+export function eventTitle(row: HTMLTableRowElement, title: string, open: () => void) {
+  const link = button(title, open, 'favorite-event-title');
+  link.addEventListener('click', event => event.stopPropagation());
+  row.onclick = open;
+  row.insertCell().append(link);
+}
