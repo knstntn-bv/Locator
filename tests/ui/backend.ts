@@ -10,8 +10,8 @@ const event = {
   location_name: 'Набережная', address: 'Москва', latitude: 55.75, longitude: 37.61,
   cost: 'Бесплатно', website_url: null, registration_url: null, is_draft: false, pending_times: {},
 };
-export function setFixtureSession(signedIn: boolean) {
-  session = signedIn ? { user: { id: 'fixture-user', email: 'demo@example.test' } } : null;
+export function setFixtureSession(signedIn: boolean, id = 'fixture-user') {
+  session = signedIn ? { user: { id, email: 'demo@example.test' } } : null;
   listeners.forEach(callback => callback(signedIn ? 'SIGNED_IN' : 'SIGNED_OUT', session));
 }
 export const loadCategories = async () => [category];
@@ -34,7 +34,9 @@ export const client = {
   },
   from(table: string) {
     const query = {
+      abortSignal(signal: AbortSignal) { signal.throwIfAborted(); return query; },
       select() { return query; }, eq() { return query; }, order() { return query; }, range() { return query; }, returns() { return query; },
+      async maybeSingle() { return { data: table === 'event_chats' ? { url: 'https://example.org/chat' } : null, error: null }; },
       delete() { return query; },
       upsert(values: unknown) { calls.push({ action: 'favorite', values }); return query; },
       then(resolve: (result: unknown) => unknown) { return Promise.resolve({ data: table === 'events' ? [event] : [], error: null }).then(resolve); },

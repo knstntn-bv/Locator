@@ -1,3 +1,4 @@
+import { seconds, validateEvents } from './event-editor/validation.ts';
 import { parseEvents, type ImportedEvent } from './events-import.ts';
 export type Patch = Partial<ImportedEvent>;
 export interface ImportRecord { id: string; input: ImportedEvent }
@@ -37,21 +38,13 @@ export function newImport(patch: Patch): ImportedEvent {
 }
 function equivalent(a: unknown, b: unknown, key: string) {
   if (key.endsWith('_time') && typeof a === 'string' && typeof b === 'string') {
-    const seconds = (value: string) => { const parts = value.split(':').map(Number); return parts[0] * 3600 + parts[1] * 60 + (parts[2] ?? 0); };
     return seconds(a) === seconds(b);
   }
   return a === b;
 }
 function validateMerged(value: ImportedEvent): string | undefined {
-  const checked = { ...value };
-  for (const key of ['start_time', 'end_time'] as const) if (checked[key]) checked[key] = checked[key]!.slice(0, 5);
   try {
-    parseEvents(JSON.stringify([{ ...checked, end_time: null }]), true);
-    parseEvents(JSON.stringify([{ ...checked, start_time: null }]), true);
-    if (value.start_date && value.start_date === value.end_date && value.start_time && value.end_time) {
-      const seconds = (time: string) => { const parts = time.split(':').map(Number); return parts[0] * 3600 + parts[1] * 60 + (parts[2] ?? 0); };
-      if (seconds(value.end_time) <= seconds(value.start_time)) return 'Время окончания должно быть позже начала.';
-    }
+    validateEvents([value], true, 'editor');
   } catch (error) { return (error as Error).message; }
 }
 export function buildImportPlan(patches: Patch[], snapshot: ImportSnapshot, choices: (Choice | '')[] = []): PlanRow[] {

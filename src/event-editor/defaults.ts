@@ -1,0 +1,2 @@
+export const DEFAULT_CATEGORY_ID = '00000000-0000-4000-8000-000000000100';
+export const DEFAULT_TIMEZONE = 'Europe/Moscow';

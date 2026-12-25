@@ -1,4 +1,4 @@
-import { listHeader, labelTable } from './ui';
+import { listHeader, labelTable, closeOnBackdrop, button as action, listStatus, retryStatus, eventTitle } from './ui';
 import { client, type Event } from './events';
 import { formatEventDates, formatEventTime } from './event-dates';
 import { showToast } from './toast';
@@ -11,19 +11,15 @@ export function setupFavoriteList(openEvent: (event: Event) => void) {
   document.body.append(dialog);
   let version = 0;
   client?.auth.onAuthStateChange(() => { ++version; dialog.close(); dialog.replaceChildren(); });
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-  });
+  closeOnBackdrop(dialog);
   async function load() {
     if (!client) return;
     const current = ++version;
     const title = document.createElement('h2');
     title.id = 'favorites-title'; title.textContent = 'Избранные события';
-    const status = document.createElement('p'); status.setAttribute('role', 'status'); status.textContent = 'Загружаем избранное…';
-    const close = document.createElement('button'); close.textContent = 'Закрыть'; close.className = 'details-close'; close.onclick = () => dialog.close();
-    dialog.replaceChildren(listHeader(title), status, close); dialog.showModal();
+    const status = listStatus('Загружаем избранное…');
+    const close = action('Закрыть', () => dialog.close(), 'details-close');
+    dialog.replaceChildren(listHeader(title), status, close); if (!dialog.open) dialog.showModal();
     try {
       const events: Event[] = [];
       for (let offset = 0; ; offset += 500) {
@@ -47,11 +43,7 @@ export function setupFavoriteList(openEvent: (event: Event) => void) {
       const body = table.createTBody();
       for (const event of events) {
         const row = body.insertRow();
-        const link = document.createElement('button'); link.className = 'favorite-event-title'; link.textContent = event.title;
-        const open = () => openEvent(event);
-        link.onclick = e => { e.stopPropagation(); open(); };
-        row.onclick = open;
-        row.insertCell().append(link);
+        eventTitle(row, event.title, () => openEvent(event));
         for (const value of [
           [event.location_name, event.address].filter(Boolean).join(', ') || 'Место определяется',
           formatEventDates({ ...event, starts_at: null, ends_at: null }),
@@ -61,7 +53,7 @@ export function setupFavoriteList(openEvent: (event: Event) => void) {
       labelTable(table); scroll.append(table); dialog.insertBefore(scroll, close);
     } catch {
       if (current !== version || !dialog.open) return;
-      status.textContent = 'Не удалось загрузить список. Закройте его и попробуйте ещё раз.';
+      retryStatus(status, 'Не удалось загрузить список.', load);
       showToast('Не удалось загрузить избранные события.', { type: 'error' });
     }
   }
