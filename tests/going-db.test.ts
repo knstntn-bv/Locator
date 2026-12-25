@@ -2,6 +2,30 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { socialFixture } from './social-fixture.ts';
 
+for (const mode of ['schema','migrations']) test('Personal event initializes organizer mark once via '+mode,async t=>{
+  const {a,login,rows}=await socialFixture(t,mode);
+  await login(0);
+  const save=async(visibility:string,kind='personal',id?:string)=>{
+    const item={event_kind:kind,organizer_id:a,title:'Walk',visibility,latitude:55,longitude:37,
+      start_date:'2099-01-01',end_date:'2099-01-01'};
+    const [saved]=await rows('select save_event_batch($1,nullif($2,\'\')::uuid) id',JSON.stringify([item]),id??'');
+    return String(saved.id);
+  };
+  const mine=async(id:string)=>(await rows("select going_summary($1)->'mine' as mark",id))[0].mark;
+  for(const [visibility,audience] of Object.entries({public:'all',friends:'friends',creator:'self',invite:'participants'})){
+    const id=await save(visibility);
+    assert.deepEqual(await mine(id),{audience,comment:''});
+    await rows('select set_going($1,null)',id);
+    await save(visibility,'personal',id);
+    assert.equal(await mine(id),null);
+  }
+  const personal=await save('public');
+  await rows("select set_going($1,'self','private')",personal);
+  await save('friends','personal',personal);
+  assert.deepEqual(await mine(personal),{audience:'self',comment:'private'});
+  assert.equal(await mine(await save('public','general')),null);
+});
+
 for (const mode of ['schema','migrations']) test('Going, map, privacy and notices via '+mode, async t => {
   const { db,ids,a,b,c,login,act,rows } = await socialFixture(t,mode);
   // CURRENT_DATE must follow the same calendar as the fixtures' default event zone.

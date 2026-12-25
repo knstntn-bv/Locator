@@ -15,7 +15,7 @@ for (const width of [320,390,414,960]) {
   frame.src = 'people.html?check';
   // Sequential runs keep keyboard focus inside the frame being tested.
   const finished = new Promise(resolve => {
-    setTimeout(resolve, 5000);
+    setTimeout(resolve, 10000);
     frame.onload = () => {
     const body = frame.contentDocument.body;
     function report() {

@@ -142,8 +142,13 @@ export function setupOwnEvents(changed: () => void) {
             missing.includes('title') ? 'Введите название события.' :
             missing.includes('timezone') ? 'Выберите часовой пояс в деталях события.' :
             missing.length ? 'Проверьте даты и категорию.' : '';
-          hint.textContent = prompt || 'Видимость события — ' +
-            form.querySelector('input[name=visibility]:checked')!.parentElement!.textContent + '.';
+          const markHints:Record<string,string>={
+            creator:'Вашу отметку «Иду» увидите только вы.',
+            friends:'Вашу отметку «Иду» увидят друзья.',
+            public:'Вашу отметку «Иду» увидят все вошедшие пользователи.',
+            invite:'Вашу отметку «Иду» увидят только принявшие приглашение.'
+          };
+          hint.textContent = prompt || markHints[visibility];
           save.textContent = missing.length ? 'В черновики' : 'Создать';
           return;
         }

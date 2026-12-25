@@ -20,6 +20,8 @@ for (const upgrade of [false, true]) test(`subscriptions, roles and event source
   for (const [i, id] of authIds.entries()) await db.query(`insert into auth.users values($1,$2,$3::jsonb)`, [id, `${i}@example.com`, JSON.stringify({name:`User${i}`})]);
   const profiles = (await db.query<{id:string}>('select id from users order by name')).rows.map(row => row.id);
   if (upgrade) {
+    // Reconstruct the pre-030 table without the later personal-event trigger.
+    await db.exec('drop trigger initial_organizer_mark on events');
     await db.exec(`drop function list_my_subscriptions(integer,integer); drop table user_subscriptions; alter table events drop column event_kind;`);
     await db.query(`insert into events(creator_id,organizer_id) values($1,$1),($1,null)`,[profiles[0]]);
     await db.exec(await readFile(new URL('../supabase/migrations/030_user_subscriptions.sql', import.meta.url),'utf8'));

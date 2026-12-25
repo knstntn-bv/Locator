@@ -1,5 +1,5 @@
 -- Cumulative application schema for a NEW Supabase project only.
--- Structure current through: 041_going_people_exclude_self.sql (004 contains seed data only).
+-- Structure current through: 042_initial_organizer_mark.sql (004 contains seed data only).
 -- Requires Supabase Storage (storage.buckets, storage.objects) and service_role for cleanup.
 -- Requires Supabase-provided roles anon and authenticated auth.users, auth.uid() and gen_random_uuid().
 -- Alternative to applying structural migrations, not an additional migration.
@@ -764,6 +764,26 @@ grant execute on function public.people_page(text,text,integer), public.organize
 -- Going marks and internal event notices. All client access goes through scoped RPCs.
 create schema going_private;
 revoke all on schema going_private from public, anon, authenticated;
+
+-- Set the default once, only for the organizer creating their own personal event.
+create function going_private.initial_organizer_mark() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if new.event_kind='personal' and new.organizer_id = public.current_user_id() then
+    insert into public.event_going(event_id,profile_id,audience)
+    values (new.id,new.organizer_id,case new.visibility
+      when 'public' then 'all'
+      when 'friends' then 'friends'
+      when 'creator' then 'self'
+      when 'invite' then 'participants'
+    end);
+  end if;
+  return new;
+end;
+$$;
+revoke all on function going_private.initial_organizer_mark() from public,anon,authenticated;
+create trigger initial_organizer_mark after insert on public.events
+  for each row execute function going_private.initial_organizer_mark();
 
 
 

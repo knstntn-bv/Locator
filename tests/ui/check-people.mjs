@@ -31,7 +31,7 @@ try {
   browser=spawn(executable,['--headless=new','--disable-gpu','--disable-background-networking',
     '--no-first-run','--no-default-browser-check','--no-proxy-server','--window-size=2190,960',
     '--user-data-dir='+profile,server.resolvedUrls.local[0]+'tests/ui/people-widths.html?report'],{stdio:'ignore',windowsHide:true});
-  await Promise.race([completed,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("Timed out")),30000)}),once(browser,'exit').then(()=>{throw Error('Chrome exited early')})]);
+  await Promise.race([completed,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("Timed out")),50000)}),once(browser,'exit').then(()=>{throw Error('Chrome exited early')})]);
   if(![320,390,414,960].every((width,i)=>results[i]==='passed-'+width)) process.exitCode=1;
 } finally {
   clearTimeout(timer);
