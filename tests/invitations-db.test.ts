@@ -102,7 +102,7 @@ for (const mode of ['schema','migrations']) test('Invitation lifecycle via '+mod
   const mark=(audience:string|null)=>db.query("select set_going($1,$2,'note')",[event,audience]);
   const notices=async()=>(await rows('select * from social_notices()')).map(r=>r.kind);
   assert.equal((await summary()).host,true);
-  await mark('participants');
+  assert.deepEqual((await summary()).mine,{audience:'participants',comment:''});
   assert.equal((await send()).length,1);
   await send();
   await login(2);
