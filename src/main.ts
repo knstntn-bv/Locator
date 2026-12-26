@@ -15,6 +15,7 @@ import { setupMarkers } from './map/markers';
 import { setupDetails } from './map/details';
 import { setupLinks } from './map/links';
 import { setupSource } from './map/source';
+import { mapMode } from './map/points';
 import { setupPoint } from './map/point';
 
 setWorkerUrl(workerUrl);
@@ -26,7 +27,9 @@ function setStatus(message: string, hasResults = false) {
   status.classList.toggle('has-results', hasResults);
 }
 
+const mode = mapMode(new URLSearchParams(location.search).get('markers'), import.meta.env.VITE_MAP_MARKERS_MODE);
 const map = new Map({
+  ...(mode === 'dom' ? {} : { fadeDuration: 0 }),
   container: 'map', style: 'https://tiles.openfreemap.org/styles/liberty',
   center: [37.6173, 55.7558], zoom: 11,
 });
@@ -61,12 +64,25 @@ function locateOnOpen() {
   }
 }
 
-map.on('error', () => {
+map.on('error', ({ error }) => {
+  if (import.meta.env.DEV) {
+    console.error('MapLibre', error);
+    if (new URLSearchParams(location.search).has('debugMap')) {
+      let output = document.querySelector<HTMLElement>('#map-debug');
+      if (!output) {
+        output = document.createElement('output');
+        output.id = 'map-debug';
+        output.style.cssText = 'position:fixed;bottom:1rem;left:2%;width:96%;max-height:35vh;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;background:white;color:black;padding:8px;box-sizing:border-box;z-index:9999';
+        document.body.append(output);
+      }
+      const message = String(error?.message || error).replace(/(https?:\/\/[^\s?#]+)[?#][^\s]*/g, '$1');
+      output.textContent = [message, ...output.textContent.split('\n').filter(line => line && line !== message)].slice(0, 3).join('\n');
+    }
+  }
   setStatus('Не удалось загрузить часть карты. Проверьте интернет; события и карта загружаются отдельно.');
 });
 
 const mobileLayout = window.matchMedia('(max-width: 600px)');
-let popupFitVersion = 0;
 function fitViewport() {
   document.documentElement.style.setProperty('--viewport-height', `${window.visualViewport?.height ?? window.innerHeight}px`);
   document.documentElement.style.setProperty('--viewport-top', `${window.visualViewport?.offsetTop ?? 0}px`);
@@ -122,7 +138,7 @@ const card = setupDetails(details, favorites, subscriptions, going, {
 });
 function showDetails(event: Event): void { card.showDetails(event); }
 
-const markers = setupMarkers(map, toolbar, mobileLayout, favorites, {
+const markers = setupMarkers(map, mode, toolbar, mobileLayout, favorites, {
   signedIn: () => !!mapAccount, showDetails, setOpenPanel, pick: point.pick, include: filters.include, setStatus,
 });
 const links = setupLinks(map, {

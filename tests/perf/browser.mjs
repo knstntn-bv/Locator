@@ -16,7 +16,9 @@ const origin = 'http://127.0.0.1:'+server.address().port;
 const profile = await mkdtemp(join(tmpdir(),'locator-perf-'));
 let browser, timer;
 try {
-  const stress = variant==='stress';
+  const stress = variant.startsWith('stress');
+  const entry = /^stress-entry-(dom|clusters|layers)$/.exec(variant)?.[1];
+  if(entry && !['100','500','1500'].includes(rounds)) throw Error('Expected event count 100, 500 or 1500');
   const validation = variant==='validation';
   const script = validation?'':await readFile(new URL(stress?'stress.js':'page.js',import.meta.url),'utf8');
   const files = new Map();
@@ -24,6 +26,7 @@ try {
     const result = await build({
       envDir:false, logLevel:'error',
       define:{'import.meta.env.VITE_SUPABASE_URL':JSON.stringify(origin),
+        'import.meta.env.VITE_MAP_MARKERS_MODE':JSON.stringify(entry ?? 'dom'),
         'import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY':'"local"'},
       plugins:[{name:'perf',enforce:'pre',load(id){
         if(validation && id.endsWith('/src/main.ts'))return "import '../tests/perf/validation.js';";
@@ -31,12 +34,21 @@ try {
           return execFileSync('git',['show','e3ed454:src/location-picker.ts'],{encoding:'utf8'});
       },transform(code,id){
         if(changed && id.endsWith('/src/ui.ts'))return code+'\ndocument.documentElement.dataset.revision="next";';
+        if(stress && id.endsWith('/src/map/markers.ts')) return code
+          .replace('const index = indexEvents(', 'const indexStart=performance.now(); const index = indexEvents(')
+          .replace('const events = [...index.values()];', 'window.trace.index=performance.now()-indexStart; const events = [...index.values()];')
+          .replace('element.tabIndex = 0;', 'element.dataset.key=event.id; element.dataset.run=window.trace.run; element.tabIndex = 0;');
+        if(stress && id.endsWith('/src/map/layers.ts')) return code
+          .replace('const data = points(', 'const pointStart=performance.now(); const data = points(')
+          .replace('const loaded = await Promise.all', 'const iconStart=performance.now(); window.trace.geo=iconStart-pointStart; const loaded = await Promise.all')
+          .replace('if (!source()) map.addSource', 'window.trace.icons=performance.now()-iconStart; if (!source()) map.addSource')
+          .replace('ready = true;', 'window.trace.revision=version; ready = true;');
         if(stress && id.endsWith('/src/main.ts'))
-          return code.replace("'https://tiles.openfreemap.org/styles/liberty'",'{version:8,sources:{},layers:[]}')+'\nwindow.perfMap=map;';
+          return code.replace("'https://tiles.openfreemap.org/styles/liberty'",'{version:8,sources:{},layers:[]}')+'\nwindow.watchMap(map);';
         if(id.endsWith('/src/main.ts') || id.endsWith('/src/location-picker.ts'))
           return code.replace("'https://tiles.openfreemap.org/styles/liberty'",'{version:8,sources:{},layers:[]}');
       }}],
-      build:{write:false,rollupOptions:{output:variant==='current'?{}:{manualChunks(id){
+      build:{write:false,rollupOptions:{output:variant==='current'||stress?{}:{manualChunks(id){
         if(!split)return;
         if(variant.includes('split') && id.includes('/node_modules/maplibre-gl/') && !id.includes('?')) return 'maplibre';
         if(id.includes('/node_modules/@supabase/')) return 'supabase';
@@ -45,7 +57,8 @@ try {
     for(const item of result.output){
       const name=item.fileName;
       let data=item.code??item.source;
-      if(name.endsWith('.html')) data=String(data).replace('<head>','<head><script>'+script+'</script>');
+      const setup=entry?'window.entry='+JSON.stringify({mode:entry,n:Number(rounds)})+';':'';
+      if(name.endsWith('.html')) data=String(data).replace('<head>','<head><script>'+setup+script+'</script>');
       const body=gzipSync(data);
       files.set(changed && name.endsWith('.html')?'changed/'+name:name,body);
       if(item.type==='chunk') console.log(JSON.stringify({name,bytes:Buffer.byteLength(data),gzip:body.length,
@@ -61,8 +74,8 @@ try {
       const start=Number(url.searchParams.get('offset')||0);
       if(![100,500,1500].includes(count)||!Number.isSafeInteger(start)||start<0){res.writeHead(400);res.end();return;}
       const rows=Array.from({length:Math.min(count-start,500)},(_,j)=>({
-        id:String(j+start),title:'Event '+(j+start),category_id:'test',start_date:'2030-01-01',end_date:'2030-01-02',
-        timezone:'Europe/Moscow',latitude:55.75+(j%25)*0.0001,longitude:37.61+(j+start)*0.00001
+        id:String(j+start),category:{name:'Test'},title:'Event '+(j+start),category_id:(j+start)%5===1?'extra':'test',start_date:'2030-01-01',end_date:'2030-01-02',
+        timezone:'Europe/Moscow',latitude:55.75+(j%25)*0.0001,longitude:j+start===0?37.61:37.66+(j+start)*0.00001
       }));
       res.writeHead(200,{'Content-Type':'application/json','Content-Range':'*/'+count,'Cache-Control':'no-store'});
       res.end(JSON.stringify(rows));return;
@@ -90,8 +103,8 @@ try {
   });
   browser=spawn(process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',
     ['--headless=new','--disable-gpu','--enable-unsafe-swiftshader','--disable-background-networking','--no-first-run',
-    '--window-size=1440,960','--user-data-dir='+profile,origin+(stress||validation?'/0/index.html':'/0/admin.html?i=0')],{stdio:'ignore',windowsHide:true});
-  timer=setTimeout(()=>done.reject(Error('timeout')),240000);
+    '--window-size=1440,960','--user-data-dir='+profile,origin+(entry?'/0/index.html':stress||validation?'/0/index.html?markers='+(variant.split('-')[1]||'dom'):'/0/admin.html?i=0')],{stdio:'ignore',windowsHide:true});
+  timer=setTimeout(()=>done.reject(Error('timeout')),stress?600000:240000);
   await done.promise;
 } finally {
   clearTimeout(timer);

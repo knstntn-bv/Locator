@@ -101,7 +101,7 @@ function from(table) {
       return request(action, {range,filters,fields,insert,order,signal}, () => {
         if (insert) { rows.push({...insert,id:id(++serial)}); return null; }
         const selected = rows.filter(row => filters.every(([key,op,value]) => {
-          const field = key === 'in_event_audience' ? row.visibility === 'public' : row[key];
+          const field = key === 'in_event_audience' ? row.visibility === 'public' || (row.visibility === 'invite' && row.invited === current?.id && !!current) : row[key];
           if (op==='not.is') return field!==value;
           if (op==='ilike') return field?.toLowerCase().includes(value.slice(1,-1).replace(/\\(.)/g,'$1').toLowerCase());
           if (field==null && op!=='eq') return false;
