@@ -1,12 +1,30 @@
-import { Map, Marker, NavigationControl, setWorkerUrl } from 'maplibre-gl';
+import type { Marker as MapMarker } from 'maplibre-gl';
+import { showToast } from './toast';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
-setWorkerUrl(workerUrl);
 export function attachLocationPicker(form: HTMLFormElement, container: HTMLElement, editor: HTMLDialogElement) {
   const button = document.createElement('button'); button.type = 'button'; button.className = 'location-picker-button'; button.textContent = 'Указать на карте';
   container.append(button);
-  button.addEventListener('click', () => {
+  button.addEventListener('click', async () => {
+    if (button.hasAttribute('aria-busy') || !editor.open) return;
+    const active = () => editor.open && !button.disabled && form.contains(button) && button.isConnected;
+    button.setAttribute('aria-busy', 'true');
+    let library: typeof import('maplibre-gl');
+    try {
+      library = await import('maplibre-gl');
+    } catch {
+      if (active()) {
+        showToast('Не удалось загрузить карту. Попробуйте ещё раз.', { type: 'error' });
+        button.focus();
+      }
+      return;
+    } finally {
+      button.removeAttribute('aria-busy');
+    }
+    if (!active()) return;
+    const { Map, Marker, NavigationControl, setWorkerUrl } = library;
+    setWorkerUrl(workerUrl);
     const latitude = form.elements.namedItem('latitude') as HTMLInputElement;
     const longitude = form.elements.namedItem('longitude') as HTMLInputElement;
     const valid = latitude.value.trim() !== '' && longitude.value.trim() !== '' && Number.isFinite(Number(latitude.value)) && Math.abs(Number(latitude.value)) <= 90 && Number.isFinite(Number(longitude.value)) && Math.abs(Number(longitude.value)) <= 180;
@@ -22,7 +40,7 @@ export function attachLocationPicker(form: HTMLFormElement, container: HTMLEleme
     actions.append(cancel, apply); dialog.append(heading, hint, canvas, status, actions); document.body.append(dialog); dialog.showModal();
     const map = new Map({ container: canvas, style: 'https://tiles.openfreemap.org/styles/liberty', center: selected ?? [37.6173, 55.7558], zoom: selected ? 15 : 10 });
     map.addControl(new NavigationControl(), 'top-right');
-    let marker: Marker | undefined;
+    let marker: MapMarker | undefined;
     const choose = (point: [number, number]) => {
       selected = [((point[0] + 180) % 360 + 360) % 360 - 180, point[1]];
       if (!marker) {
