@@ -31,7 +31,6 @@ export function setupPoint(map: Map, createAt: ReturnType<typeof setupOwnEvents>
     void createAt(point);
     return true;
   }
-  map.on('click', e => { pick(e.lngLat.wrap()); });
   let epoch = 0;
   function changeSession(signedIn: boolean) {
     const current = ++epoch;

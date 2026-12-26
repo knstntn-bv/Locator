@@ -31,7 +31,7 @@ export default defineConfig({
       // Keep MapLibre and the real marker loop. Remove only the external tile service.
       return code.replace("'https://tiles.openfreemap.org/styles/liberty'", '{version:8,sources:{},layers:[]}')
         .replace('map.addControl(new NavigationControl', 'window.fixtureMap = map; map.addControl(new NavigationControl')
-        .replace('markers = events.map(', "performance.mark('markers-start'); markers = events.map(")
+        .replace('const index = indexEvents(', "performance.mark('markers-start'); const index = indexEvents(")
         .replace('const message = events.length', "performance.measure('markers', 'markers-start'); const message = events.length");
     },
     transformIndexHtml(_, ctx) {

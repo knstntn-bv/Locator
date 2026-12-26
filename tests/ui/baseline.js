@@ -1,4 +1,5 @@
-import { checkMap } from './map-checks.js';
+import { compareClusters } from './cluster-options.js';
+import { checkMap, checkLayers, checkDefault } from './map-checks.js';
 import { fixture } from './admin-backend.js';
 import { adminDraft, adminEdit, expectSave } from './editor-contracts.js';
 
@@ -395,7 +396,7 @@ async function session() {
   await wait(()=>ready() && count()===5,'curator delete');
   assert(!calls('has_pending_image_cleanup').length,'curator cleanup');
   await report('passed-session');
-  location.href='/index.html?size=501&check=map';
+  location.href='/index.html?size=501&check=map&markers=dom';
 }
 
 async function checkEditorWidths() {
@@ -438,10 +439,17 @@ async function map() {
   assert(!$('.maplibregl-marker'),'stale markers');
   $('#start').dispatchEvent(new Event('change'));
   await wait(()=>document.querySelectorAll('.maplibregl-marker').length===rows,'map retry');
+  await checkDefault(import.meta.env.VITE_MAP_MARKERS_MODE,wait,assert);
+  await report('passed-default-'+import.meta.env.VITE_MAP_MARKERS_MODE);
   for (const width of [390,1280]) {
     await checkMap(width,wait,assert);
     await report('passed-map-'+width);
   }
+  for(const mode of ['layers','clusters']) for(const width of [390,1280]){
+    await checkLayers(width,mode,wait,assert);
+    await report('passed-'+mode+'-'+width);
+  }
+  for (const width of [390,1280]) await compareClusters(width,wait,assert,report);
   await checkEditorWidths();
   await report('passed-baseline');
 }

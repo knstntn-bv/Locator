@@ -17,6 +17,7 @@ try {
   const completed = new Promise(resolve=>{done=resolve});
   server = await createServer({
     configFile:'tests/ui/vite.config.ts',
+    define:{'import.meta.env.VITE_MAP_MARKERS_MODE':JSON.stringify(process.argv.includes('--dom')?'dom':'clusters')},
     server:{host:'127.0.0.1',port:5193,hmr:false},
     plugins:[{name:'report',configureServer(server){
     server.middlewares.use('/__check_people',(req,res)=>{
@@ -40,7 +41,7 @@ try {
     '--no-first-run','--no-default-browser-check','--no-proxy-server','--window-size=2190,960',
     '--enable-unsafe-swiftshader','--user-data-dir='+profile,server.resolvedUrls.local[0]+
     (baseline ? 'admin.html?size=501&check=table' : 'tests/ui/people-widths.html?report')],{stdio:'ignore',windowsHide:true});
-  await Promise.race([completed,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("Timed out")),50000)}),once(browser,'exit').then(()=>{throw Error('Chrome exited early')})]);
+  await Promise.race([completed,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("Timed out")),baseline ? 120000 : 50000)}),once(browser,'exit').then(()=>{throw Error('Chrome exited early')})]);
   if(baseline ? !results.includes('passed-baseline') : ![320,390,414,960].every((width,i)=>results[i]==='passed-'+width)) process.exitCode=1;
 } finally {
   clearTimeout(timer);
