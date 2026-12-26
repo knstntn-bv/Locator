@@ -1,11 +1,11 @@
 import { LngLat, type Map as MapLibre, type MapMouseEvent, type FilterSpecification, type GeoJSONSource } from 'maplibre-gl';
-import { categoryPinSvg } from '../category-markers';
+import { categoryPinSvg, pinOutline } from '../category-markers';
 import type { Event } from '../events';
 import { nearestLongitude, points, revisionGuard } from './points';
 import { showToast } from '../toast';
 
 const sourceId = 'eventr-events';
-const ids = ['eventr-selected','eventr-pins','eventr-count','eventr-groups'];
+const ids = ['eventr-selected','eventr-pins','eventr-groups'];
 const empty = points([],0,()=>'');
 
 function canvas(size:number, height = size) {
@@ -56,16 +56,34 @@ export function setupLayers(map:MapLibre, clustered:boolean, hooks:{
       images.add(name);
     }
   }
-  function countImage({id}:{id:string}) {
+  function countImage(id:string) {
     if (!/^eventr-number-\d+$/.test(id)) return;
-    const ctx = canvas(52);
     const count = id.slice('eventr-number-'.length);
-    ctx.font = 'bold ' + Math.min(16, 70/count.length) + 'px Arial';
+    const ctx = canvas(66,58);
+    const outline = new Path2D(pinOutline);
+    // All three tips meet at the geographic anchor. Keep the front pin upright.
+    for (const [angle,color] of [[-0.34,'#52b2a4'],[0.34,'#23877e'],[0,'#105852']] as const) {
+      ctx.save();
+      ctx.translate(33,56);
+      ctx.rotate(angle);
+      ctx.translate(-22,-55);
+      ctx.fillStyle = color;
+      ctx.fill(outline);
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 1.5;
+      ctx.stroke(outline);
+      ctx.beginPath();
+      ctx.arc(22,22,15.5,0,Math.PI*2);
+      ctx.fillStyle = '#fff';
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.font = 'bold ' + Math.min(18, 49/count.length) + 'px Arial';
+    ctx.fillStyle = '#105852';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = 'white';
-    ctx.fillText(count,26,27);
-    register(id,ctx.getImageData(0,0,104,104));
+    ctx.fillText(count,33,24,27);
+    register(id,ctx.getImageData(0,0,ctx.canvas.width,ctx.canvas.height));
   }
   function filter(id:string):FilterSpecification {
     return ['all',['==',['get','revision'],revision],
@@ -85,12 +103,9 @@ export function setupLayers(map:MapLibre, clustered:boolean, hooks:{
       return;
     }
     if (clustered) {
-      map.addLayer({id:ids[3],type:'circle',source:sourceId,
-        filter:filter(ids[3]),
-        paint:{'circle-color':'#105852','circle-radius':23,'circle-stroke-width':2,'circle-stroke-color':'white'}});
       map.addLayer({id:ids[2],type:'symbol',source:sourceId,
         filter:filter(ids[2]),
-        layout:{'icon-image':['concat','eventr-number-',['to-string',['get','point_count']]],
+        layout:{'icon-anchor':'bottom','icon-image':['concat','eventr-number-',['to-string',['get','point_count']]],
           'icon-allow-overlap':true,'icon-ignore-placement':true}});
     }
     for (const active of [false,true]) {
@@ -233,7 +248,7 @@ export function setupLayers(map:MapLibre, clustered:boolean, hooks:{
     }
   }
   map.on('style.load',styleLoaded);
-  map.on('styleimagemissing',countImage);
+  if (clustered) map.setMissingStyleImageResolver(countImage);
   map.on('movestart',cancel);
   map.on('click',click);
   map.on('mousemove',hover);
@@ -245,7 +260,7 @@ export function setupLayers(map:MapLibre, clustered:boolean, hooks:{
     events = new Map();
     byAnchor.clear();
     map.off('style.load',styleLoaded);
-    map.off('styleimagemissing',countImage);
+    if (clustered) map.setMissingStyleImageResolver(null);
     map.off('movestart',cancel);
     map.off('click',click);
     map.off('mousemove',hover);

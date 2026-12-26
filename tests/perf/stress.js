@@ -130,7 +130,7 @@
     const metrics={};
     metrics.open=await measure('open',0,window.trace);
     if(window.entry){
-      if(metrics.open.add!==({dom:0,layers:2,clusters:4})[mode])throw Error('wrong build mode');
+      if(metrics.open.add!==({dom:0,layers:2,clusters:3})[mode])throw Error('wrong build mode');
       return await post({metrics,mode,n,done:true});
     }
     const extra=$('#categories-list input[value=extra]');

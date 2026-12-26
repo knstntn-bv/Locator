@@ -214,12 +214,12 @@ export async function checkLayers(width,mode,wait,assert) {
     const before=fixture.calls.filter(c=>c.action==='events.select').length;
     if(mode==='clusters'){
       map.jumpTo({center,zoom:9});
-      await wait(()=>hit('eventr-groups'),label+'group');
-      const group=hit('eventr-groups').properties;
+      await wait(()=>hit('eventr-groups',0,-35),label+'group');
+      const group=hit('eventr-groups',0,-35).properties;
       await wait(()=>map.hasImage('eventr-number-'+group.point_count),label+'cluster label');
       const children=await source().getClusterLeaves(group.cluster_id,count,0);
       assert(group.point_count===count && new Set(children.map(c=>c.properties.key)).size===count,label+'members');
-      click();
+      click(-35);
       await wait(()=>map.getZoom()>9 && !map.isMoving(),label+'expand');
     }
     assert(before===fixture.calls.filter(c=>c.action==='events.select').length,label+'camera reload');
@@ -228,8 +228,8 @@ export async function checkLayers(width,mode,wait,assert) {
     change();
     await wait(()=>visible() && map.loaded(),label+'fresh data');
     const revision=(await rows())[0].properties.revision;
-    await wait(()=> (mode==='clusters'?hit('eventr-groups'):hit('eventr-pins',0,-24))?.properties.revision===revision,label+'coincident');
-    click(mode==='clusters'?0:-24);
+    await wait(()=> (mode==='clusters'?hit('eventr-groups',0,-35):hit('eventr-pins',0,-24))?.properties.revision===revision,label+'coincident');
+    click(mode==='clusters'?-35:-24);
     await wait(()=>find('.map-list[open] .map-list-items button'),label+'list');
     assert(find('.map-list-items').children.length===count,label+'coincident count');
     find('.map-list-items button').click();
@@ -367,14 +367,14 @@ export async function checkLayers(width,mode,wait,assert) {
       fixture.events.splice(0,fixture.events.length,...expanded);
       map.jumpTo({center,zoom:11});
       change();
-      await wait(()=>hit('eventr-groups')?.properties.point_count===1500 && map.hasImage('eventr-number-1500'),label+'large group');
+      await wait(()=>hit('eventr-groups',0,-35)?.properties.point_count===1500 && map.hasImage('eventr-number-1500'),label+'large group');
       const original=source().getClusterLeaves.bind(source());
       let requests=0;
       source().getClusterLeaves=async (...args)=>{
         if(++requests===1)throw Error('offline');
         return original(...args);
       };
-      click();
+      click(-35);
       await wait(()=>find('.map-list [role=status] button'),label+'retry');
       find('.map-list [role=status] button').click();
       await wait(()=>find('.map-list-items button'),label+'list loaded');
@@ -394,10 +394,10 @@ export async function checkLayers(width,mode,wait,assert) {
       await wait(()=>win.document.activeElement===secondPage,label+'page two focus');
       find('.map-list > button').click();
       map.jumpTo({center,zoom:11});
-      await wait(()=>hit('eventr-groups')?.properties.point_count===1500 && map.loaded(),label+'group after return');
+      await wait(()=>hit('eventr-groups',0,-35)?.properties.point_count===1500 && map.loaded(),label+'group after return');
       const pending=Promise.withResolvers();
       source().getClusterExpansionZoom=()=>pending.promise;
-      click();
+      click(-35);
       fixture.events.splice(0,fixture.events.length,first);
       change();
       pending.resolve(14);

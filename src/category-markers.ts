@@ -20,9 +20,11 @@ export function categoryAppearance(name?: string | null): CategoryAppearance {
   const hue = [...key].reduce((hash, character) => (hash * 31 + character.charCodeAt(0)) >>> 0, 0) % 360;
   return { color: `hsl(${hue} 52% 43%)`, icon: categoryAppearances['событие'].icon };
 }
+export const pinOutline = 'M22 1C10.4 1 1 10.4 1 22c0 14 21 33 21 33s21-19 21-33C43 10.4 33.6 1 22 1Z';
+
 export function categoryPinSvg(name?: string | null): string {
   const { color, icon } = categoryAppearance(name);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="44" height="56" viewBox="0 0 44 56" aria-hidden="true" focusable="false"><path d="M22 1C10.4 1 1 10.4 1 22c0 14 21 33 21 33s21-19 21-33C43 10.4 33.6 1 22 1Z" fill="${color}" stroke="#fff" stroke-width="1.5"/><circle cx="22" cy="22" r="15.5" fill="#fff"/><g transform="translate(10 10)" fill="none" stroke="${color}" color="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icon}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="44" height="56" viewBox="0 0 44 56" aria-hidden="true" focusable="false"><path d="${pinOutline}" fill="${color}" stroke="#fff" stroke-width="1.5"/><circle cx="22" cy="22" r="15.5" fill="#fff"/><g transform="translate(10 10)" fill="none" stroke="${color}" color="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icon}</g></svg>`;
 }
 export function createCategoryMarker(title: string, category?: string | null): HTMLElement {
   const element = document.createElement('div'); element.className = 'event-marker';
