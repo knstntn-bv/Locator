@@ -33,6 +33,7 @@ export async function compareClusters(width,wait,assert,report) {
           const p=f.properties;
           const point=map.project(f.geometry.coordinates);
           if(p.cluster){
+            point.y-=35;
             grouped+=p.point_count;
             const leaves=await source.getClusterLeaves(p.cluster_id,100,0);
             members.push(...leaves.map(l=>l.properties.key));
