@@ -187,7 +187,11 @@ if(location.search.includes('check')) {
     check(zone.value==='Europe/Moscow','automatic zone restored');
     check([...second.querySelectorAll('[name]')].every(input=>input.labels?.length),'editor labels');
     if (innerWidth===390) {
-      await click('.user-event-editor .location-picker-button');
+      const pickerButton = select('.user-event-editor .location-picker-button');
+      pickerButton.click();
+      pickerButton.click();
+      await until(()=>select('.location-picker[open] .edit-actions button:nth-child(2):enabled'),'map picker loaded');
+      check(document.querySelectorAll('.location-picker[open]').length===1,'single map picker');
       await click('.location-picker .edit-actions button:nth-child(2)');
       check(!select('.location-picker[open]') && second.elements.start_date.value==='2030-07-15' &&
         second.elements.longitude.valueAsNumber===37.61,'map return');
