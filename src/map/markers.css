@@ -1,10 +1,6 @@
-.map-list-trigger, .map-list button {
+.map-list button {
   background:white; color:var(--accent-dark); border:0; border-radius:12px;
   min-height:44px; padding:10px 14px; cursor:pointer; font:inherit;
-}
-.map-list-trigger {
-  position:fixed; z-index:2; left:16px; bottom:calc(32px + env(safe-area-inset-bottom, 0px));
-  box-shadow:var(--shadow); font-size:14px; font-weight:600;
 }
 .map-list { width:min(440px,94vw); border:none; border-radius:20px; padding:18px; color:inherit; }
 .map-list[open] { display:flex; flex-direction:column; max-height:80dvh; }
@@ -15,6 +11,3 @@
 .map-list-items small { display:block; color:#465961; margin-top:4px; }
 .map-list > button { background:var(--accent-dark); color:white; }
 .map-list > button:hover { background:#105852; }
-@media(max-width:600px) {
-  .has-preview .map-list-trigger { bottom:calc(var(--preview-height,200px) + 84px + env(safe-area-inset-bottom, 0px)); }
-}

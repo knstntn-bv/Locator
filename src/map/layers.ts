@@ -1,5 +1,5 @@
 import { LngLat, type Map as MapLibre, type MapMouseEvent, type FilterSpecification, type GeoJSONSource } from 'maplibre-gl';
-import { categoryPinSvg, pinOutline } from '../category-markers';
+import { categoryAppearance, categoryPinSvg, pinOutline } from '../category-markers';
 import type { Event } from '../events';
 import { nearestLongitude, points, revisionGuard } from './points';
 import { showToast } from '../toast';
@@ -38,9 +38,23 @@ export function setupLayers(map:MapLibre, clustered:boolean, hooks:{
 }) {
   const options = new URLSearchParams(location.search);
   const radius = [40,50,60].find(n=>String(n)===options.get('radius')) ?? 50;
-  const maxZoom = options.get('clusterZoom')==='14'?14:16;
+  const maxZoom = Math.ceil(map.getMaxZoom());
   const cache = new Map<string,{name:string; data:Promise<ImageData>}>();
   const images = new Set<string>();
+  // Keep codes stable across filters and style reloads. Zero denotes a mixed group.
+  const categoryCodes = new Map<string,number>();
+  const colors = [''];
+  function categoryCode(event:Event) {
+    const name = event.category?.name ?? '';
+    const key = event.category_id + ':' + name;
+    let code = categoryCodes.get(key);
+    if (code === undefined) {
+      code = colors.length;
+      categoryCodes.set(key,code);
+      colors.push(categoryAppearance(name).color);
+    }
+    return code;
+  }
   const action = revisionGuard();
   let events = new Map<string,Event>();
   const byAnchor = new Map<string,string[]>();
@@ -57,18 +71,24 @@ export function setupLayers(map:MapLibre, clustered:boolean, hooks:{
     }
   }
   function countImage(id:string) {
-    if (!/^eventr-number-\d+$/.test(id)) return;
-    const count = id.slice('eventr-number-'.length);
+    const match = /^eventr-number-(\d+)-(\d+)$/.exec(id);
+    if (!match) return;
+    const [,code,count] = match;
+    const base = colors[Number(code)];
     const ctx = canvas(66,58);
     const outline = new Path2D(pinOutline);
     // All three tips meet at the geographic anchor. Keep the front pin upright.
-    for (const [angle,color] of [[-0.34,'#52b2a4'],[0.34,'#23877e'],[0,'#105852']] as const) {
+    for (const [angle,color,tint] of [[-0.34,'#52b2a4',0.44],[0.34,'#23877e',0.22],[0,'#105852',0]] as const) {
       ctx.save();
       ctx.translate(33,56);
       ctx.rotate(angle);
       ctx.translate(-22,-55);
-      ctx.fillStyle = color;
+      ctx.fillStyle = base || color;
       ctx.fill(outline);
+      if (base && tint) {
+        ctx.fillStyle = `rgba(255,255,255,${tint})`;
+        ctx.fill(outline);
+      }
       ctx.strokeStyle = '#fff';
       ctx.lineWidth = 1.5;
       ctx.stroke(outline);
@@ -79,10 +99,14 @@ export function setupLayers(map:MapLibre, clustered:boolean, hooks:{
       ctx.restore();
     }
     ctx.font = 'bold ' + Math.min(18, 49/count.length) + 'px Arial';
-    ctx.fillStyle = '#105852';
+    ctx.fillStyle = base || '#105852';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(count,33,24,27);
+    if (base) {
+      ctx.fillStyle = 'rgba(0,0,0,0.32)';
+      ctx.fillText(count,33,24,27);
+    }
     register(id,ctx.getImageData(0,0,ctx.canvas.width,ctx.canvas.height));
   }
   function filter(id:string):FilterSpecification {
@@ -105,7 +129,9 @@ export function setupLayers(map:MapLibre, clustered:boolean, hooks:{
     if (clustered) {
       map.addLayer({id:ids[2],type:'symbol',source:sourceId,
         filter:filter(ids[2]),
-        layout:{'icon-anchor':'bottom','icon-image':['concat','eventr-number-',['to-string',['get','point_count']]],
+        layout:{'icon-anchor':'bottom','icon-image':['concat','eventr-number-',
+          ['to-string',['case',['==',['get','categoryMin'],['get','categoryMax']],['get','categoryMin'],0]],
+          '-',['to-string',['get','point_count']]],
           'icon-allow-overlap':true,'icon-ignore-placement':true}});
     }
     for (const active of [false,true]) {
@@ -139,14 +165,16 @@ export function setupLayers(map:MapLibre, clustered:boolean, hooks:{
         names.set(category,icon.name);
       }
       return names.get(category)!;
-    });
+    },clustered?categoryCode:undefined);
     try {
       const loaded = await Promise.all([...pending].map(async icon=>({name:icon.name,data:await icon.data})));
       if (version!==revision) return;
       for (const icon of loaded) register(icon.name,icon.data);
       if (!source()) map.addSource(sourceId,{type:'geojson',data:empty,cluster:clustered,
-        clusterRadius:radius,clusterMaxZoom:maxZoom,maxzoom:18,
-        clusterProperties:{revision:['max',['get','revision']]}});
+        // MapLibre requires the source ceiling to exceed the last clustered zoom.
+        clusterRadius:radius,clusterMaxZoom:maxZoom,maxzoom:maxZoom+1,
+        clusterProperties:{revision:['max',['get','revision']],
+          categoryMin:['min',['get','category']],categoryMax:['max',['get','category']]}});
       await source()!.setData(data);
       if (version!==revision) return;
       syncLayers();
@@ -234,6 +262,10 @@ export function setupLayers(map:MapLibre, clustered:boolean, hooks:{
       if (result.size!==count) throw Error();
       return [...result.values()];
     };
+    if (map.getZoom() >= map.getMaxZoom()) {
+      hooks.group(count,read);
+      return;
+    }
     try {
       const zoom = await source()!.getClusterExpansionZoom(id);
       if (!active()) return;

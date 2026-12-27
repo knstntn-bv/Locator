@@ -1,9 +1,26 @@
+function checkToolbar(win,assert){
+  const buttons=[...win.document.querySelectorAll('.toolbar-actions button')];
+  assert(buttons.length===4 && buttons.every(b=>b.offsetWidth===44 && b.offsetHeight===44 &&
+    b.getBoundingClientRect().right<=win.innerWidth && b.querySelector('svg')), 'toolbar '+win.innerWidth);
+  assert(win.document.querySelector('h1').getBoundingClientRect().right<=buttons[0].getBoundingClientRect().left,'toolbar overlap');
+}
+
 export async function checkDefault(mode,wait,assert) {
   const iframe=document.createElement('iframe');
   iframe.width=390;
   iframe.height=790;
   document.body.append(iframe);
   try {
+    const html=await (await fetch('/index.html')).text();
+    const shell=new DOMParser().parseFromString(html,'text/html');
+    shell.querySelectorAll('script').forEach(node=>node.remove());
+    iframe.width=320;
+    iframe.srcdoc='<!doctype html>'+shell.documentElement.outerHTML;
+    await new Promise(resolve=>iframe.onload=resolve);
+    checkToolbar(iframe.contentWindow,assert);
+    assert(iframe.contentDocument.querySelector('#map-loading').offsetHeight>0,'loading before JS');
+    iframe.removeAttribute('srcdoc');
+    iframe.width=390;
     for(const shared of [false,true]){
       const id='00000000-0000-4000-8000-000000001001';
       iframe.src='/index.html'+(shared?'?event='+id:'');
@@ -12,6 +29,7 @@ export async function checkDefault(mode,wait,assert) {
       const find=s=>win.document.querySelector(s);
       await wait(()=>win.fixtureMap && win.fixture && find('#result-count').textContent,'default data');
       const {fixture,fixtureMap:map}=win;
+      assert(!find('#map-loading') && !find('.toolbar-actions').inert,'toolbar ready');
       const ids=fixture.events.filter(e=>e.visibility==='public').map(e=>e.id);
       if(shared)await wait(()=>find('dialog[open][data-event-id]')?.dataset.eventId===id,'default link');
       if(mode==='dom'){
@@ -186,6 +204,7 @@ export async function checkLayers(width,mode,wait,assert) {
         await new Promise(resolve=>setTimeout(resolve,100));
         await wait(()=>win.innerWidth===size && find(size<=600?'.mobile-event-preview .popup-title':'.maplibregl-popup .popup-title'),label+'resize '+size+' '+win.innerWidth+' '+find('.popup-title')?.parentElement.parentElement.className);
         assert(find('.event-preview').scrollWidth<=find('.event-preview').clientWidth+1,label+'overflow');
+        checkToolbar(win,assert);
       }
     }
     map.setStyle({version:8,sources:{},layers:[]},{diff:false});
@@ -216,7 +235,8 @@ export async function checkLayers(width,mode,wait,assert) {
       map.jumpTo({center,zoom:9});
       await wait(()=>hit('eventr-groups',0,-35),label+'group');
       const group=hit('eventr-groups',0,-35).properties;
-      await wait(()=>map.hasImage('eventr-number-'+group.point_count),label+'cluster label');
+      assert(group.categoryMin===group.categoryMax,label+'single category');
+      await wait(()=>map.hasImage('eventr-number-'+group.categoryMin+'-'+group.point_count),label+'cluster label');
       const children=await source().getClusterLeaves(group.cluster_id,count,0);
       assert(group.point_count===count && new Set(children.map(c=>c.properties.key)).size===count,label+'members');
       click(-35);
@@ -224,11 +244,15 @@ export async function checkLayers(width,mode,wait,assert) {
     }
     assert(before===fixture.calls.filter(c=>c.action==='events.select').length,label+'camera reload');
     for(const event of fixture.events) [event.longitude,event.latitude]=center;
-    map.jumpTo({center,zoom:mode==='clusters'?11:17});
+    map.jumpTo({center,zoom:mode==='clusters'?map.getMaxZoom():17});
     change();
     await wait(()=>visible() && map.loaded(),label+'fresh data');
     const revision=(await rows())[0].properties.revision;
     await wait(()=> (mode==='clusters'?hit('eventr-groups',0,-35):hit('eventr-pins',0,-24))?.properties.revision===revision,label+'coincident');
+    if(mode==='clusters'){
+      assert(map.getZoom()===22 && hit('eventr-groups',0,-35).properties.point_count===count &&
+        !hit('eventr-pins',0,-24),label+'stack at maximum zoom');
+    }
     click(mode==='clusters'?-35:-24);
     await wait(()=>find('.map-list[open] .map-list-items button'),label+'list');
     assert(find('.map-list-items').children.length===count,label+'coincident count');
@@ -269,6 +293,30 @@ export async function checkLayers(width,mode,wait,assert) {
     await wait(()=>visible() && map.loaded(),label+'rapid categories');
     assert((await rows()).length===count && !operations.length &&
       fixture.calls.filter(c=>c.action==='events.select').length===before+21,label+'rapid category data');
+    if(mode==='clusters'){
+      const original=first.category_id;
+      const group=()=>hit('eventr-groups',0,-35)?.properties;
+      const checkColor=async (size,mixed,rgb)=>{
+        await wait(()=>visible() && map.loaded() && group()?.point_count===size &&
+          (group().categoryMin!==group().categoryMax)===mixed,label+'category group '+size);
+        const code=mixed?0:group().categoryMin;
+        const image=map.getImage('eventr-number-'+code+'-'+size).data;
+        const offset=4*(10*image.width+66);
+        assert(image.data.slice(offset,offset+3).join()===rgb,label+'front pin color '+rgb);
+      };
+      map.jumpTo({center,zoom:11});
+      first.category_id='concert';
+      change();
+      await checkColor(count,true,'16,88,82');
+      const concert=find('#categories-list input[value=concert]');
+      concert.click();
+      await checkColor(count-1,false,'100,116,139');
+      concert.click();
+      await checkColor(count,true,'16,88,82');
+      first.category_id=original;
+      change();
+      await checkColor(count,false,'100,116,139');
+    }
     const navigate=id=>{
       win.history.pushState(null,'','?markers='+mode+'&event='+id);
       win.dispatchEvent(new win.PopStateEvent('popstate'));
@@ -287,12 +335,16 @@ export async function checkLayers(width,mode,wait,assert) {
     change();
     await wait(()=>fixture.calls.some(c=>c.waiting),label+'pending');
     assert(!visible() && !find('.map-list-items button') && !find('#result-count').textContent &&
-      find('.map-list-trigger').hidden && !find('.popup-title'),label+'stale');
+      find('.map-list-trigger').disabled && !find('.popup-title'),label+'stale');
     await new Promise(resolve=>map.once('render',resolve));
     assert(!map.queryRenderedFeatures({layers:['eventr-pins','eventr-selected']}).length,label+'first cleared frame');
     const pendingWrites=writes.length;
     fixture.role('admin');
     await wait(()=>visible() && !find('.create-at-point').hidden,label+'login');
+    for(const selector of ['.create-at-point button','.maplibregl-ctrl-zoom-in','.maplibregl-ctrl-zoom-out']){
+      const b=find(selector);
+      assert(b.offsetWidth===44 && b.offsetHeight===44,label+selector+' '+b.offsetWidth+'x'+b.offsetHeight);
+    }
     assert(writes.length===pendingWrites+1 && writes.at(-1)>0,label+'duplicate session reset');
     release();
     const requestsBeforeFriends=fixture.calls.filter(c=>c.action==='events.select').length;
@@ -306,7 +358,8 @@ export async function checkLayers(width,mode,wait,assert) {
     assert((await rows()).length===count &&
       fixture.calls.filter(c=>c.action==='events.select').length===requestsBeforeFriends+2,label+'friend requests');
     map.jumpTo({center,zoom:17});
-    await wait(()=>hit('eventr-pins',0,-24),label+'after switch');
+    await wait(()=>mode==='clusters'?hit('eventr-groups',0,-35)?.properties.point_count===count:
+      hit('eventr-pins',0,-24),label+'after switch');
     find('.map-list-trigger').click();
     await wait(()=>find('.map-list-items button'),label+'signed in list');
     find('.map-list-items button').click();
@@ -367,7 +420,7 @@ export async function checkLayers(width,mode,wait,assert) {
       fixture.events.splice(0,fixture.events.length,...expanded);
       map.jumpTo({center,zoom:11});
       change();
-      await wait(()=>hit('eventr-groups',0,-35)?.properties.point_count===1500 && map.hasImage('eventr-number-1500'),label+'large group');
+      await wait(()=>hit('eventr-groups',0,-35)?.properties.point_count===1500,label+'large group');
       const original=source().getClusterLeaves.bind(source());
       let requests=0;
       source().getClusterLeaves=async (...args)=>{
@@ -416,12 +469,12 @@ export async function checkLayers(width,mode,wait,assert) {
     fixture.events.length=0;
     change();
     await wait(()=>find('#status').textContent.includes('нет.'),label+'empty result');
-    assert(!visible() && find('.map-list-trigger').hidden,label+'empty result hidden');
+    assert(!visible() && find('.map-list-trigger').disabled,label+'empty result disabled');
     blocked();
     fixture.fail('events.select');
     change();
     await wait(()=>find('#status').textContent.includes('Не удалось'),label+'error');
-    assert(!visible() && find('.map-list-trigger').hidden,label+'empty index');
+    assert(!visible() && find('.map-list-trigger').disabled,label+'empty index');
     const attempts=()=>fixture.calls.filter(c=>c.action==='events.select').length;
     const failed=attempts();
     fixture.events.push(first);

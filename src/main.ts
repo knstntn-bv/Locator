@@ -5,7 +5,6 @@ import { setupFavorites } from './favorites';
 import { Map, NavigationControl, GeolocateControl, setWorkerUrl } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import './style.css';
 import { setupGoing } from './going';
 import { setupPeople } from './people';
 import { client, type Event } from './events';
@@ -28,6 +27,8 @@ function setStatus(message: string, hasResults = false) {
 }
 
 const mode = mapMode(new URLSearchParams(location.search).get('markers'), import.meta.env.VITE_MAP_MARKERS_MODE);
+if (mode === 'dom') toolbar.querySelector('.map-list-trigger')?.remove();
+const loading = document.querySelector('#map-loading')!;
 const map = new Map({
   ...(mode === 'dom' ? {} : { fadeDuration: 0 }),
   container: 'map', style: 'https://tiles.openfreemap.org/styles/liberty',
@@ -65,6 +66,7 @@ function locateOnOpen() {
 }
 
 map.on('error', ({ error }) => {
+  loading.remove();
   if (import.meta.env.DEV) {
     console.error('MapLibre', error);
     if (new URLSearchParams(location.search).has('debugMap')) {
@@ -164,5 +166,6 @@ client?.auth.onAuthStateChange((_, session) => {
   links.reset();
   source.changeSession(mapReady, !going.resuming());
 });
-map.on('load', () => { mapReady = true; void refresh(); });
+toolbar.querySelector('.toolbar-actions')!.removeAttribute('inert');
+map.on('load', () => { loading.remove(); mapReady = true; void refresh(); });
 locateOnOpen();
