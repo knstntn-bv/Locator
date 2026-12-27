@@ -14,11 +14,12 @@ export function indexEvents(rows: Event[], include: (event: Event) => boolean) {
   return events;
 }
 
-export function points(events: Iterable<Event>, revision: number, image: (event:Event)=>string): FeatureCollection<Point> {
+export function points(events: Iterable<Event>, revision: number, image: (event:Event)=>string,
+  category?: (event:Event)=>number): FeatureCollection<Point> {
   return { type: 'FeatureCollection', features: Array.from(events, event => ({
     type: 'Feature', id: event.id,
     geometry: { type: 'Point', coordinates: [event.longitude, event.latitude] },
-    properties: { key: event.id, pin: image(event), revision }
+    properties: { key: event.id, pin: image(event), revision, ...(category && {category:category(event)}) }
   })) };
 }
 

@@ -34,9 +34,23 @@ small, .hint { font-size: 14px; line-height: 1.45; color: var(--muted); }
 .ui-icon { display: inline-flex; flex: 0 0 24px; width: 24px; height: 24px; color: var(--accent); }
 .ui-icon svg { width: 100%; height: 100%; }
 #map { position: fixed; inset: 0; }
+#map-loading {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  display: flex; align-items: center; gap: 10px; white-space: nowrap;
+  padding: 12px 18px; border-radius: 24px; background: white; box-shadow: var(--shadow);
+  font-size: 14px; color: var(--accent-dark); pointer-events: none;
+}
+#map-loading::before {
+  content: ''; width: 18px; height: 18px; border: 2px solid var(--selected);
+  border-top-color: var(--accent); border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #map-loading::before { animation: map-spin .8s linear infinite; }
+}
+@keyframes map-spin { to { transform: rotate(1turn); } }
 .map-toolbar { position: fixed; inset: 0 0 auto; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(24px + env(safe-area-inset-top, 0px)) 24px 12px; pointer-events: none; }
 .map-toolbar h1 { margin: 0; color: var(--accent-dark); font-size: 32px; line-height: 1; letter-spacing: -1px; text-shadow: 0 0 3px white, 0 0 6px white, 1px 1px 2px white, -1px -1px 2px white; }
-.toolbar-actions { display: flex; gap: 8px; pointer-events: auto; }
+.toolbar-actions { display: flex; flex: none; gap: 8px; pointer-events: auto; }
 .toolbar-button { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: var(--accent); background: white; box-shadow: var(--shadow); }
 .toolbar-button svg { width: 24px; height: 24px; }
 .toolbar-button[aria-expanded=true] { background: var(--selected); }
@@ -97,7 +111,9 @@ body:has(dialog:modal) { overflow: hidden; }
 .event-marker.is-selected { filter: drop-shadow(0 0 7px #176b7377); }
 .event-marker:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; border-radius: 22px 22px 8px 8px; }
 .maplibregl-ctrl-group { border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
-.maplibregl-ctrl-group button { width: 44px; height: 44px; }
+#map .maplibregl-ctrl-group button, .maplibregl-ctrl-group button {
+  box-sizing: border-box; flex: none; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0;
+}
 .maplibregl-ctrl-bottom-right { right: 14px; }
 .event-details { width: 560px; padding: 0; }
 .event-details[open] { display: flex; flex-direction: column; }

@@ -8,6 +8,7 @@ const users = ['admin','curator','user'].map((role, i) => ({
   created_at: '2026-01-01T00:00:00Z',
 }));
 const categories = [{ id: DEFAULT_CATEGORY_ID, name: 'Событие' }];
+if(params.get('markers')==='clusters') categories.push({id:'concert',name:'Концерт'});
 const map = !location.pathname.endsWith('admin.html');
 let current = map ? null : users.find(u => u.role === (params.get('role') ?? 'admin'));
 let serial = 1000;
@@ -120,7 +121,7 @@ function from(table) {
         });
         const result = fields === '*' ? selected : selected.map(row =>
           Object.fromEntries(fields.split(',').map(key => key.startsWith('category:')
-            ? ['category', {name: categories[0].name}] : [key,row[key]])));
+            ? ['category', {name: categories.find(c=>c.id===row.category_id)?.name}] : [key,row[key]])));
         return single ? result[0] : result;
       }).then(resolve,reject);
     },

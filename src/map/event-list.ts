@@ -11,7 +11,8 @@ export function setupMapList(show: (event:Event)=>void, prepare:()=>void) {
   dialog.setAttribute('aria-labelledby',title.id);
   const items = el('div','map-list-items');
   const status = listStatus('');
-  const trigger = button('', () => {
+  const trigger = document.querySelector<HTMLButtonElement>('.map-list-trigger')!;
+  trigger.onclick = () => {
     if (!previous) return open('События на карте', events.size, async () => [...events.values()]);
     prepare();
     dialog.showModal();
@@ -19,32 +20,31 @@ export function setupMapList(show: (event:Event)=>void, prepare:()=>void) {
     previous.focus({preventScroll:true});
     previous = undefined;
     label();
-  }, 'map-list-trigger');
-  trigger.hidden = true;
-  trigger.setAttribute('aria-haspopup','dialog');
+  };
   dialog.append(title, items, status, button('Закрыть',()=>dialog.close()));
   closeOnBackdrop(dialog);
-  document.body.append(trigger,dialog);
+  document.body.append(dialog);
   let events = new Map<string,Event>();
   let previous: HTMLButtonElement | undefined;
   let top = 0;
   const guard = revisionGuard();
   function label() {
-    trigger.textContent = previous ? 'Назад к списку' : 'События на карте (' + events.size + ')';
+    trigger.title = previous ? 'Назад к списку' : 'События на карте (' + events.size + ')';
+    trigger.setAttribute('aria-label',trigger.title);
   }
   dialog.onclose = () => {
     if (dialog.open) return;
     guard.invalidate();
     if (!previous) {
       items.replaceChildren();
-      if (!trigger.hidden && !document.querySelector('dialog[open]')) trigger.focus();
+      if (!trigger.disabled && !document.querySelector('dialog[open]')) trigger.focus();
     }
   };
   function reset(next = new Map<string,Event>()) {
     guard.invalidate();
     events = next;
     previous = undefined;
-    trigger.hidden = !events.size;
+    trigger.disabled = !events.size;
     label();
     dialog.close();
     items.replaceChildren();
