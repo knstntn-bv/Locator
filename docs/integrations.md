@@ -9,6 +9,7 @@ MapLibre GL JS рисует карту и метки, OpenFreeMap поставл
 в Supabase, отдельно от поставщика подложки.
 
 Геокодирование не входит в эту связку: это отдельная интеграция ниже.
+См. [проверку доступности и варианты замены подложки](map-providers.md).
 Исходное решение и условия на дату выбора: [ADR-001](architecture-decisions.md#adr-001-карта-нулевой-версии-maplibre--openfreemap).
 [OpenFreeMap Quick Start](https://openfreemap.org/quick_start/),
 [MapLibre](https://maplibre.org/maplibre-gl-js/docs/).
