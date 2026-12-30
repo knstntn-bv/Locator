@@ -11,8 +11,6 @@ This report summarizes the technical analysis of the Locator project, identifyin
     - *Recommendation:* Transition to a component-based approach or at least a "renderer" utility that maps data objects to HTML strings/elements to decouple logic from DOM structure.
 
 ## 2. Potential Performance Bottlenecks
-- **Memory-Intensive Search Pipeline:** The `events-search` pipeline (specifically `prepare_search.py` and `finalize_search.py`) reads the full `events.json` into memory. As the event database grows, this will lead to increased memory consumption and slower execution.
-    - *Recommendation:* Implement a streaming JSON parser or a database-backed search index for large datasets.
 - **Database Query Scaling:** `loadEvents` uses a broad range query on `start_date` and `end_date`. Without optimized composite indexes, query performance will degrade linearly with the number of events.
 - **Sequential Image Cleanup:** The `cleanup-event-images` function is triggered as a single RPC. For large volumes of images, this may exceed Supabase execution limits.
     - *Recommendation:* Implement a queue-based system (using a table of pending tasks) to process image deletions in smaller batches.
@@ -24,5 +22,4 @@ This report summarizes the technical analysis of the Locator project, identifyin
 ## 4. Summary of Recommendations
 1. **Refactor `src/admin.ts`** to separate concerns.
 2. **Unify Pagination Utilities** to reduce boilerplate in `src/`.
-3. **Optimize Search Pipeline** to handle larger datasets without memory exhaustion.
-4. **Introduce a UI Component Layer** to move away from manual DOM manipulation.
+3. **Introduce a UI Component Layer** to move away from manual DOM manipulation.
